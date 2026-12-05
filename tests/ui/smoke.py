@@ -68,6 +68,191 @@ activity = [
 ]
 
 
+# ---------------------------------------------------------------- certifications (mocked engine)
+CONTENT = json.loads(subprocess.check_output(
+    ["node", "--input-type=module", "-e",
+     "import {normalize} from './content/certifications/schema.mjs';"
+     "import b from './content/certifications/bedroom.mjs';"
+     "console.log(JSON.stringify(normalize(b)))"], cwd=ROOT))
+B_LESSONS = CONTENT["lessons"]
+B_CHECKS = {a["lesson_key"]: a for a in CONTENT["assessments"] if a["kind"] == "lesson_check"}
+B_EXAMS = [a for a in CONTENT["assessments"] if a["kind"] != "lesson_check"]
+QUESTIONS = {}
+for q in CONTENT["questions"]:
+    QUESTIONS.setdefault(q["assessment_key"], []).append(q)
+CATS = [("bedroom", "Bedroom Furniture", True), ("living_room", "Living Room Furniture", False),
+        ("dining_room", "Dining Room Furniture", False), ("mattresses", "Mattresses and Bedding", False),
+        ("home_office", "Home Office and Occasional Furniture", False)]
+cert = {"done": {0}, "passed": {0}, "answers": {}, "attempts": []}
+
+
+def cat_info(cid):
+    name, pub = next((n, p) for c, n, p in CATS if c == cid)
+    return {"id": cid, "name": name, "description": f"{name} description.", "published": pub, "sort_order": 1,
+            "cycle": 1, "cycle_started_at": iso(now - timedelta(days=5)), "cycle_reason": None}
+
+
+def lesson_items():
+    items, prev_ok = [], True
+    for i, l in enumerate(B_LESSONS):
+        awaiting = l["content_status"] == "awaiting_content"
+        state = "awaiting_content" if awaiting else "completed" if i in cert["done"] else "available" if prev_ok else "locked"
+        chk = B_CHECKS.get(l["key"])
+        check = None
+        if chk:
+            cstate = "passed" if i in cert["passed"] else "locked" if i not in cert["done"] else "available"
+            check = {"id": f"c-{i}", "title": chk["title"], "kind": "lesson_check", "state": cstate, "required": True,
+                     "pass_percent": 80, "question_count": 5, "best_score": 100 if i in cert["passed"] else None,
+                     "last_score": None, "last_attempt_id": None, "open_attempt_id": None, "locked_reason": None}
+        if not awaiting:
+            prev_ok = prev_ok and i in cert["done"] and i in cert["passed"]
+        items.append({"id": f"l-{i}", "title": l["title"], "summary": l["summary"], "minutes": l["minutes"],
+                      "sort_order": l["sort_order"], "required": True, "content_status": l["content_status"],
+                      "awaiting_note": l["awaiting_note"], "state": state,
+                      "completed_at": iso(now) if i in cert["done"] else None,
+                      "assigned_reason": "Refresher after a customer mix-up" if i == 3 else None, "check": check})
+    return items
+
+
+def exam_items():
+    out = []
+    for a in B_EXAMS:
+        awaiting = a["content_status"] == "awaiting_content"
+        out.append({"id": a["key"], "kind": a["kind"], "title": a["title"], "description": a["description"],
+                    "pass_percent": a["pass_percent"], "question_count": a["question_count"], "required": True,
+                    "content_status": a["content_status"], "awaiting_note": a["awaiting_note"],
+                    "state": "awaiting_content" if awaiting else "locked",
+                    "locked_reason": ("Waiting on store content from your manager: Bedroom manufacturers and brands at Furniture Source FL, Brand knowledge exam."
+                                      if a["kind"] == "final" else "Finish every lesson and pass its knowledge check first."),
+                    "best_score": None, "last_score": None, "last_passed": None, "last_attempt_id": None,
+                    "open_attempt_id": None, "assigned_reason": None, "attempts": 0})
+    return out
+
+
+def summary(cid, status=None):
+    if cid != "bedroom":
+        return {"category": cat_info(cid), "status": "locked", "authorized": False, "complete": False, "certified_at": None,
+                "suspension": None, "blockers": ["Training for this category hasn't been published yet."],
+                "counts": {k: 0 for k in ["lessons_done", "lessons_total", "checks_passed", "checks_total", "exams_passed", "exams_total"]}}
+    lessons = lesson_items()
+    done = sum(1 for l in lessons if l["state"] == "completed")
+    passed = sum(1 for l in lessons if l["check"] and l["check"]["state"] == "passed")
+    return {"category": cat_info(cid), "status": status or ("in_progress" if done else "locked"), "authorized": status == "certified",
+            "complete": status == "certified", "certified_at": iso(now - timedelta(days=2)) if status == "certified" else None,
+            "suspension": None,
+            "counts": {"lessons_done": done, "lessons_total": 14, "checks_passed": passed, "checks_total": 12,
+                       "exams_passed": 0, "exams_total": 5},
+            "blockers": [f"Finish the lessons: {done} of 14 done.", f"Pass the lesson knowledge checks: {passed} of 12 passed.",
+                         "Pass the Furniture identification quiz (85% or higher).",
+                         "Waiting on store content from your manager: Bedroom manufacturers and brands at Furniture Source FL, "
+                         "Presenting the protection plan for bedroom furniture, Brand knowledge exam."]}
+
+
+def detail(cid):
+    return {**summary(cid), "lessons": lesson_items() if cid == "bedroom" else [],
+            "assessments": exam_items() if cid == "bedroom" else [], "failed_questions": [],
+            "history": [{"event": "assessment_passed", "cycle": 1, "created_at": iso(now - timedelta(hours=3)),
+                         "detail": {"title": "Bed frame identification and platform beds: knowledge check", "score": 100}},
+                        {"event": "lesson_completed", "cycle": 1, "created_at": iso(now - timedelta(hours=4)),
+                         "detail": {"title": "Bed frame identification and platform beds"}}]}
+
+
+def cert_rpc(name, body, route):
+    if name == "cert_my_overview":
+        return reply(route, [summary(c) for c, _, _ in CATS])
+    if name == "cert_my_category":
+        return reply(route, detail(body["p_category"]))
+    if name == "cert_get_lesson":
+        i = int(body["p_lesson"].split("-")[1])
+        items = lesson_items()
+        item, l = items[i], B_LESSONS[i]
+        admin = caller(route) == ADMIN["id"]
+        return reply(route, {"lesson": {"id": item["id"], "title": l["title"], "summary": l["summary"], "minutes": l["minutes"],
+                                        "topics": l["topics"], "content_status": l["content_status"], "awaiting_note": l["awaiting_note"],
+                                        "body": l["body"] if admin or item["state"] in ("available", "completed") else None},
+                             "category": {"id": "bedroom", "name": "Bedroom Furniture"},
+                             "state": "preview" if admin else item["state"], "completed_at": item["completed_at"],
+                             "assigned_reason": item["assigned_reason"], "check": item["check"], "position": i + 1, "total": 14,
+                             "prev_id": f"l-{i - 1}" if i else None, "next_id": f"l-{i + 1}" if i < 13 else None, "preview": admin})
+    if name == "cert_complete_lesson":
+        cert["done"].add(int(body["p_lesson"].split("-")[1]))
+        return reply(route, {"ok": True, "already": False, "status": "in_progress"})
+    if name == "cert_start_attempt":
+        i = int(body["p_assessment"].split("-")[1])
+        qs = QUESTIONS[B_CHECKS[B_LESSONS[i]["key"]]["key"]][:5]
+        cert["current"] = {"i": i, "qs": qs}
+        return reply(route, {"attempt_id": f"att-{i}", "started_at": iso(now), "submitted_at": None,
+                             "assessment": {"id": f"c-{i}", "kind": "lesson_check", "title": B_CHECKS[B_LESSONS[i]["key"]]["title"],
+                                            "description": "", "pass_percent": 80, "question_count": 5, "category_id": "bedroom",
+                                            "lesson_id": f"l-{i}"},
+                             "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"]} for q in qs],
+                             "answers": {}})
+    if name == "cert_save_answer":
+        cert["answers"][body["p_question"]] = body["p_option"]
+        return reply(route, {"saved": True})
+    if name == "cert_submit_attempt":
+        cur = cert["current"]
+        correct = sum(1 for q in cur["qs"] if cert["answers"].get(q["key"]) == "a")
+        passed = correct * 100 >= 80 * 5
+        if passed:
+            cert["passed"].add(cur["i"])
+        return reply(route, {"attempt_id": f"att-{cur['i']}", "score": correct * 20, "passed": passed, "correct": correct,
+                             "total": 5, "missed": 5 - correct, "pass_percent": 80, "category_id": "bedroom",
+                             "assessment": {"id": f"c-{cur['i']}", "title": "check", "kind": "lesson_check", "lesson_id": None},
+                             "status": "in_progress", "newly_certified": False})
+    if name == "cert_review_attempt":
+        cur = cert["current"]
+        missed = [q for q in cur["qs"] if cert["answers"].get(q["key"]) != "a"]
+        return reply(route, {"attempt_id": f"att-{cur['i']}", "submitted_at": iso(now), "score": (5 - len(missed)) * 20,
+                             "passed": len(missed) <= 1, "correct": 5 - len(missed), "total": 5, "pass_percent": 80, "invalidated": False,
+                             "assessment": {"id": f"c-{cur['i']}", "title": B_CHECKS[B_LESSONS[cur['i']]["key"]]["title"],
+                                            "kind": "lesson_check", "category_id": "bedroom", "lesson_id": f"l-{cur['i']}"},
+                             "missed": [{"question_id": q["key"], "prompt": q["prompt"],
+                                         "your_answer": next(o["text"] for o in q["options"] if o["id"] == cert["answers"].get(q["key"])),
+                                         "explanation": q["explanation"]} for q in missed]})
+    if name == "admin_cert_matrix":
+        def cells(status_for_bedroom):
+            return {c: {"status": status_for_bedroom if c == "bedroom" else "locked", "authorized": status_for_bedroom == "certified" and c == "bedroom",
+                        "certified_at": None, "counts": summary(c)["counts"]} for c, _, _ in CATS}
+        return reply(route, {"categories": [{**cat_info(c), "lessons": 14 if c == "bedroom" else 0, "awaiting": 3 if c == "bedroom" else 0}
+                                            for c, _, _ in CATS],
+                             "employees": [{"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"],
+                                            "account_status": "active", "cells": cells("in_progress")},
+                                           {"id": directory[2]["id"], "full_name": "Keisha Grant", "email": directory[2]["email"],
+                                            "account_status": "deactivated", "cells": cells("suspended")}]})
+    if name == "admin_cert_employee":
+        cats = []
+        for c, _, _ in CATS:
+            d = detail(c)
+            d["attempts"] = [] if c != "bedroom" else [
+                {"id": "att-0", "assessment_id": "c-0", "title": B_CHECKS[B_LESSONS[0]["key"]]["title"], "kind": "lesson_check",
+                 "cycle": 1, "started_at": iso(now - timedelta(hours=3)), "submitted_at": iso(now - timedelta(hours=3)),
+                 "score": 100, "passed": True, "correct": 5, "total": 5, "pass_percent": 80, "reviewed_at": None,
+                 "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None},
+                {"id": "att-0b", "assessment_id": "c-0", "title": B_CHECKS[B_LESSONS[0]["key"]]["title"], "kind": "lesson_check",
+                 "cycle": 1, "started_at": iso(now - timedelta(hours=4)), "submitted_at": iso(now - timedelta(hours=4)),
+                 "score": 60, "passed": False, "correct": 3, "total": 5, "pass_percent": 80, "reviewed_at": iso(now - timedelta(hours=4)),
+                 "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None}]
+            d["suspensions"], d["assignments"] = [], []
+            cats.append(d)
+        return reply(route, {"employee": {"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"],
+                                          "status": "active", "created_at": EMPLOYEE["created_at"]},
+                             "categories": cats, "history": [{**h, "category_id": "bedroom", "by_admin": False} for h in detail("bedroom")["history"]]})
+    if name == "admin_cert_attempt":
+        qs = QUESTIONS[B_CHECKS[B_LESSONS[0]["key"]]["key"]][:5]
+        return reply(route, {"attempt": {"id": "att-0b", "cycle": 1, "started_at": iso(now), "submitted_at": iso(now), "score": 60,
+                                         "passed": False, "correct": 3, "total": 5, "pass_percent": 80, "reviewed_at": iso(now),
+                                         "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None},
+                             "assessment": {"id": "c-0", "title": B_CHECKS[B_LESSONS[0]["key"]]["title"], "kind": "lesson_check", "category_id": "bedroom"},
+                             "employee": {"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"]},
+                             "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"], "correct_option": "a",
+                                            "chosen_option": "a" if k < 3 else "b", "is_correct": k < 3, "explanation": q["explanation"]}
+                                           for k, q in enumerate(qs)]})
+    if name in ("admin_cert_suspend", "admin_cert_reinstate", "admin_cert_require_retake", "admin_cert_assign_training"):
+        return reply(route, detail("bedroom"))
+    return False  # not a certification call this mock knows
+
+
 def b64(obj) -> str:
     return base64.urlsafe_b64encode(json.dumps(obj).encode()).decode().rstrip("=")
 
@@ -135,6 +320,9 @@ def handle(route: Route):
         return reply(route, {"total_employees": 2, "active_employees": 1, "deactivated_employees": 1,
                              "signed_in_last_7_days": 1, "never_signed_in": 0, "pending_invitations": 1,
                              "expired_invitations": 1, "accepted_invitations": 1, "revoked_invitations": 0})
+    if path.startswith("/rest/v1/rpc/cert_") or path.startswith("/rest/v1/rpc/admin_cert_"):
+        if cert_rpc(path.rsplit("/", 1)[1], body, route) is not False:
+            return None
     if path == "/rest/v1/rpc/admin_employee_directory":
         return reply(route, directory)
     if path == "/rest/v1/invitation_overview":
@@ -169,6 +357,7 @@ def handle(route: Route):
 
 
 def run(page: Page, tag: str):
+    cert.update({"done": {0}, "passed": {0}, "answers": {}})
     errors: list[str] = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -202,7 +391,39 @@ def run(page: Page, tag: str):
     page.get_by_role("button", name="Create account and start training").click()
     page.wait_for_url(re.compile(r".*/home$"))
     page.get_by_role("heading", name="Welcome, Marcus").wait_for()
+    page.get_by_role("heading", name="My Sales Certifications").wait_for()
+    page.get_by_text("Authorized in 0 of 5 categories").wait_for()
     shot("03-employee-home")
+
+    # Certifications: category, a lesson, its knowledge check (one wrong answer), result and review.
+    page.get_by_role("link", name=re.compile("Bedroom Furniture")).click()
+    page.get_by_role("heading", name="Why you're not authorized yet").or_(page.get_by_text("Why you're not authorized yet")).first.wait_for()
+    page.get_by_text("Assigned again by your manager").wait_for()
+    shot("03a-cert-category")
+    page.get_by_role("link", name=re.compile("Panel beds and sleigh beds")).click()
+    page.get_by_role("heading", name="Panel beds and sleigh beds").wait_for()
+    page.get_by_role("columnheader", name="Headboard").wait_for()  # the markdown table renders
+    shot("03b-lesson")
+    page.get_by_role("button", name="Mark lesson complete").click()
+    page.get_by_role("link", name="Start").click()
+    page.get_by_role("button", name="Start").click()
+    for n in range(5):
+        page.get_by_text(f"Question {n + 1} of 5").wait_for()
+        radios = page.get_by_role("radio")
+        radios.nth(1 if n == 0 else 0).check()
+        page.get_by_text("Answer saved").wait_for()
+        if n == 0:
+            shot("03c-quiz")
+        if n < 4:
+            page.get_by_role("button", name="Next").click()
+    page.get_by_role("button", name="Submit").click()
+    page.get_by_role("dialog").get_by_role("button", name="Submit").click()
+    page.get_by_text("80%").first.wait_for()
+    page.get_by_role("heading", name="Passed").wait_for()
+    shot("03d-result")
+    page.get_by_role("button", name="Review missed questions").click()
+    page.get_by_text("Missed question 1").wait_for()
+    shot("03e-review")
     page.goto(f"{BASE}/admin")
     page.wait_for_url(re.compile(r".*/home$"))  # employees can't open admin pages
     page.goto(f"{BASE}/account")
@@ -245,6 +466,29 @@ def run(page: Page, tag: str):
     page.goto(f"{BASE}/admin/activity")
     page.get_by_text("Administrator account set up").wait_for()
     shot("10-admin-activity")
+
+    page.goto(f"{BASE}/admin/certifications")
+    page.get_by_role("heading", name="Authorization by employee").wait_for()
+    page.get_by_text("Nobody can be certified in this category").wait_for()
+    shot("11-admin-cert-matrix")
+    page.get_by_role("button", name="Require retraining").first.click()
+    page.get_by_role("dialog").wait_for()
+    shot("12-admin-retraining-dialog")
+    page.get_by_role("dialog").get_by_role("button", name="Cancel").click()
+    page.get_by_role("link", name="Marcus Bell").click()
+    page.get_by_role("heading", name="Complete training history").wait_for()
+    shot("13-admin-employee-certs")
+    page.get_by_role("button", name="Suspend authorization").click()
+    page.get_by_role("dialog").get_by_role("button", name="Suspend Bedroom Furniture").click()
+    page.get_by_text("Give a reason").or_(page.locator("textarea:invalid")).first.wait_for()
+    page.get_by_role("dialog").get_by_label(re.compile("Reason")).fill("Customer complaint under review")
+    page.get_by_role("dialog").get_by_role("button", name="Suspend Bedroom Furniture").click()
+    page.get_by_text("Suspended Marcus Bell's authorization").wait_for()
+    page.get_by_role("link", name=re.compile("Didn't pass|60%")).first.click()
+    page.get_by_text("Correct answer").first.wait_for()
+    shot("14-admin-attempt-review")
+    page.goto(f"{BASE}/admin/lessons/l-2")
+    page.get_by_text("Administrator preview").wait_for()
 
     page.goto(f"{BASE}/forgot-password")
     page.wait_for_url(re.compile(r".*/admin$"))  # signed in: skip the public page

@@ -1,0 +1,392 @@
+import { BookOpen, ChevronLeft, ClipboardList, History, PauseCircle, PlayCircle, RotateCcw } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useParams } from "react-router-dom";
+import { Authorization, ItemBadge, ProgressBar, StatusBadge } from "../../components/certs/CertBits";
+import { Alert, Avatar, Badge, Button, Card, Modal, Spinner, cx } from "../../components/ui";
+import {
+  assignTraining,
+  describeEvent,
+  fetchEmployeeCerts,
+  KIND_LABEL,
+  reinstateCategory,
+  requireRetake,
+  suspendCategory,
+  type AdminCategoryDetail,
+} from "../../lib/certs";
+import { formatDate, formatDateTime } from "../../lib/format";
+import { friendly } from "../../lib/supabase";
+import { useLoad } from "../../lib/useLoad";
+import { ReasonField } from "./Certifications";
+
+type Action =
+  | { kind: "suspend" | "reinstate"; category: AdminCategoryDetail }
+  | { kind: "retake"; category: AdminCategoryDetail }
+  | { kind: "assign"; category: AdminCategoryDetail };
+
+function ActionDialog({
+  action,
+  employeeId,
+  employeeName,
+  onClose,
+  onDone,
+}: {
+  action: Action;
+  employeeId: string;
+  employeeName: string;
+  onClose: () => void;
+  onDone: (message: string) => void;
+}) {
+  const cat = action.category;
+  const passedItems = [
+    ...cat.lessons.filter((l) => l.check?.state === "passed").map((l) => ({ id: l.check!.id, title: `${l.title}: knowledge check` })),
+    ...cat.assessments.filter((a) => a.state === "passed").map((a) => ({ id: a.id, title: a.title })),
+  ];
+  const lessons = cat.lessons.filter((l) => l.content_status === "published");
+  const [reason, setReason] = useState("");
+  const [assessment, setAssessment] = useState(passedItems[0]?.id ?? "");
+  const [picked, setPicked] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const titles = {
+    suspend: `Suspend ${cat.category.name}`,
+    reinstate: `Reinstate ${cat.category.name}`,
+    retake: "Require a retake",
+    assign: "Assign training",
+  };
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      if (action.kind === "suspend") await suspendCategory(employeeId, cat.category.id, reason);
+      if (action.kind === "reinstate") await reinstateCategory(employeeId, cat.category.id, reason);
+      if (action.kind === "retake") await requireRetake(employeeId, assessment, reason);
+      if (action.kind === "assign") await assignTraining(employeeId, picked, reason);
+      onDone(
+        {
+          suspend: `Suspended ${employeeName}'s authorization for ${cat.category.name}.`,
+          reinstate: `Reinstated ${employeeName} for ${cat.category.name}.`,
+          retake: `Retake required. ${employeeName} has been notified on their training page.`,
+          assign: `Training assigned. ${employeeName} will see it on their training page.`,
+        }[action.kind],
+      );
+    } catch (err) {
+      setError(friendly(err));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal open onClose={busy ? () => undefined : onClose} title={titles[action.kind]}>
+      <form onSubmit={submit} className="space-y-4">
+        {action.kind === "suspend" && (
+          <p className="text-[15px] text-muted">
+            {employeeName} won't be authorized to sell {cat.category.name.toLowerCase()} until you reinstate them. Their
+            training and scores stay as they are.
+          </p>
+        )}
+        {action.kind === "reinstate" && (
+          <p className="text-[15px] text-muted">
+            Authorization comes back only if they've still passed every requirement.
+          </p>
+        )}
+        {action.kind === "retake" &&
+          (passedItems.length ? (
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold text-navy-900">Which passed exam or check</span>
+              <select
+                value={assessment}
+                onChange={(e) => setAssessment(e.target.value)}
+                className="h-12 w-full rounded-xl border border-line bg-white px-3 text-[16px]"
+              >
+                {passedItems.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+              <span className="mt-1.5 block text-sm text-muted">
+                Their pass no longer counts, so any certification pauses until they pass it again.
+              </span>
+            </label>
+          ) : (
+            <Alert tone="info">They haven't passed anything in this category yet.</Alert>
+          ))}
+        {action.kind === "assign" && (
+          <fieldset className="space-y-2">
+            <legend className="mb-1.5 text-sm font-semibold text-navy-900">Lessons to redo</legend>
+            <div className="max-h-56 space-y-1 overflow-y-auto rounded-xl border border-line p-2">
+              {lessons.map((l) => (
+                <label key={l.id} className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-navy-50">
+                  <input
+                    type="checkbox"
+                    className="size-4 accent-navy-900"
+                    checked={picked.includes(l.id)}
+                    onChange={(e) => setPicked((p) => (e.target.checked ? [...p, l.id] : p.filter((x) => x !== l.id)))}
+                  />
+                  <span className="text-[15px]">{l.title}</span>
+                </label>
+              ))}
+            </div>
+            <span className="block text-sm text-muted">
+              They'll redo each lesson and its knowledge check. Any certification in this category pauses until they do.
+            </span>
+          </fieldset>
+        )}
+        <ReasonField value={reason} onChange={setReason} label="Reason (the employee sees it, and it's saved in the activity log)" />
+        {error && <Alert tone="error">{error}</Alert>}
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={onClose} disabled={busy}>
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            variant={action.kind === "reinstate" ? "gold" : "navy"}
+            loading={busy}
+            disabled={(action.kind === "retake" && !passedItems.length) || (action.kind === "assign" && !picked.length)}
+          >
+            {titles[action.kind]}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction: (a: Action) => void }) {
+  const [open, setOpen] = useState(cat.status !== "locked" || cat.attempts.length > 0);
+  const published = cat.category.published;
+  return (
+    <Card>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full flex-col gap-2 px-5 py-4 text-left sm:flex-row sm:items-center sm:justify-between"
+        aria-expanded={open}
+      >
+        <div>
+          <h2 className="font-display text-xl text-navy-900">{cat.category.name}</h2>
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <StatusBadge status={cat.status} />
+            <Authorization authorized={cat.authorized} />
+            {cat.certified_at && <span className="text-sm text-muted">Certified {formatDate(cat.certified_at)}</span>}
+          </div>
+        </div>
+        <span className="text-sm font-semibold text-navy-700">{open ? "Hide" : "Details"}</span>
+      </button>
+
+      {open && (
+        <div className="space-y-5 border-t border-line px-5 py-5">
+          {!published && <Alert tone="info">This category isn't published yet.</Alert>}
+          {cat.suspension && (
+            <Alert tone="error" title={`Suspended ${formatDate(cat.suspension.suspended_at)}`}>
+              {cat.suspension.reason}
+            </Alert>
+          )}
+          {published && (
+            <>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <ProgressBar value={cat.counts.lessons_done} total={cat.counts.lessons_total} label="Lessons" />
+                <ProgressBar value={cat.counts.checks_passed} total={cat.counts.checks_total} label="Knowledge checks" />
+                <ProgressBar value={cat.counts.exams_passed} total={cat.counts.exams_total} label="Exams" />
+              </div>
+              {!cat.authorized && cat.blockers.length > 0 && (
+                <ul className="space-y-1 rounded-xl bg-canvas p-4 text-sm text-ink">
+                  {cat.blockers.map((b) => (
+                    <li key={b}>• {b}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {cat.suspension ? (
+                  <Button size="sm" variant="gold" icon={<PlayCircle className="size-4" />} onClick={() => onAction({ kind: "reinstate", category: cat })}>
+                    Reinstate
+                  </Button>
+                ) : (
+                  <Button size="sm" variant="danger" icon={<PauseCircle className="size-4" />} onClick={() => onAction({ kind: "suspend", category: cat })}>
+                    Suspend authorization
+                  </Button>
+                )}
+                <Button size="sm" variant="outline" icon={<RotateCcw className="size-4" />} onClick={() => onAction({ kind: "retake", category: cat })}>
+                  Require a retake
+                </Button>
+                <Button size="sm" variant="outline" icon={<BookOpen className="size-4" />} onClick={() => onAction({ kind: "assign", category: cat })}>
+                  Assign training
+                </Button>
+              </div>
+
+              <div>
+                <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Requirements</h3>
+                <ul className="divide-y divide-line rounded-xl border border-line">
+                  {cat.lessons.map((l) => (
+                    <li key={l.id} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm">
+                      <Link to={`/admin/lessons/${l.id}`} className="min-w-0 flex-1 font-semibold text-navy-900 hover:underline">
+                        {l.title}
+                      </Link>
+                      <ItemBadge state={l.state} />
+                      {l.check && (
+                        <span className="inline-flex items-center gap-1 text-xs text-muted">
+                          check <ItemBadge state={l.check.state} />
+                          {l.check.best_score !== null && ` ${l.check.best_score}%`}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                  {cat.assessments.map((a) => (
+                    <li key={a.id} className="flex flex-wrap items-center gap-2 bg-canvas/60 px-4 py-2.5 text-sm">
+                      <span className="min-w-0 flex-1">
+                        <span className="text-xs text-muted">{KIND_LABEL[a.kind]} · </span>
+                        <span className="font-semibold text-navy-900">{a.title}</span>
+                      </span>
+                      <ItemBadge state={a.state} />
+                      {a.best_score !== null && <span className="text-xs text-muted">best {a.best_score}%</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
+
+          {cat.attempts.length > 0 && (
+            <div>
+              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Exam answers and scores</h3>
+              <ul className="divide-y divide-line rounded-xl border border-line">
+                {cat.attempts.map((t) => (
+                  <li key={t.id}>
+                    <Link to={`/admin/attempts/${t.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm hover:bg-navy-50/60">
+                      <span className="min-w-0 flex-1">
+                        <span className="font-semibold text-navy-900">{t.title}</span>
+                        <span className="block text-xs text-muted">
+                          {t.submitted_at ? formatDateTime(t.submitted_at) : `Started ${formatDateTime(t.started_at)} · not submitted`}
+                          {t.cycle !== cat.category.cycle && ` · earlier training cycle`}
+                          {t.invalidated_reason && ` · ${t.invalidated_reason}`}
+                        </span>
+                      </span>
+                      {t.score !== null && (
+                        <span className={cx("font-semibold", t.passed ? "text-emerald-800" : "text-red-700")}>{t.score}%</span>
+                      )}
+                      {t.passed === true && !t.invalidated_at && <Badge tone="green">Passed</Badge>}
+                      {t.passed === false && !t.invalidated_at && <Badge tone="red">Failed</Badge>}
+                      {t.invalidated_at && <Badge tone="gray">Superseded</Badge>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {(cat.assignments.length > 0 || cat.suspensions.length > 0) && (
+            <div>
+              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Overrides</h3>
+              <ul className="space-y-1.5 text-sm">
+                {cat.assignments.map((g, i) => (
+                  <li key={`g${i}`}>
+                    {formatDate(g.assigned_at)}: {g.kind === "retake" ? "Retake required" : "Training assigned"} for “{g.title}”, {g.reason}{" "}
+                    <span className="text-muted">({g.completed_at ? `done ${formatDate(g.completed_at)}` : "open"})</span>
+                  </li>
+                ))}
+                {cat.suspensions.map((s, i) => (
+                  <li key={`s${i}`}>
+                    {formatDate(s.suspended_at)}: Suspended, {s.reason}{" "}
+                    <span className="text-muted">
+                      ({s.lifted_at ? `reinstated ${formatDate(s.lifted_at)}: ${s.lift_reason}` : "still suspended"})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export default function EmployeeCertifications() {
+  const { id = "" } = useParams();
+  const { data, error, loading, reload } = useLoad(() => fetchEmployeeCerts(id), id);
+  const [action, setAction] = useState<Action | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  if (loading && !data) return <Spinner label="Loading certifications" />;
+  if (error) return <Alert tone="error">{error}</Alert>;
+  if (!data) return null;
+  const emp = data.employee;
+  const name = emp.full_name || emp.email;
+  const categories = [...data.categories].sort((a, b) => a.category.sort_order - b.category.sort_order);
+
+  return (
+    <div className="fade-in space-y-5">
+      <Link to="/admin/certifications" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+        <ChevronLeft className="size-4" aria-hidden /> Certifications
+      </Link>
+      <div className="flex items-center gap-4">
+        <Avatar name={emp.full_name} email={emp.email} size="lg" />
+        <div className="min-w-0">
+          <h1 className="truncate font-display text-[26px] leading-tight text-navy-900">{name}</h1>
+          <p className="truncate text-sm text-muted">
+            {emp.email}
+            {emp.status === "deactivated" && " · account deactivated"}
+          </p>
+          <Link to={`/admin/employees/${emp.id}`} className="text-sm font-semibold text-navy-700 hover:underline">
+            Account details
+          </Link>
+        </div>
+      </div>
+
+      {notice && <Alert tone="success">{notice}</Alert>}
+
+      <div className="space-y-4">
+        {categories.map((cat) => (
+          <CategorySection key={cat.category.id} cat={cat} onAction={setAction} />
+        ))}
+      </div>
+
+      <Card>
+        <div className="flex items-center gap-2 border-b border-line px-5 py-4">
+          <History className="size-5 text-navy-700" aria-hidden />
+          <h2 className="font-display text-xl text-navy-900">Complete training history</h2>
+        </div>
+        {data.history.length === 0 ? (
+          <p className="flex items-center gap-2 px-5 py-6 text-sm text-muted">
+            <ClipboardList className="size-4" aria-hidden /> No training activity yet.
+          </p>
+        ) : (
+          <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto">
+            {data.history.map((e, i) => (
+              <li key={i} className="flex gap-3 px-5 py-3 text-sm">
+                <span className={cx("mt-2 size-1.5 shrink-0 rounded-full", e.by_admin ? "bg-gold-500" : "bg-navy-600")} aria-hidden />
+                <div className="min-w-0">
+                  <p className="text-ink">
+                    <span className="font-semibold">
+                      {categories.find((c) => c.category.id === e.category_id)?.category.name ?? e.category_id}:
+                    </span>{" "}
+                    {describeEvent(e)}
+                    {e.by_admin && <span className="text-muted"> (by you)</span>}
+                  </p>
+                  <p className="text-xs text-muted">{formatDateTime(e.created_at)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      {action && (
+        <ActionDialog
+          action={action}
+          employeeId={emp.id}
+          employeeName={name}
+          onClose={() => setAction(null)}
+          onDone={(message) => {
+            setNotice(message);
+            setAction(null);
+            void reload();
+          }}
+        />
+      )}
+    </div>
+  );
+}

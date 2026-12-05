@@ -83,6 +83,16 @@ export function describeActivity(e: ActivityEntry): string {
       return `Sent a password reset link to ${who}`;
     case "password.reset_completed":
       return `${who} set a new password`;
+    case "cert.suspended":
+      return `Suspended ${who}'s ${e.details?.category ?? ""} authorization: ${e.details?.reason ?? ""}`;
+    case "cert.reinstated":
+      return `Reinstated ${who} for ${e.details?.category ?? ""}: ${e.details?.reason ?? ""}`;
+    case "cert.retake_required":
+      return `Required ${who} to retake “${e.details?.assessment ?? ""}”: ${e.details?.reason ?? ""}`;
+    case "cert.training_assigned":
+      return `Assigned ${e.details?.category ?? ""} training to ${who}: ${e.details?.reason ?? ""}`;
+    case "cert.retraining_required":
+      return `Required retraining in ${who}: ${e.details?.reason ?? ""}`;
     default:
       return `${e.action.replace(/[._]/g, " ")}${e.target_label ? ` · ${e.target_label}` : ""}`;
   }

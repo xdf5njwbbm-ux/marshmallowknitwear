@@ -2,7 +2,7 @@ import { BookOpen, ChevronLeft, Clock, KeyRound, Pencil, UserCheck, UserX } from
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { IssuedLinkPanel } from "../../components/admin/IssuedLinkPanel";
-import { Alert, Avatar, Badge, Button, Card, ConfirmDialog, EmptyState, Field, Modal, Spinner } from "../../components/ui";
+import { Alert, Avatar, Badge, Button, Card, ConfirmDialog, EmptyState, Field, LinkButton, Modal, Spinner } from "../../components/ui";
 import { describeActivity, fetchActivity, fetchDirectory, renameEmployee, sendResetLink, setEmployeeActive } from "../../lib/admin";
 import { formatDate, formatDateTime, fromNow } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
@@ -182,10 +182,18 @@ export default function EmployeeDetail() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Training history</h2>
+            <h2 className="font-display text-xl text-navy-900">Certifications and training</h2>
           </div>
-          <EmptyState icon={<BookOpen className="size-7" />} title="No training activity yet">
-            Completed lessons, every quiz attempt with each answer, exam grades and certifications will be listed here.
+          <EmptyState
+            icon={<BookOpen className="size-7" />}
+            title="Category certifications"
+            action={
+              <LinkButton to={`/admin/employees/${person.id}/certifications`} variant="gold">
+                Open certifications
+              </LinkButton>
+            }
+          >
+            Status in every category, each exam with their answers, overrides and their complete training history.
           </EmptyState>
         </Card>
 

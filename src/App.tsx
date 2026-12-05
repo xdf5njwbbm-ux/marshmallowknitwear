@@ -12,12 +12,18 @@ const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
 const AcceptInvite = lazy(() => import("./pages/auth/AcceptInvite"));
 const EmployeeHome = lazy(() => import("./pages/employee/EmployeeHome"));
+const CertCategory = lazy(() => import("./pages/employee/CertCategory"));
+const Lesson = lazy(() => import("./pages/employee/Lesson"));
+const Assessment = lazy(() => import("./pages/employee/Assessment"));
 const Account = lazy(() => import("./pages/Account"));
 const Overview = lazy(() => import("./pages/admin/Overview"));
 const Employees = lazy(() => import("./pages/admin/Employees"));
 const EmployeeDetail = lazy(() => import("./pages/admin/EmployeeDetail"));
 const Invitations = lazy(() => import("./pages/admin/Invitations"));
 const Activity = lazy(() => import("./pages/admin/Activity"));
+const Certifications = lazy(() => import("./pages/admin/Certifications"));
+const EmployeeCertifications = lazy(() => import("./pages/admin/EmployeeCertifications"));
+const AttemptReview = lazy(() => import("./pages/admin/AttemptReview"));
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
@@ -47,6 +53,9 @@ export default function App() {
             </Route>
             <Route element={<RequireAuth role="employee"><AppShell /></RequireAuth>}>
               <Route path="/home" element={<EmployeeHome />} />
+              <Route path="/certifications/:category" element={<CertCategory />} />
+              <Route path="/certifications/:category/lessons/:lessonId" element={<Lesson />} />
+              <Route path="/certifications/:category/assessments/:assessmentId" element={<Assessment />} />
             </Route>
             <Route element={<RequireAuth role="admin"><AppShell /></RequireAuth>}>
               <Route path="/admin" element={<Overview />} />
@@ -54,6 +63,10 @@ export default function App() {
               <Route path="/admin/employees/:id" element={<EmployeeDetail />} />
               <Route path="/admin/invitations" element={<Invitations />} />
               <Route path="/admin/activity" element={<Activity />} />
+              <Route path="/admin/certifications" element={<Certifications />} />
+              <Route path="/admin/employees/:id/certifications" element={<EmployeeCertifications />} />
+              <Route path="/admin/attempts/:id" element={<AttemptReview />} />
+              <Route path="/admin/lessons/:lessonId" element={<Lesson />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />

@@ -55,3 +55,17 @@ else
   echo "Security tests did not finish." >&2
   exit 1
 fi
+
+# Certification tests build on the fixtures above.
+if ! OUT="$("${PSQL[@]}" -o /dev/null -f "$TESTS/cert_test.sql" 2>&1)"; then
+  echo "$OUT" | sed -E 's/^psql:[^ ]+ (NOTICE:  )?//' | grep -vE '^\s*$'
+  exit 1
+fi
+echo "$OUT" | grep -oE 'ok - .*' | sed 's/^/  /'
+PASSED="$(echo "$OUT" | grep -c 'ok - ' || true)"
+if echo "$OUT" | grep -q 'ALL CERTIFICATION TESTS PASSED'; then
+  echo "All $PASSED certification checks passed."
+else
+  echo "Certification tests did not finish." >&2
+  exit 1
+fi

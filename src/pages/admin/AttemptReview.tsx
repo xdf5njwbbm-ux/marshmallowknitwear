@@ -1,0 +1,97 @@
+import { ChevronLeft, CircleCheck, CircleX } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { Alert, Badge, Card, Spinner, cx } from "../../components/ui";
+import { fetchAdminAttempt, KIND_LABEL } from "../../lib/certs";
+import { formatDateTime } from "../../lib/format";
+import { useLoad } from "../../lib/useLoad";
+
+export default function AttemptReview() {
+  const { id = "" } = useParams();
+  const { data, error, loading } = useLoad(() => fetchAdminAttempt(id), id);
+
+  if (loading && !data) return <Spinner label="Loading the answers" />;
+  if (error) return <Alert tone="error">{error}</Alert>;
+  if (!data) return null;
+  const { attempt, assessment, employee, questions } = data;
+
+  return (
+    <div className="fade-in mx-auto max-w-3xl space-y-5">
+      <Link
+        to={`/admin/employees/${employee.id}/certifications`}
+        className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline"
+      >
+        <ChevronLeft className="size-4" aria-hidden /> {employee.full_name || employee.email}
+      </Link>
+
+      <Card className="p-5 sm:p-6">
+        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[assessment.kind]}</p>
+        <h1 className="mt-1 font-display text-2xl text-navy-900">{assessment.title}</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+          {attempt.score !== null ? (
+            <span className="text-lg font-bold text-navy-900">{attempt.score}%</span>
+          ) : (
+            <Badge tone="gray">Not submitted</Badge>
+          )}
+          {attempt.correct !== null && (
+            <span className="text-muted">
+              {attempt.correct} of {attempt.total} correct · pass mark {attempt.pass_percent}%
+            </span>
+          )}
+          {attempt.passed === true && <Badge tone="green">Passed</Badge>}
+          {attempt.passed === false && <Badge tone="red">Failed</Badge>}
+        </div>
+        <p className="mt-2 text-sm text-muted">
+          {attempt.submitted_at ? `Submitted ${formatDateTime(attempt.submitted_at)}` : `Started ${formatDateTime(attempt.started_at)}`}
+          {attempt.reviewed_at && ` · employee reviewed it ${formatDateTime(attempt.reviewed_at)}`}
+        </p>
+        {attempt.invalidated_reason && (
+          <Alert tone="info" className="mt-3">
+            No longer counts: {attempt.invalidated_reason}
+          </Alert>
+        )}
+      </Card>
+
+      <ol className="space-y-3">
+        {questions.map((q, i) => (
+          <li key={q.id}>
+            <Card className="p-5">
+              <div className="flex items-start gap-3">
+                {q.is_correct === true ? (
+                  <CircleCheck className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-label="Correct" />
+                ) : q.is_correct === false ? (
+                  <CircleX className="mt-0.5 size-5 shrink-0 text-red-700" aria-label="Incorrect" />
+                ) : (
+                  <span className="mt-0.5 size-5 shrink-0" />
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-muted">Question {i + 1}</p>
+                  <p className="font-semibold text-navy-900">{q.prompt}</p>
+                  <ul className="mt-3 space-y-1.5">
+                    {q.options.map((o) => {
+                      const correct = o.id === q.correct_option;
+                      const chosen = o.id === q.chosen_option;
+                      return (
+                        <li
+                          key={o.id}
+                          className={cx(
+                            "rounded-lg border px-3 py-2 text-sm",
+                            correct ? "border-emerald-300 bg-emerald-50" : chosen ? "border-red-300 bg-red-50" : "border-line",
+                          )}
+                        >
+                          {o.text}
+                          {correct && <span className="ml-2 text-xs font-semibold text-emerald-800">Correct answer</span>}
+                          {chosen && <span className="ml-2 text-xs font-semibold text-navy-800">Their answer</span>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {q.explanation && <p className="mt-3 text-sm leading-relaxed text-muted">{q.explanation}</p>}
+                </div>
+              </div>
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

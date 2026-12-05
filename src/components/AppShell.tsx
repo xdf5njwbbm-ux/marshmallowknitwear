@@ -1,21 +1,23 @@
-import { GraduationCap, History, LayoutDashboard, LogOut, Mail, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Award, GraduationCap, History, LayoutDashboard, LogOut, Mail, UserRound, Users, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth, useProfile } from "../auth/AuthProvider";
 import { Wordmark } from "./Brand";
 import { Avatar, cx } from "./ui";
 
-type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean };
+// `phone: false` keeps an item out of the phone tab bar (the avatar in the top bar opens Account).
+type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; phone?: boolean };
 
 const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/admin/employees", label: "Employees", icon: Users },
+  { to: "/admin/certifications", label: "Certifications", icon: Award },
   { to: "/admin/invitations", label: "Invitations", icon: Mail },
   { to: "/admin/activity", label: "Activity", icon: History },
-  { to: "/account", label: "Account", icon: UserRound },
+  { to: "/account", label: "Account", icon: UserRound, phone: false },
 ];
 
 const EMPLOYEE_NAV: NavItem[] = [
-  { to: "/home", label: "My training", icon: GraduationCap, end: true },
+  { to: "/home", label: "My training", icon: GraduationCap },
   { to: "/account", label: "Account", icon: UserRound },
 ];
 
@@ -95,7 +97,7 @@ export function AppShell() {
         className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 pt-1.5 backdrop-blur lg:hidden"
       >
         <ul className="mx-auto flex max-w-lg justify-around">
-          {nav.map((item) => (
+          {nav.filter((item) => item.phone !== false).map((item) => (
             <li key={item.to} className="flex-1">
               <NavLink
                 to={item.to}

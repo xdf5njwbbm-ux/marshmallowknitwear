@@ -7,7 +7,7 @@ import { friendly } from "../../lib/supabase";
 import type { ActivityEntry } from "../../lib/types";
 import { useLoad } from "../../lib/useLoad";
 
-type Filter = "all" | "invitation" | "employee" | "password" | "admin";
+type Filter = "all" | "invitation" | "employee" | "cert" | "password" | "admin";
 
 export default function Activity() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -36,7 +36,7 @@ export default function Activity() {
 
   return (
     <div className="fade-in">
-      <PageHeader title="Activity" subtitle="A permanent record of account and invitation events. Entries can't be edited or deleted." />
+      <PageHeader title="Activity" subtitle="A permanent record of account, invitation and certification events. Entries can't be edited or deleted." />
       <Chips<Filter>
         label="Filter activity"
         value={filter}
@@ -48,6 +48,7 @@ export default function Activity() {
           { value: "all", label: "Everything" },
           { value: "invitation", label: "Invitations" },
           { value: "employee", label: "Accounts" },
+          { value: "cert", label: "Certifications" },
           { value: "password", label: "Passwords" },
           { value: "admin", label: "Administrator" },
         ]}

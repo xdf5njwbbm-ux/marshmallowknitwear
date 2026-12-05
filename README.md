@@ -9,11 +9,11 @@ Stack: React 19, Vite, Tailwind CSS v4, Supabase (Postgres with row-level securi
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Sign-in, invitations, password resets, single administrator, employee management, activity log, database security | **Done** |
-| 2 | Modules, lessons, quizzes, saving every answer and attempt, progress, retakes | Next |
-| 3 | Full curriculum: 12 modules, brand sections, financing, 21-piece package, protection plan, 30+ objections, 200+ questions, admin content editor with versioning | Planned |
-| 4 | Customer simulator, certificates (3 levels), admin analytics and report exports | Planned |
+| 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written; brand and protection-plan sections wait on store details) |
+| 3 | Content for Living Room, Dining Room, Mattresses and Home Office; brand and protection-plan content; financing; objections library; admin content editor with versioning | Next |
+| 4 | Customer simulator, admin analytics and report exports | Planned |
 
-The training screens in Phase 1 show honest empty states ("No modules assigned yet") rather than placeholder data.
+Categories without published training show "Coming soon" rather than placeholder content.
 
 ## How accounts work
 
@@ -35,6 +35,32 @@ Every invitation, sign-up, reset and account change is written to an append-only
 - The administrator account can't be deactivated or deleted.
 
 `supabase/tests/security_test.sql` checks all of this (81 checks) against the real migrations.
+
+
+## How certifications work
+
+Every furniture category (Bedroom, Living Room, Dining Room, Mattresses and Bedding, Home Office and Occasional) is its own certification. Passing one never unlocks another.
+
+1. **Lessons, in order.** Each lesson has a knowledge check (80% to pass). The next lesson opens only after the previous lesson and its check are done.
+2. **Category exams** (identification, materials, brand, customer scenarios, protection plan where it applies) open once every lesson and check is passed. They pass at 85%.
+3. **The final exam** opens once every other exam is passed. It draws questions from the whole category and passes at 90%.
+4. **Failing** means reviewing the missed questions (with explanations) before a retake. Questions and answer order change on every attempt, and an unfinished attempt is always resumed, so nobody can redraw questions.
+5. **Status** for each employee and category is one of: Locked, In progress, Exam required, Failed, Certified or Suspended. Only **Certified** means *authorized to sell*. It's computed from the records every time, so it can't drift or be set by hand.
+
+The administrator can **suspend** and **reinstate** authorization, **require a retake** of a passed exam, **assign training** (lessons to redo) and **require retraining** for a whole category (product changes, new collections, financing or protection-plan terms, new policies). Every override needs a reason, is written to the activity log and the employee's training history, and can only remove or pause authorization. Nothing can mark someone as having passed.
+
+All of this is enforced in the database (`supabase/migrations/20261205000200_certifications.sql`). The certification tables are closed to the browser. Employees and the administrator go through functions that check who's calling, grade on the server, and never send answer keys to employees. `supabase/tests/cert_test.sql` checks the rules (88 checks).
+
+### Editing training content
+
+Content lives in `content/certifications/<category>.mjs` (format in `content/certifications/schema.mjs`). Lessons and exams marked `awaiting` show as "Coming soon", and nobody can be certified in that category until they're filled in. After editing, generate a migration and apply it:
+
+```bash
+node scripts/build-cert-content.mjs supabase/migrations/$(date -u +%Y%m%d%H%M%S)_cert_content.sql
+npm test   # checks the content and that the newest content migration is up to date
+```
+
+Add new questions at the end of a list and don't reorder them. Questions are keyed by position, and removed items are retired, not deleted, so past attempts keep their history.
 
 ## Setup
 
@@ -109,8 +135,8 @@ npm run dev
 
 | Command | What it does |
 |---|---|
-| `npm test` | Unit tests for tokens, password rules, email templates and CORS |
-| `npm run test:db` | Database security tests on a throwaway PostgreSQL (needs PostgreSQL 15+ installed, or `DATABASE_URL` pointing to an empty database) |
+| `npm test` | Unit tests for tokens, password rules, email templates, CORS and certification content |
+| `npm run test:db` | Database security and certification tests on a throwaway PostgreSQL (needs PostgreSQL 15+ installed, or `DATABASE_URL` pointing to an empty database) |
 | `npm run check:functions` | Type-checks the Edge Functions with Deno |
 | `npm run test:ui` | Clicks through every screen at phone and desktop size against a mocked backend and saves screenshots (needs Python Playwright) |
 | `npm run build` | Type-check and production build |
@@ -124,11 +150,14 @@ src/
   auth/              session, profile and route guards
   components/        UI kit, app shell, auth layout
   pages/auth/        sign in, forgot/reset password, accept invitation
-  pages/employee/    employee home
-  pages/admin/       overview, employees, employee detail, invitations, activity
+  pages/employee/    My Sales Certifications, category, lesson, exam
+  pages/admin/       overview, employees, certifications, attempt review, invitations, activity
+content/
+  certifications/    lesson and question content, one file per category
 supabase/
-  migrations/        schema, row-level security, admin functions
+  migrations/        schema, row-level security, certification engine, generated content
   functions/         Edge Functions (+ _shared helpers used by the tests)
-  tests/             database security tests
+  tests/             database security and certification tests
+scripts/             content-to-SQL generator, SPA fallback
 tests/               unit tests and the UI smoke test
 ```

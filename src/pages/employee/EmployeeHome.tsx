@@ -1,16 +1,64 @@
-import { Award, BookOpen, Lock } from "lucide-react";
+import { ChevronRight, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useProfile } from "../../auth/AuthProvider";
-import { Badge, Card, EmptyState } from "../../components/ui";
+import { Authorization, ProgressBar, StatusBadge } from "../../components/certs/CertBits";
+import { Alert, Card, Spinner, cx } from "../../components/ui";
+import { fetchMyCertifications, type CertSummary } from "../../lib/certs";
 import { firstName, formatDate, greeting } from "../../lib/format";
+import { useLoad } from "../../lib/useLoad";
 
-const LEVELS = [
-  { level: 1, name: "Furniture Sales Trainee" },
-  { level: 2, name: "Furniture Product Specialist" },
-  { level: 3, name: "Certified Furniture Sales Professional" },
-];
+function CategoryCard({ cert }: { cert: CertSummary }) {
+  const { category, counts } = cert;
+  const comingSoon = !category.published;
+  const reason = cert.authorized
+    ? `Certified ${formatDate(cert.certified_at)}`
+    : cert.blockers[0] ?? "Open to see what's left.";
+
+  const content = (
+    <div className={cx("flex h-full flex-col gap-3 p-5", comingSoon && "opacity-70")}>
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-display text-lg leading-snug text-navy-900">{category.name}</h3>
+        {comingSoon ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap text-slate-700">
+            <Clock className="size-3.5" aria-hidden /> Coming soon
+          </span>
+        ) : (
+          <StatusBadge status={cert.status} />
+        )}
+      </div>
+      <Authorization authorized={cert.authorized} />
+      {!comingSoon && counts.lessons_total > 0 && (
+        <ProgressBar value={counts.lessons_done} total={counts.lessons_total} label="Lessons" />
+      )}
+      <p className="text-sm leading-relaxed text-muted">{comingSoon ? category.description : reason}</p>
+      {!comingSoon && (
+        <span className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-navy-700">
+          {cert.status === "locked" ? "Start training" : "Open"} <ChevronRight className="size-4" aria-hidden />
+        </span>
+      )}
+    </div>
+  );
+
+  return (
+    <li>
+      {comingSoon ? (
+        <Card className="h-full">{content}</Card>
+      ) : (
+        <Link
+          to={`/certifications/${category.id}`}
+          className="block h-full rounded-2xl border border-line bg-white shadow-card transition-colors hover:border-navy-600/40"
+        >
+          {content}
+        </Link>
+      )}
+    </li>
+  );
+}
 
 export default function EmployeeHome() {
   const profile = useProfile();
+  const { data, error, loading } = useLoad(fetchMyCertifications);
+  const certified = (data ?? []).filter((c) => c.authorized).length;
 
   return (
     <div className="fade-in space-y-6">
@@ -20,43 +68,32 @@ export default function EmployeeHome() {
           Welcome, {firstName(profile.full_name, "team member")}
         </h1>
         <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-          This is your Furniture Source FL Sales Academy. Your lessons, quizzes and certifications live here, and
-          your progress saves automatically.
+          Each furniture category has its own certification. You're authorized to sell a category on your own once
+          you've finished its lessons and passed its exams. Your progress saves automatically.
         </p>
-        <p className="mt-5 text-sm text-white/50">Member since {formatDate(profile.created_at)}</p>
+        {data && (
+          <p className="mt-5 text-sm text-white/60">
+            Authorized in {certified} of {data.length} categories · Member since {formatDate(profile.created_at)}
+          </p>
+        )}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <Card>
-          <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Your training plan</h2>
-          </div>
-          <EmptyState icon={<BookOpen className="size-7" />} title="No modules assigned yet">
-            Your manager is preparing your training modules. They'll show up here as soon as they're published, and
-            you'll always pick up where you left off.
-          </EmptyState>
-        </Card>
-
-        <Card>
-          <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Certification path</h2>
-          </div>
-          <ol className="divide-y divide-line">
-            {LEVELS.map((l) => (
-              <li key={l.level} className="flex items-center gap-4 px-5 py-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-700">
-                  {l.level === 1 ? <Award className="size-5" aria-hidden /> : <Lock className="size-5" aria-hidden />}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">Level {l.level}</p>
-                  <p className="font-semibold text-navy-900">{l.name}</p>
-                </div>
-                <Badge tone="gray">Not started</Badge>
-              </li>
+      <section aria-labelledby="my-certs">
+        <h2 id="my-certs" className="mb-3 font-display text-2xl text-navy-900">
+          My Sales Certifications
+        </h2>
+        {loading && !data ? (
+          <Spinner label="Loading your certifications" />
+        ) : error ? (
+          <Alert tone="error">{error}</Alert>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {(data ?? []).map((cert) => (
+              <CategoryCard key={cert.category.id} cert={cert} />
             ))}
-          </ol>
-        </Card>
-      </div>
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
