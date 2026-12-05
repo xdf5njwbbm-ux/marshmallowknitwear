@@ -1,7 +1,7 @@
 import { Award, GraduationCap, History, LayoutDashboard, LogOut, Mail, UserRound, Users, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth, useProfile } from "../auth/AuthProvider";
-import { Wordmark } from "./Brand";
+import { BrandBand, Wordmark } from "./Brand";
 import { Avatar, cx } from "./ui";
 
 // `phone: false` keeps an item out of the phone tab bar (the avatar in the top bar opens Account).
@@ -35,9 +35,10 @@ export function AppShell() {
   return (
     <div className="min-h-dvh lg:flex">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-white px-5 py-8 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-white px-5 pt-9 pb-8 lg:flex">
+        <BrandBand className="absolute inset-x-0 top-0" />
         <div className="px-1">
-          <Wordmark size="sm" />
+          <Wordmark size="md" />
         </div>
         <p className="eyebrow mt-6 border-t border-line px-1 pt-5 text-muted">
           {profile.role === "admin" ? "Administrator" : "Employee portal"}
@@ -52,7 +53,7 @@ export function AppShell() {
                 cx(
                   "relative flex h-11 items-center gap-3 rounded-[3px] px-3 text-[15px] transition-colors",
                   isActive
-                    ? "bg-sand-100 font-semibold text-char-900 before:absolute before:inset-y-2 before:left-0 before:w-[2px] before:bg-char-900"
+                    ? "bg-teal-50 font-semibold text-teal-800 before:absolute before:inset-y-2 before:left-0 before:w-[2px] before:bg-teal-700"
                     : "font-medium text-char-600 hover:bg-char-50 hover:text-char-900",
                 )
               }
@@ -80,11 +81,14 @@ export function AppShell() {
       </aside>
 
       {/* Phone top bar */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-white/95 px-5 backdrop-blur lg:hidden">
-        <Wordmark size="sm" />
-        <NavLink to="/account" aria-label="Your account">
-          <Avatar name={profile.full_name} email={profile.email} size="sm" />
-        </NavLink>
+      <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur lg:hidden">
+        <BrandBand thin />
+        <div className="flex h-16 items-center justify-between px-4">
+          <Wordmark size="sm" layout="inline" />
+          <NavLink to="/account" aria-label="Your account">
+            <Avatar name={profile.full_name} email={profile.email} size="sm" />
+          </NavLink>
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-7 pb-28 sm:px-6 lg:px-10 lg:pt-12 lg:pb-12">
@@ -105,7 +109,7 @@ export function AppShell() {
                     cx(
                       "relative flex flex-col items-center gap-1 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide",
                       isActive
-                        ? "text-char-900 before:absolute before:top-0 before:left-1/2 before:h-[2px] before:w-10 before:-translate-x-1/2 before:bg-char-900"
+                        ? "text-teal-700 before:absolute before:top-0 before:left-1/2 before:h-[2px] before:w-10 before:-translate-x-1/2 before:bg-teal-700"
                         : "text-muted",
                     )
                   }

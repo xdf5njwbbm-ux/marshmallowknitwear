@@ -4,10 +4,34 @@
 @import "@fontsource-variable/eb-garamond/wght-italic.css";
 
 /*
- * Furniture Source look: black and white with warm showroom neutrals,
+ * Furniture Source look: the logo's teal and gold over white and warm showroom neutrals,
  * EB Garamond headings over Figtree text, square-cornered panels and thin rules.
  */
 @theme {
+  /* Logo teal (#006778): buttons, links, progress and active states. */
+  --color-teal-50: #eef7f8;
+  --color-teal-100: #d7ebee;
+  --color-teal-200: #acd4da;
+  --color-teal-300: #77b6c0;
+  --color-teal-400: #3f95a3;
+  --color-teal-500: #16798a;
+  --color-teal-600: #006f80;
+  --color-teal-700: #006778;
+  --color-teal-800: #00525f;
+  --color-teal-900: #003d47;
+
+  /* Logo gold (#e3a81c roof, #d69b13 lettering): rules, highlights and awards. */
+  --color-gold-50: #fdf8ea;
+  --color-gold-100: #fbf0d3;
+  --color-gold-200: #f6e0a6;
+  --color-gold-300: #efca6a;
+  --color-gold-400: #e8b73b;
+  --color-gold-500: #e3a81c;
+  --color-gold-600: #d69b13;
+  --color-gold-700: #8f6505;
+  --color-gold-800: #6f4f05;
+  --color-gold-900: #4f3804;
+
   /* Charcoal scale: text, buttons and dark panels. */
   --color-char-950: #0e0e0e;
   --color-char-900: #1a1a1a;
@@ -46,7 +70,7 @@
     @apply bg-canvas text-ink font-sans antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-char-900);
+    outline: 2px solid var(--color-teal-700);
     outline-offset: 2px;
   }
   button {
@@ -65,7 +89,7 @@
     width: 2.5rem;
     height: 2px;
     margin-top: 0.75rem;
-    background: currentColor;
+    background: var(--color-gold-500);
   }
   .title-rule-center::after {
     margin-inline: auto;
@@ -91,7 +115,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
-    color: var(--color-char-900);
+    color: var(--color-teal-700);
   }
 }
 

@@ -35,7 +35,7 @@ export function ReasonField({ value, onChange, label = "Reason (saved in the act
         rows={3}
         maxLength={500}
         required
-        className="w-full rounded-sm border border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none"
+        className="w-full rounded-sm border border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none"
       />
     </label>
   );
@@ -139,7 +139,7 @@ export default function Certifications() {
                 )}
               </div>
               <p className="flex items-center gap-1.5 text-sm text-ink">
-                <Award className="size-4 text-sand-600" aria-hidden />
+                <Award className="size-4 text-gold-600" aria-hidden />
                 {totals.find((t) => t.id === c.id)?.certified ?? 0} of {activeCount} active employees certified
               </p>
               {c.published && (

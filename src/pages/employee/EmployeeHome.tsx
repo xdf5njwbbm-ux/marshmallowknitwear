@@ -43,7 +43,7 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
       ) : (
         <Link
           to={`/certifications/${category.id}`}
-          className="block h-full rounded-[3px] border border-line bg-white transition-colors hover:border-char-900"
+          className="block h-full rounded-[3px] border border-line bg-white transition-colors hover:border-teal-700"
         >
           {content}
         </Link>
@@ -62,7 +62,7 @@ export default function EmployeeHome() {
       <section className="rounded-[3px] bg-sand-100 px-6 py-8 sm:px-10 sm:py-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="eyebrow text-sand-700">{greeting()}</p>
+            <p className="eyebrow text-gold-700">{greeting()}</p>
             <h1 className="title-rule mt-2 font-display text-[36px] leading-tight text-char-900 sm:text-[44px]">
               Welcome, {firstName(profile.full_name, "team member")}
             </h1>
@@ -75,7 +75,7 @@ export default function EmployeeHome() {
             <dl className="flex shrink-0 gap-8 border-t border-sand-300 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div>
                 <dt className="eyebrow text-sand-700">Authorized</dt>
-                <dd className="mt-1 font-display text-[40px] leading-none text-char-900">
+                <dd className="mt-1 font-display text-[40px] leading-none text-teal-700">
                   {certified}
                   <span className="text-2xl text-sand-600"> / {data.length}</span>
                 </dd>

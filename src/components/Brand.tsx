@@ -1,30 +1,57 @@
+import logoUrl from "../assets/furniture-source-logo.png";
 import { cx } from "./ui";
 
 /**
- * Text wordmark in the showroom's style: the store name in serif capitals over a small
- * tracked "Sales Academy" line. If the store hands over its official logo file, swap it in here.
+ * The store's logo (teal and gold roofline over "Furniture Source") with a small
+ * "Sales Academy" label. `stacked` puts the label under the logo; `inline` beside it.
  */
 export function Wordmark({
-  tone = "dark",
   size = "md",
+  layout = "stacked",
   align = "left",
 }: {
-  tone?: "light" | "dark";
   size?: "sm" | "md" | "lg";
+  layout?: "stacked" | "inline";
   align?: "left" | "center";
 }) {
-  const name = { sm: "text-[17px] tracking-[0.08em]", md: "text-[21px] tracking-[0.08em]", lg: "text-[30px] tracking-[0.07em]" }[size];
-  const sub = { sm: "text-[9px] tracking-[0.34em]", md: "text-[10px] tracking-[0.36em]", lg: "text-[11px] tracking-[0.4em]" }[size];
-  const ink = tone === "light" ? "text-white" : "text-char-900";
-  const rule = tone === "light" ? "bg-white/40" : "bg-char-900/30";
+  const logo = { sm: "h-11", md: "h-[70px]", lg: "h-[124px]" }[size];
+  const label = cx(
+    "font-semibold uppercase text-teal-800",
+    size === "lg" ? "text-[11px] tracking-[0.42em]" : "text-[9.5px] tracking-[0.36em]",
+  );
+
+  if (layout === "inline") {
+    return (
+      <div className="flex items-center gap-3 select-none">
+        <img src={logoUrl} alt="Furniture Source" className={cx(logo, "w-auto")} />
+        <span aria-hidden className="h-7 w-px bg-line" />
+        <span className={cx(label, "leading-tight")}>
+          Sales
+          <br />
+          Academy
+        </span>
+      </div>
+    );
+  }
+
   return (
-    <div className={cx("inline-flex flex-col leading-none select-none", align === "center" ? "items-center" : "items-start")}>
-      <span className={cx("font-display font-semibold uppercase", name, ink)}>Furniture Source</span>
-      <span className={cx("mt-1.5 flex items-center gap-2 font-semibold uppercase", sub, ink)}>
-        <span aria-hidden className={cx("h-px w-4", rule)} />
+    <div className={cx("inline-flex flex-col select-none", align === "center" ? "items-center" : "items-start")}>
+      <img src={logoUrl} alt="Furniture Source" className={cx(logo, "w-auto")} />
+      <span className={cx(label, "mt-2.5 flex items-center gap-2")}>
+        <span aria-hidden className="h-px w-4 bg-gold-500" />
         Sales Academy
-        <span aria-hidden className={cx("h-px w-4", rule, align === "left" && "hidden")} />
+        <span aria-hidden className="h-px w-4 bg-gold-500" />
       </span>
+    </div>
+  );
+}
+
+/** Thin gold-and-teal band, echoing the two rooflines in the logo. */
+export function BrandBand({ thin = false, className }: { thin?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={cx("flex", thin ? "h-1" : "h-1.5", className)}>
+      <span className="flex-1 bg-gold-500" />
+      <span className="flex-1 bg-teal-700" />
     </div>
   );
 }

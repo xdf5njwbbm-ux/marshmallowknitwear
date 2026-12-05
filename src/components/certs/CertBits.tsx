@@ -62,7 +62,7 @@ export function ProgressBar({ value, total, label }: { value: number; total: num
         aria-valuemax={total}
         aria-valuenow={value}
       >
-        <div className="h-full bg-char-900 transition-all" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-teal-700 transition-all" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

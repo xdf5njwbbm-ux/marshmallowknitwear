@@ -62,7 +62,7 @@ export default function Employees() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or email"
-            className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none"
+            className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none"
           />
         </label>
       </div>

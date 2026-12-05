@@ -79,7 +79,7 @@ function Result({ result, categoryId, onReview }: { result: SubmitResult; catego
       <div
         className={cx(
           "mx-auto grid size-16 place-items-center rounded-full",
-          result.newly_certified ? "bg-char-900 text-white" : result.passed ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700",
+          result.newly_certified ? "bg-gold-500 text-white" : result.passed ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700",
         )}
       >
         {result.newly_certified ? <Award className="size-8" /> : result.passed ? <CircleCheck className="size-8" /> : <CircleX className="size-8" />}
@@ -173,7 +173,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
               key={x.id}
               className={cx(
                 "h-1.5 flex-1 rounded-full",
-                i === index ? "bg-char-900" : answers[x.id] ? "bg-sand-500" : "bg-char-100",
+                i === index ? "bg-teal-700" : answers[x.id] ? "bg-sand-500" : "bg-char-100",
               )}
             />
           ))}
@@ -190,7 +190,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
                 key={o.id}
                 className={cx(
                   "flex cursor-pointer items-start gap-3 rounded-sm border p-4 text-[15px] leading-relaxed transition-colors",
-                  selected ? "border-char-900 bg-char-50 ring-2 ring-char-900" : "border-line hover:border-char-600/40 hover:bg-char-50/50",
+                  selected ? "border-teal-700 bg-char-50 ring-2 ring-teal-700" : "border-line hover:border-char-600/40 hover:bg-char-50/50",
                 )}
               >
                 <input

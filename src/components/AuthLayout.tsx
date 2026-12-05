@@ -1,32 +1,36 @@
 import type { ReactNode } from "react";
-import { Wordmark } from "./Brand";
+import { BrandBand, Wordmark } from "./Brand";
 
 /** Split screen for sign-in, invitations and password resets. Stacks on phones. */
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-white lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:bg-canvas">
-      {/* Phone: a white masthead with the wordmark centred, like the showroom site. */}
-      <header className="flex justify-center border-b border-line px-6 py-6 lg:hidden">
-        <Wordmark size="md" align="center" />
+      {/* Phone: a white masthead with the logo centred. */}
+      <header className="relative border-b border-line bg-white lg:hidden">
+        <BrandBand />
+        <div className="flex justify-center px-6 pt-6 pb-5">
+          <Wordmark size="md" align="center" />
+        </div>
       </header>
 
-      {/* Desktop: charcoal panel. */}
-      <aside className="relative hidden flex-col justify-between bg-char-900 px-14 py-14 text-white lg:flex lg:min-h-dvh">
-        <Wordmark tone="light" size="md" />
+      {/* Desktop: white panel with the logo. */}
+      <aside className="relative hidden flex-col justify-between border-r border-line bg-white px-14 pt-16 pb-12 lg:flex lg:min-h-dvh">
+        <BrandBand className="absolute inset-x-0 top-0" />
+        <Wordmark size="lg" />
         <div className="max-w-md">
-          <p className="eyebrow text-sand-300">Employee training</p>
-          <p className="mt-5 font-display text-[50px] leading-[1.04]">
+          <p className="eyebrow text-gold-700">Employee training</p>
+          <p className="mt-5 font-display text-[50px] leading-[1.04] text-char-900">
             Know the floor.
             <br />
             Know the product.
             <br />
-            <em className="text-sand-300">Close with confidence.</em>
+            <em className="text-teal-700">Close with confidence.</em>
           </p>
-          <p className="mt-7 max-w-sm text-base leading-relaxed text-white/65">
+          <p className="mt-7 max-w-sm text-base leading-relaxed text-muted">
             Lessons, quizzes and product certifications for the Furniture Source sales team.
           </p>
         </div>
-        <p className="text-xs tracking-wide text-white/40">
+        <p className="text-xs tracking-wide text-muted">
           Jacksonville &amp; Daytona Beach showrooms · For Furniture Source employees only
         </p>
       </aside>

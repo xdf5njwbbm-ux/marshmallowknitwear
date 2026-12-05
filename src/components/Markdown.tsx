@@ -53,8 +53,8 @@ export function Markdown({ source }: { source: string }) {
         i += 1;
       }
       blocks.push(
-        <aside key={key} className="my-5 flex gap-3 border-l-2 border-char-900 bg-sand-100 p-4 text-[15px] leading-relaxed text-char-900">
-          <Lightbulb className="mt-0.5 size-5 shrink-0 text-char-900" aria-hidden />
+        <aside key={key} className="my-5 flex gap-3 border-l-2 border-gold-500 bg-gold-50 p-4 text-[15px] leading-relaxed text-char-900">
+          <Lightbulb className="mt-0.5 size-5 shrink-0 text-gold-700" aria-hidden />
           <p>{inline(quote.join(" "))}</p>
         </aside>,
       );
@@ -102,7 +102,7 @@ export function Markdown({ source }: { source: string }) {
         <ul key={key} className="my-4 space-y-2 pl-1">
           {items.map((item, j) => (
             <li key={j} className="flex gap-3 leading-relaxed">
-              <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-char-900" aria-hidden />
+              <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-teal-700" aria-hidden />
               <span>{inline(item)}</span>
             </li>
           ))}
@@ -120,7 +120,7 @@ export function Markdown({ source }: { source: string }) {
         <ol key={key} className="my-4 space-y-2.5">
           {items.map((item, j) => (
             <li key={j} className="flex gap-3 leading-relaxed">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-char-900 text-xs font-bold text-white">{j + 1}</span>
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-teal-700 text-xs font-bold text-white">{j + 1}</span>
               <span>{inline(item)}</span>
             </li>
           ))}

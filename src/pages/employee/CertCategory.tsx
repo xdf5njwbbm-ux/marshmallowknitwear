@@ -65,7 +65,7 @@ function Summary({ detail }: { detail: CertDetail }) {
           <ul className="mt-2 space-y-1.5 text-[15px] text-ink">
             {detail.blockers.map((b) => (
               <li key={b} className="flex gap-2.5">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-char-900" aria-hidden />
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-700" aria-hidden />
                 {b}
               </li>
             ))}

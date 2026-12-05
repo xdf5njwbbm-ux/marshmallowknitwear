@@ -21,9 +21,9 @@ type ButtonSize = "sm" | "md" | "lg";
 
 export function buttonClasses(variant: ButtonVariant = "dark", size: ButtonSize = "md", className?: string): string {
   const styles = {
-    primary: "bg-char-900 text-white hover:bg-char-700",
-    dark: "bg-char-900 text-white hover:bg-char-700",
-    outline: "bg-white text-char-900 border border-char-900/25 hover:border-char-900 hover:bg-white",
+    primary: "bg-teal-700 text-white hover:bg-teal-800",
+    dark: "bg-teal-700 text-white hover:bg-teal-800",
+    outline: "bg-white text-char-900 border border-char-900/25 hover:border-teal-700 hover:text-teal-800 hover:bg-white",
     ghost: "text-char-800 hover:bg-char-50",
     danger: "bg-white text-red-800 border border-red-300 hover:border-red-700 hover:bg-red-50",
   }[variant];
@@ -106,7 +106,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           aria-describedby={describedBy}
           className={cx(
             "h-12 w-full rounded-[3px] border bg-white px-3.5 text-[16px] text-ink placeholder:text-muted/70 transition-colors",
-            "focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none",
+            "focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none",
             "read-only:bg-char-50 read-only:text-muted",
             error ? "border-red-400" : "border-line",
             trailing ? "pr-12" : "",
@@ -138,7 +138,7 @@ const badgeTones = {
   red: "bg-red-50 text-red-800 ring-red-700/25",
   gray: "bg-char-50 text-char-600 ring-char-900/10",
   sand: "bg-sand-100 text-char-800 ring-sand-400/60",
-  dark: "bg-char-900 text-white ring-char-900",
+  dark: "bg-teal-700 text-white ring-teal-700",
 };
 
 export function Badge({ tone = "gray", children }: { tone?: keyof typeof badgeTones; children: ReactNode }) {
@@ -239,7 +239,7 @@ export function Avatar({ name, email, size = "md" }: { name: string; email: stri
   return (
     <span
       aria-hidden
-      className={cx("grid shrink-0 place-items-center rounded-full bg-char-900 font-semibold tracking-wider text-white", dims)}
+      className={cx("grid shrink-0 place-items-center rounded-full bg-teal-700 font-semibold tracking-wider text-white", dims)}
     >
       {initials(name, email)}
     </span>
@@ -269,7 +269,7 @@ export function Chips<T extends string>({
             onClick={() => onChange(o.value)}
             className={cx(
               "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[3px] border px-3.5 text-sm font-semibold transition-colors",
-              active ? "border-char-900 bg-char-900 text-white" : "border-line bg-white text-char-800 hover:border-char-900",
+              active ? "border-teal-700 bg-teal-700 text-white" : "border-line bg-white text-char-800 hover:border-teal-700",
             )}
           >
             {o.label}
