@@ -105,7 +105,24 @@ async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> 
 }
 
 // Employee
-export const fetchOnboarding = () => rpc<OnboardingStatus>("onboarding_status");
+export async function fetchOnboarding(): Promise<OnboardingStatus> {
+  try {
+    return await rpc<OnboardingStatus>("onboarding_status");
+  } catch (e) {
+    // Until the onboarding database update is installed, don't block anyone's training.
+    if ((e as { code?: string })?.code === "PGRST202") {
+      return {
+        required: false,
+        step: "not_needed",
+        answers: { ...EMPTY_ANSWERS },
+        welcome_seen_at: null,
+        completed_at: null,
+        video: { kind: "none", video_path: null, embed_url: null, poster_path: null, updated_at: new Date().toISOString() },
+      };
+    }
+    throw e;
+  }
+}
 export const saveOnboarding = (answers: Partial<Answers>, welcomeSeen = false) =>
   rpc<OnboardingStatus>("onboarding_save", { p_answers: answers, p_welcome_seen: welcomeSeen });
 export const completeOnboarding = (answers: Answers) =>

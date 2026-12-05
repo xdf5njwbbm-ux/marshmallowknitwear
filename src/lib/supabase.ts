@@ -48,6 +48,7 @@ export function friendly(e: unknown): string {
   if (/banned/i.test(message)) return "This account is deactivated. Contact your manager.";
   if (/Email not confirmed/i.test(message)) return "This account isn't active yet. Use the link in your invitation email.";
   if (/rate limit|too many/i.test(message)) return "Too many attempts. Wait a few minutes and try again.";
+  if (/Could not find the function/i.test(message)) return "This part of the academy is waiting on a database update.";
   if (/JWT|permission denied|42501|Administrator access required/i.test(message)) {
     return "You don't have access to that. Try signing out and back in.";
   }
