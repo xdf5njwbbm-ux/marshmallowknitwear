@@ -64,12 +64,12 @@ select id as b_l2 from public.cert_lessons where key = 'bedroom.panel-sleigh' \g
 select id as b_c1 from public.cert_assessments where key = 'bedroom.frames.check' \gset
 select id as b_ident from public.cert_assessments where key = 'bedroom.identification' \gset
 select id as b_fin from public.cert_assessments where key = 'bedroom.final' \gset
-select id as b_brands from public.cert_lessons where key = 'bedroom.brands' \gset
+select id as b_protect from public.cert_lessons where key = 'bedroom.protection' \gset
 
 -- ---------------------------------------------------------------- content
-select tests.ok('bedroom content loaded: 14 lessons, 2 waiting on store content',
+select tests.ok('bedroom content loaded: 14 lessons, 1 waiting on store content',
   (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 14
-  and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 2);
+  and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 1);
 select tests.ok('every published bedroom lesson has a knowledge check with enough questions',
   not exists (select 1 from public.cert_lessons l
                where l.category_id = 'bedroom' and l.content_status = 'published'
@@ -287,11 +287,11 @@ select tests.ok('a bedroom knowledge check draws 10 questions with 4 shuffled op
   and (select bool_and(jsonb_array_length(q -> 'options') = 4)
          from jsonb_array_elements(public.cert_start_attempt(:'b_c1') -> 'questions') q));
 select tests.throws('a lesson waiting on store content cannot be completed',
-  format($$select public.cert_complete_lesson(%L)$$, :'b_brands'), 'P0001');
+  format($$select public.cert_complete_lesson(%L)$$, :'b_protect'), 'P0001');
 select tests.throws('the bedroom final exam waits on store content',
   format($$select public.cert_start_attempt(%L)$$, :'b_fin'), 'P0001');
 select tests.ok('the employee is told what store content is missing',
-  (tests.my('bedroom') -> 'blockers')::text like '%Waiting on store content%Bedroom manufacturers and brands%');
+  (tests.my('bedroom') -> 'blockers')::text like '%Waiting on store content%protection plan%');
 rollback;
 
 -- ---------------------------------------------------------------- history is append-only
