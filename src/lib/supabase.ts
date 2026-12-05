@@ -1,8 +1,14 @@
 import { createClient, FunctionsFetchError, FunctionsHttpError } from "@supabase/supabase-js";
 
 // Publishable values only. Row-level security and the Edge Functions protect the data.
-const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? "";
-const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ?? "";
+// The live academy project is the default; VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY override it
+// (local development, the mocked UI test build, or a different project).
+const DEFAULT_SUPABASE_URL = "https://enaptnexhwpigpwuncwh.supabase.co";
+const DEFAULT_SUPABASE_KEY = "sb_publishable_entA8gvk8sAyRG9hMHBAAQ_oyvwEJL-";
+
+// `||` (not `??`) so an empty value, e.g. an unset GitHub Actions variable, falls back to the default.
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || DEFAULT_SUPABASE_URL;
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || DEFAULT_SUPABASE_KEY;
 
 export const isConfigured = Boolean(url && key);
 

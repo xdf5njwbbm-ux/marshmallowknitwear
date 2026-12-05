@@ -89,12 +89,11 @@ This works only once. To hand the role to someone else later, invite them as an 
 ### 6. GitHub Pages
 
 1. **Settings → Pages → Source: GitHub Actions.**
-2. **Settings → Secrets and variables → Actions → Variables**:
-   - `SUPABASE_URL`: `https://YOUR-PROJECT-REF.supabase.co`
-   - `SUPABASE_ANON_KEY`: the project's publishable (anon) key
-   - `CUSTOM_DOMAIN` (optional): for example `training.furnituresourcefl.com`
+2. **Settings → Secrets and variables → Actions → Variables** (all optional):
+   - `SUPABASE_URL` / `SUPABASE_ANON_KEY`: only needed to point the site at a different project. The live project's URL and publishable key (`enaptnexhwpigpwuncwh`) are built into `src/lib/supabase.ts` as defaults. Both are public by design.
+   - `CUSTOM_DOMAIN`: for example `training.furnituresourcefl.com`
 
-Every push to `main` runs the tests and then deploys. Without the two Supabase variables, the site shows an "Almost ready" setup screen.
+Every push to `main` runs the tests and then deploys.
 
 ### 7. Custom domain (optional)
 
