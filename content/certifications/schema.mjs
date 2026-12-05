@@ -17,7 +17,7 @@
 // questions at the end of a list and never reorder. Removing an item retires it; history is kept.
 
 export const KINDS = ["identification", "configuration", "materials", "brand", "scenario", "protection_plan", "final"];
-export const LESSON_CHECK_DEFAULTS = { pass: 80, count: 5 };
+export const LESSON_CHECK_DEFAULTS = { pass: 80, count: 10 };
 const KEY = /^[a-z0-9_.-]{3,80}$/;
 
 /** Flattens a content file into rows, or throws with every problem found. */

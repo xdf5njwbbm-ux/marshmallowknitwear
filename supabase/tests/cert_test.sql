@@ -282,8 +282,8 @@ select tests.ok('the retraining is recorded in the history',
 
 -- Bedroom: content waiting on the store blocks the final exam and certification, not the rest
 select public.cert_complete_lesson(:'b_l1');
-select tests.ok('a bedroom knowledge check draws 5 questions with 4 shuffled options each',
-  jsonb_array_length(public.cert_start_attempt(:'b_c1') -> 'questions') = 5
+select tests.ok('a bedroom knowledge check draws 10 questions with 4 shuffled options each',
+  jsonb_array_length(public.cert_start_attempt(:'b_c1') -> 'questions') = 10
   and (select bool_and(jsonb_array_length(q -> 'options') = 4)
          from jsonb_array_elements(public.cert_start_attempt(:'b_c1') -> 'questions') q));
 select tests.throws('a lesson waiting on store content cannot be completed',

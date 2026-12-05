@@ -102,7 +102,7 @@ def lesson_items():
         if chk:
             cstate = "passed" if i in cert["passed"] else "locked" if i not in cert["done"] else "available"
             check = {"id": f"c-{i}", "title": chk["title"], "kind": "lesson_check", "state": cstate, "required": True,
-                     "pass_percent": 80, "question_count": 5, "best_score": 100 if i in cert["passed"] else None,
+                     "pass_percent": 80, "question_count": 10, "best_score": 100 if i in cert["passed"] else None,
                      "last_score": None, "last_attempt_id": None, "open_attempt_id": None, "locked_reason": None}
         if not awaiting:
             prev_ok = prev_ok and i in cert["done"] and i in cert["passed"]
@@ -179,11 +179,11 @@ def cert_rpc(name, body, route):
         return reply(route, {"ok": True, "already": False, "status": "in_progress"})
     if name == "cert_start_attempt":
         i = int(body["p_assessment"].split("-")[1])
-        qs = QUESTIONS[B_CHECKS[B_LESSONS[i]["key"]]["key"]][:5]
+        qs = QUESTIONS[B_CHECKS[B_LESSONS[i]["key"]]["key"]][:10]
         cert["current"] = {"i": i, "qs": qs}
         return reply(route, {"attempt_id": f"att-{i}", "started_at": iso(now), "submitted_at": None,
                              "assessment": {"id": f"c-{i}", "kind": "lesson_check", "title": B_CHECKS[B_LESSONS[i]["key"]]["title"],
-                                            "description": "", "pass_percent": 80, "question_count": 5, "category_id": "bedroom",
+                                            "description": "", "pass_percent": 80, "question_count": 10, "category_id": "bedroom",
                                             "lesson_id": f"l-{i}"},
                              "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"]} for q in qs],
                              "answers": {}})
@@ -193,11 +193,11 @@ def cert_rpc(name, body, route):
     if name == "cert_submit_attempt":
         cur = cert["current"]
         correct = sum(1 for q in cur["qs"] if cert["answers"].get(q["key"]) == "a")
-        passed = correct * 100 >= 80 * 5
+        passed = correct * 100 >= 80 * 10
         if passed:
             cert["passed"].add(cur["i"])
-        return reply(route, {"attempt_id": f"att-{cur['i']}", "score": correct * 20, "passed": passed, "correct": correct,
-                             "total": 5, "missed": 5 - correct, "pass_percent": 80, "category_id": "bedroom",
+        return reply(route, {"attempt_id": f"att-{cur['i']}", "score": correct * 10, "passed": passed, "correct": correct,
+                             "total": 10, "missed": 10 - correct, "pass_percent": 80, "category_id": "bedroom",
                              "assessment": {"id": f"c-{cur['i']}", "title": "check", "kind": "lesson_check", "lesson_id": None},
                              "status": "in_progress", "newly_certified": False})
     if name == "cert_review_attempt":
@@ -231,7 +231,7 @@ def cert_rpc(name, body, route):
                  "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None},
                 {"id": "att-0b", "assessment_id": "c-0", "title": B_CHECKS[B_LESSONS[0]["key"]]["title"], "kind": "lesson_check",
                  "cycle": 1, "started_at": iso(now - timedelta(hours=4)), "submitted_at": iso(now - timedelta(hours=4)),
-                 "score": 60, "passed": False, "correct": 3, "total": 5, "pass_percent": 80, "reviewed_at": iso(now - timedelta(hours=4)),
+                 "score": 60, "passed": False, "correct": 6, "total": 10, "pass_percent": 80, "reviewed_at": iso(now - timedelta(hours=4)),
                  "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None}]
             d["suspensions"], d["assignments"] = [], []
             cats.append(d)
@@ -239,14 +239,14 @@ def cert_rpc(name, body, route):
                                           "status": "active", "created_at": EMPLOYEE["created_at"]},
                              "categories": cats, "history": [{**h, "category_id": "bedroom", "by_admin": False} for h in detail("bedroom")["history"]]})
     if name == "admin_cert_attempt":
-        qs = QUESTIONS[B_CHECKS[B_LESSONS[0]["key"]]["key"]][:5]
+        qs = QUESTIONS[B_CHECKS[B_LESSONS[0]["key"]]["key"]][:10]
         return reply(route, {"attempt": {"id": "att-0b", "cycle": 1, "started_at": iso(now), "submitted_at": iso(now), "score": 60,
-                                         "passed": False, "correct": 3, "total": 5, "pass_percent": 80, "reviewed_at": iso(now),
+                                         "passed": False, "correct": 6, "total": 10, "pass_percent": 80, "reviewed_at": iso(now),
                                          "invalidated_at": None, "invalidated_reason": None, "abandoned_at": None},
                              "assessment": {"id": "c-0", "title": B_CHECKS[B_LESSONS[0]["key"]]["title"], "kind": "lesson_check", "category_id": "bedroom"},
                              "employee": {"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"]},
                              "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"], "correct_option": "a",
-                                            "chosen_option": "a" if k < 3 else "b", "is_correct": k < 3, "explanation": q["explanation"]}
+                                            "chosen_option": "a" if k < 6 else "b", "is_correct": k < 6, "explanation": q["explanation"]}
                                            for k, q in enumerate(qs)]})
     if name in ("admin_cert_suspend", "admin_cert_reinstate", "admin_cert_require_retake", "admin_cert_assign_training"):
         return reply(route, detail("bedroom"))
@@ -513,18 +513,18 @@ def run(page: Page, tag: str):
     page.get_by_role("button", name="Mark lesson complete").click()
     page.get_by_role("link", name="Start").click()
     page.get_by_role("button", name="Start").click()
-    for n in range(5):
-        page.get_by_text(f"Question {n + 1} of 5").wait_for()
+    for n in range(10):
+        page.get_by_text(f"Question {n + 1} of 10").wait_for()
         radios = page.get_by_role("radio")
         radios.nth(1 if n == 0 else 0).check()
         page.get_by_text("Answer saved").wait_for()
         if n == 0:
             shot("03c-quiz")
-        if n < 4:
+        if n < 9:
             page.get_by_role("button", name="Next").click()
     page.get_by_role("button", name="Submit").click()
     page.get_by_role("dialog").get_by_role("button", name="Submit").click()
-    page.get_by_text("80%").first.wait_for()
+    page.get_by_text("90%").first.wait_for()  # one wrong out of 10
     page.get_by_role("heading", name="Passed").wait_for()
     shot("03d-result")
     page.get_by_role("button", name="Review missed questions").click()
