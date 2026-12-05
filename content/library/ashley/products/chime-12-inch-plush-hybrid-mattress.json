@@ -1,0 +1,87 @@
+{
+  "id": "chime-12-inch-plush-hybrid-mattress",
+  "category": "mattresses",
+  "name": "Chime 12 Inch Plush Hybrid Mattress",
+  "itemNumber": "M69731 (queen)",
+  "type": "Hybrid mattress in a box, ultra plush",
+  "source": "https://www.ashleyfurniture.com/p/chime_12_inch_hybrid_twin_mattress_in_a_box/M69711.html",
+  "summary": "An Ashley Sleep hybrid that combines gel memory foam and comfort foams over pocketed coils. It ships compressed in a box and has a 10-year non-prorated warranty.",
+  "images": [
+    "https://cdn.ashley.com/assets/22-AHSNAT-ChimeCGI-12inINSPG-MIB.jpg",
+    "https://cdn.ashley.com/assets/M69731-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/Chime_M697_2573x1050.jpg",
+    "https://cdn.ashley.com/assets/M69731-M9X632-MOOD-A.jpg",
+    "https://cdn.ashley.com/assets/M69731-M80X32-DETAIL.jpg",
+    "https://cdn.ashley.com/assets/M697-SW-BOX-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/ExplMattLayersCopy_M69731.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/M69711-Chime-12-Inch-Hybrid-DIM.jpg",
+  "options": [
+    {
+      "name": "Twin",
+      "itemNumber": "M69711"
+    },
+    {
+      "name": "Full",
+      "itemNumber": "M69721"
+    },
+    {
+      "name": "Queen",
+      "itemNumber": "M69731"
+    },
+    {
+      "name": "King",
+      "itemNumber": "M69741"
+    },
+    {
+      "name": "California King",
+      "itemNumber": "M69751"
+    }
+  ],
+  "dimensions": [
+    [
+      "Height",
+      "12\""
+    ],
+    [
+      "Twin",
+      "74.41\" x 37.99\""
+    ]
+  ],
+  "weight": "Twin 53.8 lbs (24.40 kg)",
+  "materials": [
+    "Cover fabric listed as a blend of viscose, polyester, filament poly, para-aramid fiber and barrier coating; Ashley also lists a 100% polyester body fabric"
+  ],
+  "construction": [
+    "0.75\" high density gel memory foam for lumbar support",
+    "1.5\" high density super soft quilt foam",
+    "1\" upholstery grade comfort support foam",
+    "Individually wrapped (pocketed) coils",
+    "2 perimeter rows of 9\" 13-gauge pocketed coils"
+  ],
+  "comfort": [
+    "Comfort level: ultra plush (the name says Plush)",
+    "CertiPUR-US certified foams"
+  ],
+  "features": [
+    "Ships compressed in a box. Allow 48 hours to fully expand after opening",
+    "Adjustable base compatible",
+    "Foundation or box spring sold separately"
+  ],
+  "pieces": [],
+  "careTypes": [
+    "mattress"
+  ],
+  "careNotes": [
+    "A mattress protector is sold separately as an accessory"
+  ],
+  "warrantyType": "ashley-sleep",
+  "warrantyNote": "10-year non-prorated warranty. Ashley notes that buying the mattress and foundation from two different brands may void the warranty.",
+  "teaching": "**Hybrid** means foam layers on top of a coil support system. The Chime 12 inch hybrid has about 3 inches of foam (gel memory foam, quilt foam and comfort foam) over individually wrapped coils.\n\n**Why wrapped coils matter:** each coil moves on its own, so a partner's movement transfers less than with connected coils. The two perimeter rows of firmer 13-gauge coils reinforce the edges.\n\n**Comfort:** Ashley rates it ultra plush, so it suits customers who want to sink in, often side sleepers. Have them lie on it in their usual position.\n\n**Mattress in a box:** it arrives compressed. Tell the customer to allow 48 hours to fully expand.\n\n**Learn the size codes:** the last two digits are the size: 11 twin, 21 full, 31 queen, 41 king, 51 California king.\n\n**Protect the warranty:** 10 years, non-prorated. Ashley warns that mixing the mattress and foundation brands may void it, so pair it with an Ashley foundation or a compatible adjustable base.",
+  "notOnPage": [
+    "Dimensions for sizes other than twin",
+    "Cooling features",
+    "Weight for sizes other than twin"
+  ],
+  "checked": "2026-12-05"
+}

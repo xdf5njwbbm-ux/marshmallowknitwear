@@ -140,9 +140,9 @@ def summary(cid, status=None):
     return {"category": cat_info(cid), "status": status or ("in_progress" if done else "locked"), "authorized": status == "certified",
             "complete": status == "certified", "certified_at": iso(now - timedelta(days=2)) if status == "certified" else None,
             "suspension": None,
-            "counts": {"lessons_done": done, "lessons_total": 14, "checks_passed": passed, "checks_total": 13,
-                       "exams_passed": 0, "exams_total": 5},
-            "blockers": [f"Finish the lessons: {done} of 14 done.", f"Pass the lesson knowledge checks: {passed} of 13 passed.",
+            "counts": {"lessons_done": done, "lessons_total": 13, "checks_passed": passed, "checks_total": 12,
+                       "exams_passed": 0, "exams_total": 4},
+            "blockers": [f"Finish the lessons: {done} of 13 done.", f"Pass the lesson knowledge checks: {passed} of 12 passed.",
                          "Pass the Furniture identification quiz (85% or higher).",
                          "Waiting on store content from your manager: Presenting the protection plan for bedroom furniture."]}
 
@@ -213,7 +213,7 @@ def cert_rpc(name, body, route):
         def cells(status_for_bedroom):
             return {c: {"status": status_for_bedroom if c == "bedroom" else "locked", "authorized": status_for_bedroom == "certified" and c == "bedroom",
                         "certified_at": None, "counts": summary(c)["counts"]} for c, _, _ in CATS}
-        return reply(route, {"categories": [{**cat_info(c), "lessons": 14 if c == "bedroom" else 0, "awaiting": 1 if c == "bedroom" else 0}
+        return reply(route, {"categories": [{**cat_info(c), "lessons": 13 if c == "bedroom" else 0, "awaiting": 1 if c == "bedroom" else 0}
                                             for c, _, _ in CATS],
                              "employees": [{"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"],
                                             "account_status": "active", "cells": cells("in_progress")},
@@ -438,6 +438,8 @@ def run(page: Page, tag: str):
     page.route(f"{API}/**", handle)
     thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
     page.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
+    # Ashley's product photos: a stand-in image, so the run doesn't depend on Ashley's servers.
+    page.route("https://cdn.ashley.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
 
     def shot(name):
         page.wait_for_timeout(350)
@@ -529,6 +531,36 @@ def run(page: Page, tag: str):
     page.get_by_role("button", name="Review missed questions").click()
     page.get_by_text("Missed question 1").wait_for()
     shot("03e-review")
+
+    # Ashley Product Library: reading only, no quizzes.
+    page.get_by_role("link", name="Ashley Library").first.click()
+    page.get_by_role("heading", name="Ashley Product Library").wait_for()
+    assert page.get_by_role("heading", name="Browse by category").is_visible()
+    for name in ["Sofas and sectionals", "Recliners and power reclining furniture", "Mattresses", "Accessories and other merchandise"]:
+        page.get_by_role("heading", name=name).wait_for()
+    shot("04-library")
+    page.get_by_role("link", name=re.compile("^Sofas and sectionals")).click()
+    page.get_by_role("heading", name="What to know").wait_for()
+    page.get_by_role("cell", name="Modular sectional").wait_for()
+    shot("04a-library-category")
+    page.get_by_role("link", name=re.compile("Aviemore 2-Piece Sectional")).click()
+    page.get_by_role("heading", name="Aviemore 2-Piece Sectional with Chaise").wait_for()
+    for heading in ["What you're selling", "Colors and options", "Pieces and configuration", "Dimensions",
+                    "Materials and construction", "Care", "Warranty", "Not listed by Ashley"]:
+        page.get_by_role("heading", name=heading, exact=True).wait_for()
+    page.get_by_text("Item 24305S1").wait_for()
+    page.get_by_role("rowheader", name="Upholstery frame").wait_for()
+    assert page.get_by_role("radio").count() == 0, "the library must not contain quiz questions"
+    page.get_by_role("button", name="Show photo 2").click()
+    shot("04b-library-product")
+    page.get_by_role("link", name=re.compile("Modmax")).click()
+    page.get_by_role("heading", name=re.compile("Modmax 5-Piece")).wait_for()
+    page.goto(f"{BASE}/library/guide")
+    page.get_by_role("heading", name="Reading Ashley item numbers").wait_for()
+    page.get_by_role("heading", name="Ashley Sleep mattresses and foundations").wait_for()
+    shot("04c-library-guide")
+    page.goto(f"{BASE}/library/sofas-sectionals/not-a-product")
+    page.get_by_role("heading", name="That page isn't in the library").wait_for()
     page.goto(f"{BASE}/admin")
     page.wait_for_url(re.compile(r".*/home$"))  # employees can't open admin pages
     page.goto(f"{BASE}/account")
@@ -616,10 +648,8 @@ def run(page: Page, tag: str):
     shot("14-admin-attempt-review")
     page.goto(f"{BASE}/admin/lessons/l-2")
     page.get_by_text("Administrator preview").wait_for()
-    page.goto(f"{BASE}/admin/lessons/l-9")
-    page.get_by_role("heading", name="Reading an Ashley item number").wait_for()
-    page.get_by_role("cell", name="Queen headboard").wait_for()
-    shot("15-brand-lesson")
+    page.goto(f"{BASE}/library")  # administrators can open the library too
+    page.get_by_role("heading", name="Ashley Product Library").wait_for()
 
     page.goto(f"{BASE}/forgot-password")
     page.wait_for_url(re.compile(r".*/admin$"))  # signed in: skip the public page

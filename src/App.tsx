@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthProvider";
 import { PublicOnly, RequireAuth, RootRedirect } from "./auth/guards";
-import { OnboardingGate } from "./auth/OnboardingGate";
+import { LibraryGate, OnboardingGate } from "./auth/OnboardingGate";
 import { AppShell } from "./components/AppShell";
 import { FullScreenSpinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
@@ -29,6 +29,10 @@ const AdminOnboarding = lazy(() => import("./pages/admin/Onboarding"));
 const OnboardingLayout = lazy(() => import("./pages/onboarding/OnboardingLayout"));
 const Welcome = lazy(() => import("./pages/onboarding/Welcome"));
 const AboutYou = lazy(() => import("./pages/onboarding/AboutYou"));
+const LibraryHome = lazy(() => import("./pages/library/LibraryHome"));
+const LibraryGuide = lazy(() => import("./pages/library/LibraryGuide"));
+const LibraryCategory = lazy(() => import("./pages/library/LibraryCategory"));
+const LibraryProduct = lazy(() => import("./pages/library/LibraryProduct"));
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
@@ -66,6 +70,12 @@ export default function App() {
               <Route path="/certifications/:category" element={<CertCategory />} />
               <Route path="/certifications/:category/lessons/:lessonId" element={<Lesson />} />
               <Route path="/certifications/:category/assessments/:assessmentId" element={<Assessment />} />
+            </Route>
+            <Route element={<RequireAuth><LibraryGate><AppShell /></LibraryGate></RequireAuth>}>
+              <Route path="/library" element={<LibraryHome />} />
+              <Route path="/library/guide" element={<LibraryGuide />} />
+              <Route path="/library/:category" element={<LibraryCategory />} />
+              <Route path="/library/:category/:productId" element={<LibraryProduct />} />
             </Route>
             <Route element={<RequireAuth role="admin"><AppShell /></RequireAuth>}>
               <Route path="/admin" element={<Overview />} />

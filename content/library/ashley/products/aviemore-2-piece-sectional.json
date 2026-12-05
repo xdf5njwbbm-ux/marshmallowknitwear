@@ -1,0 +1,94 @@
+{
+  "id": "aviemore-2-piece-sectional",
+  "category": "sofas-sectionals",
+  "name": "Aviemore 2-Piece Sectional with Chaise",
+  "itemNumber": "24305S2",
+  "type": "Stationary sectional (2 pieces)",
+  "source": "https://www.ashleyfurniture.com/p/aviemore_2-piece_sectional_with_chaise/24305S2.html",
+  "summary": "A two-piece sectional made of a left-arm facing sofa and a right-arm facing corner chaise, with a platform foundation. It comes in three colors and either chaise side.",
+  "images": [
+    "https://cdn.ashley.com/assets/24305-66-17-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/24305-66-17-AGR.jpg",
+    "https://cdn.ashley.com/assets/24305-66-17-BACK-SW-AGR.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/24305-66-17-DIM-CD.jpg",
+  "options": [
+    {
+      "name": "Stone, chaise on the right",
+      "itemNumber": "24305S2",
+      "swatch": "https://cdn.ashley.com/assets/24305-BODY-A-SWATCH-500.jpg"
+    },
+    {
+      "name": "Stone, chaise on the left",
+      "itemNumber": "24305S1",
+      "swatch": "https://cdn.ashley.com/assets/24305-BODY-A-SWATCH-500.jpg"
+    },
+    {
+      "name": "Spice",
+      "itemNumber": "24304S2",
+      "swatch": "https://cdn.ashley.com/assets/24304-BODY-A-SWATCH-500.jpg"
+    },
+    {
+      "name": "Ink",
+      "itemNumber": "24303S2",
+      "swatch": "https://cdn.ashley.com/assets/24303-BODY-A-SWATCH-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "110\" W x 90\" D x 37\" H"
+    ],
+    [
+      "Sofa piece",
+      "76\" W x 37\" D x 37\" H"
+    ],
+    [
+      "Chaise piece",
+      "34\" W x 90\" D x 37\" H"
+    ]
+  ],
+  "weight": "Sofa 112 lbs (50.80 kg); chaise 119 lbs (53.98 kg)",
+  "materials": [
+    "Polyester upholstery",
+    "Body and some toss pillows: 100% polyester",
+    "Other toss pillows: 73% polyester, 27% rayon"
+  ],
+  "construction": [
+    "Reinforced frame for added stability",
+    "Platform foundation instead of sinuous springs. Ashley says it resists sagging 3 times better than a spring system after 20,000 test cycles",
+    "Attached back cushions, loose seat cushions",
+    "Exposed feet with a faux wood finish",
+    "Compatible with other items in the 24305 series, sold separately"
+  ],
+  "comfort": [
+    "High-quality foam cushions wrapped in poly fiber",
+    "Accent pillows with soft polyfill"
+  ],
+  "features": [
+    "Accent pillows included"
+  ],
+  "pieces": [
+    {
+      "name": "Left-arm facing sofa",
+      "dimensions": "76\" W x 37\" D x 37\" H"
+    },
+    {
+      "name": "Right-arm facing corner chaise",
+      "dimensions": "34\" W x 90\" D x 37\" H"
+    }
+  ],
+  "assembly": "Assembly required, about 5 minutes. Ashley suggests two or more people.",
+  "careTypes": [
+    "upholstery"
+  ],
+  "careNotes": [],
+  "warrantyType": "stationary",
+  "teaching": "This is the clearest way to learn **how Ashley sectionals are built and named**.\n\n**A sectional is sold as separate pieces.** The Aviemore 24305S2 is two pieces: a left-arm facing (LAF) sofa and a right-arm facing (RAF) corner chaise. Together they make an L shape 110 inches wide and 90 inches deep.\n\n**LAF and RAF describe the arm when you face the piece.** Stand in front of the piece, not sitting on it. With the chaise on the right (24305S2), the sofa's arm is on your left. If the customer wants the chaise on the left, the item number changes to 24305S1.\n\n**Measure both directions.** Have the customer measure the wall the sofa goes on and the depth the chaise needs (90 inches). Each piece is delivered separately, so doorways only need to fit one piece at a time.\n\n**The color changes the series number:** Stone is 24305, Spice 24304 and Ink 24303.",
+  "notOnPage": [
+    "Item numbers of the individual sofa and chaise pieces",
+    "Fabric cleaning code",
+    "Number of accent pillows"
+  ],
+  "checked": "2026-12-05"
+}

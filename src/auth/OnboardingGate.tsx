@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
+import { useProfile } from "./AuthProvider";
 import { AuthLayout } from "../components/AuthLayout";
 import { Alert, Button, FullScreenSpinner } from "../components/ui";
 import { fetchOnboarding } from "../lib/onboarding";
@@ -25,4 +26,10 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
   if (!data) return <FullScreenSpinner />;
   if (data.required) return <Navigate to={data.step === "introduction" ? "/welcome/about-you" : "/welcome"} replace />;
   return <>{children}</>;
+}
+
+/** The Ashley Library is open to administrators and to employees who've finished their welcome pages. */
+export function LibraryGate({ children }: { children: ReactNode }) {
+  const profile = useProfile();
+  return profile.role === "employee" ? <OnboardingGate>{children}</OnboardingGate> : <>{children}</>;
 }

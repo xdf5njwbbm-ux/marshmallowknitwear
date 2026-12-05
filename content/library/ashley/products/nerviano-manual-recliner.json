@@ -1,0 +1,113 @@
+{
+  "id": "nerviano-manual-recliner",
+  "category": "recliners",
+  "name": "Nerviano Manual Recliner",
+  "itemNumber": "1080129",
+  "type": "Manual recliner, zero wall",
+  "source": "https://www.ashleyfurniture.com/p/nerviano_recliner/1080129.html",
+  "summary": "A manual recliner with one-pull reclining and a zero wall design that needs only 4 inches behind it. It comes in three polyester colors.",
+  "images": [
+    "https://cdn.ashley.com/assets/10801-29-CLSD-ANGLE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/10801-29-OPEN-AGR.jpg",
+    "https://cdn.ashley.com/assets/10801-29-CLSD-AGR.jpg",
+    "https://cdn.ashley.com/assets/10801-29-HEAD-ON-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/10801-29-OPEN-ANGLE-SW-AGR.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/1080129-Nerviano-DIM.jpg",
+  "options": [
+    {
+      "name": "Mocha",
+      "itemNumber": "1080129",
+      "swatch": "https://cdn.ashley.com/assets/10801-SWATCH-BODY-A-500.jpg"
+    },
+    {
+      "name": "Chocolate",
+      "itemNumber": "1080229",
+      "swatch": "https://cdn.ashley.com/assets/10802-SWATCH-BODY-A-500.jpg"
+    },
+    {
+      "name": "Gray",
+      "itemNumber": "1080329",
+      "swatch": "https://cdn.ashley.com/assets/10803-SWATCH-BODY-A-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "33.5\" W x 37\" D x 42\" H"
+    ],
+    [
+      "Seat width",
+      "18.5\""
+    ],
+    [
+      "Seat depth",
+      "20\""
+    ],
+    [
+      "Seat height",
+      "19\""
+    ],
+    [
+      "Arm height",
+      "24.5\""
+    ],
+    [
+      "Distance between arms",
+      "18.5\""
+    ],
+    [
+      "Distance from the wall",
+      "4\""
+    ],
+    [
+      "Fully reclined length",
+      "66\""
+    ],
+    [
+      "Fully reclined height",
+      "33.5\""
+    ],
+    [
+      "Footrest height",
+      "17\""
+    ],
+    [
+      "Reclined footrest height",
+      "20\""
+    ],
+    [
+      "Minimum doorway width for delivery",
+      "30\""
+    ]
+  ],
+  "weight": "87 lbs (39.46 kg)",
+  "materials": [
+    "Polyester upholstery (body: 100% polyester)"
+  ],
+  "construction": [
+    "Reinforced frame and metal seat box for added stability",
+    "Divided back",
+    "Attached cushions"
+  ],
+  "comfort": [
+    "High-quality foam cushions wrapped in poly fiber"
+  ],
+  "features": [
+    "One-pull reclining motion (manual)",
+    "Zero wall design: needs about 4 inches between the wall and the chair back"
+  ],
+  "pieces": [],
+  "assembly": "About 15 minutes. Ashley suggests two or more people.",
+  "careTypes": [
+    "upholstery"
+  ],
+  "careNotes": [],
+  "warrantyType": "motion",
+  "teaching": "The Nerviano is a basic **manual recliner**: the customer pulls a handle to recline, with no motor or cord. That means it can go anywhere in the room, not just near an outlet.\n\n**Explain zero wall.** A standard recliner needs space behind it because the back tilts toward the wall. A zero wall recliner slides forward as it reclines, so this one needs only about 4 inches from the wall. Have the customer plan for the fully reclined length (66 inches) in front of the wall.\n\n**Use the numbers to fit the customer.** The seat is 18.5 inches wide between the arms and 19 inches high. For a larger customer, compare the wider seat on a power recliner like the Next-Gen DuraPella (23.5 inches).\n\n**Color codes:** Mocha 10801, Chocolate 10802, Gray 10803. The -29 ending is this recliner piece.",
+  "notOnPage": [
+    "Weight capacity",
+    "Fabric cleaning code"
+  ],
+  "checked": "2026-12-05"
+}

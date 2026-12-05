@@ -13,7 +13,7 @@ import bedroom from "../content/certifications/bedroom.mjs";
 
 test("bedroom content is well formed", () => {
   const { lessons, assessments, questions } = normalize(bedroom);
-  assert.equal(lessons.length, 14);
+  assert.equal(lessons.length, 13);
   assert.ok(questions.length >= 100, `only ${questions.length} questions`);
   assert.equal(assessments.filter((a: { kind: string }) => a.kind === "final").length, 1);
 });
@@ -23,15 +23,16 @@ test("bedroom covers every topic in the certification spec", () => {
     "Bed frame identification", "Platform beds", "Panel beds", "Sleigh beds", "Upholstered beds",
     "Headboards and footboards", "Twin, full, queen, king, and California king sizes", "Nightstands", "Dressers",
     "Chests", "Mirrors", "Armoires", "Bedroom furniture sets", "Bedroom furniture materials and construction",
-    "Bedroom furniture manufacturers and brands", "Matching bedroom collections", "Bedroom furniture sales techniques",
+    "Matching bedroom collections", "Bedroom furniture sales techniques",
     "Bedroom customer discovery questions", "Bedroom furniture objections", "Bedroom protection plan presentation",
     "Bedroom furniture closing techniques",
   ];
+  // Brand knowledge (Ashley) is taught in the Ashley Product Library, not quizzed in the certification.
   const covered = new Set(bedroom.lessons.flatMap((l: { topics: string[] }) => l.topics));
   for (const topic of required) assert.ok(covered.has(topic), `missing topic: ${topic}`);
 
   const kinds = new Set(bedroom.assessments.map((a: { kind: string }) => a.kind));
-  for (const kind of ["identification", "materials", "brand", "scenario", "final"]) assert.ok(kinds.has(kind), `missing ${kind}`);
+  for (const kind of ["identification", "materials", "scenario", "final"]) assert.ok(kinds.has(kind), `missing ${kind}`);
 });
 
 test("pass marks match the certification policy", () => {

@@ -1,0 +1,77 @@
+{
+  "id": "woodanville-dining-table-and-4-chairs",
+  "category": "dining",
+  "name": "Woodanville Dining Table and 4 Chairs",
+  "itemNumber": "APG-D335-154",
+  "type": "Drop leaf dining set (5 pieces)",
+  "source": "https://www.ashleyfurniture.com/p/woodanville_dining_table_and_4_chairs/APG-D335-154.html",
+  "summary": "A two-tone cream and brown set: a drop leaf table that extends from 28 to 40 inches, and four pierced ladderback chairs. Seats up to 4.",
+  "images": [
+    "https://cdn.ashley.com/assets/D335-15-01(4)-LF-DOWN-10X8-CROP.jpg",
+    "https://cdn.ashley.com/assets/D335-15-01(4).jpg",
+    "https://cdn.ashley.com/assets/D335-15-MOOD-A.jpg",
+    "https://cdn.ashley.com/assets/D335-15-MOOD-B.jpg",
+    "https://cdn.ashley.com/assets/D335-15-MOOD-C.jpg"
+  ],
+  "dimensionImage": "",
+  "options": [
+    {
+      "name": "Cream/Brown",
+      "itemNumber": "APG-D335-154"
+    }
+  ],
+  "dimensions": [
+    [
+      "Table, leaves up",
+      "40.13\" W x 40.13\" D x 29.88\" H"
+    ],
+    [
+      "Table width range",
+      "28\" to 40\""
+    ],
+    [
+      "Chair",
+      "17.88\" W x 21.13\" D x 38.13\" H"
+    ]
+  ],
+  "weight": "Table 56 lbs (25.40 kg); each chair 19 lbs (8.62 kg)",
+  "materials": [
+    "Table and chairs: veneers, wood and engineered wood",
+    "Table: two-tone finish",
+    "Chairs: cream-colored frame with a medium brown seat"
+  ],
+  "construction": [
+    "Drop leaf table: the leaves fold down to make it narrower",
+    "Pierced ladderback chair backs"
+  ],
+  "comfort": [],
+  "features": [
+    "Seats up to 4"
+  ],
+  "pieces": [
+    {
+      "name": "Woodanville drop leaf extendable dining table (28\" to 40\")",
+      "quantity": 1,
+      "dimensions": "40.13\" W x 40.13\" D x 29.88\" H"
+    },
+    {
+      "name": "Woodanville dining chair",
+      "quantity": 4,
+      "dimensions": "17.88\" W x 21.13\" D x 38.13\" H"
+    }
+  ],
+  "assembly": "About 135 minutes in total (table 15, each chair 30). Ashley suggests two or more people.",
+  "careTypes": [
+    "wood",
+    "painted"
+  ],
+  "careNotes": [],
+  "warrantyType": "casegoods",
+  "teaching": "The Woodanville teaches two terms customers ask about:\n\n**APG package numbers.** Item numbers starting with **APG** are packages: Ashley groups several items (here, one table and four chairs) under one number. Check the order shows every piece.\n\n**Drop leaf.** The table's leaves hinge down. With both leaves down it's 28 inches across, so it can sit against a wall in a small kitchen. With both up, it's a 40-inch square that seats four.\n\n**Who it fits:** apartments, breakfast nooks and small kitchens, especially customers who want a cottage look. The chairs have cream frames and medium brown seats, and the table has a two-tone finish.\n\n**Materials:** veneers, wood and engineered wood. Ashley doesn't list a wood species, so don't name one.\n\n**Assembly:** about two and a quarter hours in total, mostly the chairs. Mention your store's delivery and setup options.",
+  "notOnPage": [
+    "Chair seat height",
+    "Item numbers of the individual table and chairs",
+    "Weight capacity"
+  ],
+  "checked": "2026-12-05"
+}

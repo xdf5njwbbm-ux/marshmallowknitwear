@@ -1,0 +1,83 @@
+{
+  "id": "adlanlock-accent-chair",
+  "category": "accent-chairs",
+  "name": "Adlanlock Accent Chair",
+  "itemNumber": "A3000694",
+  "type": "Accent chair, wood frame, faux leather",
+  "source": "https://www.ashleyfurniture.com/p/adlanlock_accent_chair/A3000694.html",
+  "summary": "An open wood-frame accent chair in an espresso finish with attached faux leather back and seat cushions, in two colors.",
+  "images": [
+    "https://cdn.ashley.com/assets/A3000694-ANGLE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000694-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000694-HEAD-ON-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000694-SIDE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000694-BACK-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000694-DETAIL-SW-AGR.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/A3000694-DIM-CD.jpg",
+  "options": [
+    {
+      "name": "Bone",
+      "itemNumber": "A3000694",
+      "swatch": "https://cdn.ashley.com/assets/A3000694-SWATCH-500.jpg"
+    },
+    {
+      "name": "Olive",
+      "itemNumber": "A3000740",
+      "swatch": "https://cdn.ashley.com/assets/A3000740-SWATCH-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "33\" W x 31.25\" D x 33\" H"
+    ],
+    [
+      "Seat width",
+      "29\""
+    ],
+    [
+      "Seat depth",
+      "22\""
+    ],
+    [
+      "Seat height",
+      "20\""
+    ],
+    [
+      "Arm height",
+      "25.25\""
+    ],
+    [
+      "Distance between arms",
+      "29\""
+    ]
+  ],
+  "weight": "70 lbs (31.75 kg)",
+  "materials": [
+    "Faux leather upholstery: 84% polyester, 16% PU",
+    "Wood frame in an espresso finish (Ashley doesn't name the species)"
+  ],
+  "construction": [
+    "Exposed wood frame",
+    "Attached back and seat cushions"
+  ],
+  "comfort": [],
+  "features": [],
+  "pieces": [],
+  "assembly": "About 15 minutes. Ashley suggests two or more people.",
+  "careTypes": [
+    "upholstery",
+    "wood"
+  ],
+  "careNotes": [],
+  "warrantyType": "stationary",
+  "teaching": "The Adlanlock shows an **exposed wood frame** chair: the wood frame is visible and part of the design, with cushions set into it. That's different from a fully upholstered chair like the Tartonelle.\n\n**Read the materials carefully.** Ashley calls the upholstery faux leather, and the fabric content is 84% polyester and 16% PU. A polyester backing with a PU surface is common for faux leathers. Let the customer feel the swatch.\n\n**Fit:** a 29-inch wide seat that's 20 inches high and 22 inches deep. It's roomy for an accent chair.\n\n**Care:** the wood frame and the upholstery need different care. Show both of Ashley's guides below.\n\n**Colors:** Bone A3000694 and Olive A3000740.",
+  "notOnPage": [
+    "Wood species",
+    "Cushion filling",
+    "Back height",
+    "Cleaning code"
+  ],
+  "checked": "2026-12-05"
+}

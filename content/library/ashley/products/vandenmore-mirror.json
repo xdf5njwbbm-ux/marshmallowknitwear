@@ -1,0 +1,55 @@
+{
+  "id": "vandenmore-mirror",
+  "category": "bedroom",
+  "name": "Vandenmore Bedroom Mirror",
+  "itemNumber": "B779-36",
+  "type": "Dresser mirror",
+  "source": "https://www.ashleyfurniture.com/p/vandenmore_bedroom_mirror/B779-36.html",
+  "summary": "The solid wood-framed mirror that pairs with the Vandenmore dresser, sold separately.",
+  "images": [
+    "https://cdn.ashley.com/assets/B779-36-ANGLE-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B779-36-HEAD-ON-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B779-36-SW-ID.jpg"
+  ],
+  "dimensionImage": "",
+  "options": [
+    {
+      "name": "Medium Brown",
+      "itemNumber": "B779-36",
+      "swatch": "https://cdn.ashley.com/assets/B779-FINISH-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Mirror",
+      "42.25\" W x 1.63\" D x 36.5\" H"
+    ],
+    [
+      "Dresser and mirror together",
+      "65.38\" W x 18\" D x 76.5\" H"
+    ]
+  ],
+  "weight": "46 lbs (20.87 kg)",
+  "materials": [
+    "Solid wood frame"
+  ],
+  "construction": [],
+  "comfort": [],
+  "features": [
+    "Pairs with the Vandenmore dresser (B779-31) to make a dresser and mirror",
+    "Compatible with other B779 items, sold separately"
+  ],
+  "pieces": [],
+  "assembly": "About 15 minutes. Ashley suggests two or more people.",
+  "careTypes": [
+    "wood",
+    "glass"
+  ],
+  "careNotes": [],
+  "warrantyType": "casegoods",
+  "teaching": "**Mirrors are sold separately from dressers.** When a customer says \"the dresser in the picture,\" check whether they mean the dresser alone (B779-31) or the dresser with its mirror (B779-31 plus B779-36). Write both item numbers on the order.\n\n**Height:** together, the dresser and mirror stand 76.5 inches tall. Check for windows, wall art or a TV planned above the dresser.\n\nAshley's page doesn't say how this mirror mounts, so check the assembly instructions or the floor model before explaining it.",
+  "notOnPage": [
+    "How the mirror attaches to the dresser or wall"
+  ],
+  "checked": "2026-12-05"
+}

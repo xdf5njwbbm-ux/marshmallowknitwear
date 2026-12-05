@@ -1,0 +1,74 @@
+{
+  "id": "tartonelle-accent-chair",
+  "category": "accent-chairs",
+  "name": "Tartonelle Accent Chair",
+  "itemNumber": "A3000849",
+  "type": "Accent chair, faux leather",
+  "source": "https://www.ashleyfurniture.com/p/tartonelle_accent_chair/A3000849.html",
+  "summary": "A traditional accent chair with English roll arms, a tufted back and dark brown wood legs, upholstered in faux leather in four colors.",
+  "images": [
+    "https://cdn.ashley.com/assets/A3000849-ANGLE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000849-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000849-HEAD-ON-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000849-SIDE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000849-BACK-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/A3000849-DETAIL-AGR.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/A3000849-DIM-CD.jpg",
+  "options": [
+    {
+      "name": "Honey",
+      "itemNumber": "A3000849",
+      "swatch": "https://cdn.ashley.com/assets/A3000849-BODY-A-SWATCH-500.jpg"
+    },
+    {
+      "name": "Ivory/Taupe",
+      "itemNumber": "A3000053",
+      "swatch": "https://cdn.ashley.com/assets/A3000053-SWATCH-BODY-A-500.jpg"
+    },
+    {
+      "name": "Slate",
+      "itemNumber": "A3000850",
+      "swatch": "https://cdn.ashley.com/assets/A3000850-BODY-A-SWATCH-500.jpg"
+    },
+    {
+      "name": "Green",
+      "itemNumber": "A3000851",
+      "swatch": "https://cdn.ashley.com/assets/A3000851-BODY-A-SWATCH-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "32.5\" W x 35.25\" D x 37.5\" H"
+    ]
+  ],
+  "weight": "47.4 lbs (21.50 kg)",
+  "materials": [
+    "Faux leather upholstery: 84% polyurethane, 16% polyester",
+    "Wood legs in a dark brown finish"
+  ],
+  "construction": [
+    "English roll arms",
+    "Tufted back",
+    "Attached seat cushion"
+  ],
+  "comfort": [],
+  "features": [
+    "Suits traditional or farmhouse rooms"
+  ],
+  "pieces": [],
+  "careTypes": [
+    "upholstery"
+  ],
+  "careNotes": [],
+  "warrantyType": "stationary",
+  "teaching": "**What's an accent chair?** A single chair chosen as much for looks as for seating. It adds a color, texture or style next to a sofa, in a reading corner or in a bedroom.\n\n**Describe the Tartonelle's style correctly.** **English roll arms** are low arms that curve outward. The **tufted back** has buttons pulled into the cushion in a pattern. Together with dark wood legs, they give a traditional look.\n\n**Upholstery:** faux leather, mostly polyurethane. It has a leather look at a lower price, but it isn't real leather, so never call it leather. Follow the cleaning code on its tag.\n\n**Four colors, four item numbers:** Honey A3000849, Ivory/Taupe A3000053, Slate A3000850, Green A3000851.",
+  "notOnPage": [
+    "Seat height, width and depth",
+    "Frame material",
+    "Cushion filling",
+    "Cleaning code"
+  ],
+  "checked": "2026-12-05"
+}

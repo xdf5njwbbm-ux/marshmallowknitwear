@@ -1,0 +1,117 @@
+{
+  "id": "next-gen-durapella-dual-power-recliner",
+  "category": "recliners",
+  "name": "Next-Gen DuraPella Performance Fabric Dual Power Recliner",
+  "itemNumber": "5930213",
+  "type": "Dual power recliner, zero wall",
+  "source": "https://www.ashleyfurniture.com/p/next-gen_durapella_power_recliner/5930213.html",
+  "summary": "A dual power recliner with a power headrest, a zero-gravity position, an extended footrest and a USB port, upholstered in water-repellent Next-Gen DuraPella.",
+  "images": [
+    "https://cdn.ashley.com/assets/59302-13-ANGLE-CLSD-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-ANGLE-OPEN-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-ANGLE-CLSD-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-HEAD-ON-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-SIDE-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-BACK-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-13-ANGLE-OPEN-SW-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-ADJ-HDREST-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-USB-PWR-DETAIL-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-EXT-FTREST-AGR.jpg",
+    "https://cdn.ashley.com/assets/59302-STITCH-DETAIL-AGR.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/59302-13-DIM-CD.jpg",
+  "options": [
+    {
+      "name": "Sand",
+      "itemNumber": "5930213",
+      "swatch": "https://cdn.ashley.com/assets/59302-SWATCH-BODY-A-500.jpg"
+    },
+    {
+      "name": "Slate",
+      "itemNumber": "5930113",
+      "swatch": "https://cdn.ashley.com/assets/59301-SWATCH-BODY-A-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "41\" W x 42\" D x 43\" H"
+    ],
+    [
+      "Seat width",
+      "23.5\""
+    ],
+    [
+      "Seat depth",
+      "21.5\""
+    ],
+    [
+      "Seat height",
+      "21\""
+    ],
+    [
+      "Arm height",
+      "27\""
+    ],
+    [
+      "Distance between arms",
+      "23.5\""
+    ],
+    [
+      "Distance from the wall",
+      "6\""
+    ],
+    [
+      "Fully reclined length",
+      "69\""
+    ],
+    [
+      "Fully reclined height",
+      "29\""
+    ],
+    [
+      "Reclined footrest height",
+      "27\""
+    ],
+    [
+      "Power cord length",
+      "140\""
+    ]
+  ],
+  "weight": "142 lbs (64.41 kg)",
+  "materials": [
+    "Next-Gen DuraPella: Ashley calls it a performance fabric in the name and a water-repellent faux leather in the description",
+    "Ashley lists two body blends: 55% polyester / 45% PU and 82% polyester / 18% PU"
+  ],
+  "construction": [
+    "Reinforced frame and seat box for added stability",
+    "Attached back and seat cushions"
+  ],
+  "comfort": [
+    "High-quality foam cushions wrapped in polyfiber",
+    "Extended footrest"
+  ],
+  "features": [
+    "One-touch power control with adjustable positions",
+    "Easy View power headrest",
+    "Zero-gravity position that raises the footrest",
+    "Zero-draw USB port: draws power only while a device is charging",
+    "Zero wall design: needs about 6 inches from the wall",
+    "UL Listed power cord included"
+  ],
+  "pieces": [],
+  "assembly": "About 15 minutes. Ashley suggests two or more people.",
+  "careTypes": [
+    "upholstery"
+  ],
+  "careNotes": [],
+  "warrantyType": "motion",
+  "teaching": "**Dual power** means two motors: one reclines the chair and raises the footrest, and a second adjusts the **headrest** on its own. That lets the customer recline fully and still tilt their head up to watch TV.\n\n**Zero gravity** is a position that lifts the legs higher. Demonstrate it with the one-touch controls so the customer feels the difference from a regular recline.\n\n**Plan for power.** The chair plugs into a wall outlet with a 140-inch cord, so ask where the outlet is. The USB port uses zero-draw technology: it only uses power while something is charging.\n\n**Fit:** this chair is roomier than the Nerviano. The seat is 23.5 inches wide versus 18.5, and it's 42 inches deep. It still has a zero wall design, needing about 6 inches from the wall.\n\n**Upholstery:** Next-Gen DuraPella is a water-repellent polyester and PU (polyurethane) blend. Ashley's page calls it both a performance fabric and a faux leather, so show the customer the swatch and let them feel it.",
+  "notOnPage": [
+    "Weight capacity",
+    "Fabric cleaning code",
+    "Lumbar support",
+    "Battery backup"
+  ],
+  "checked": "2026-12-05"
+}

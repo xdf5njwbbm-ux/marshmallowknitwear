@@ -67,14 +67,20 @@ select id as b_fin from public.cert_assessments where key = 'bedroom.final' \gse
 select id as b_protect from public.cert_lessons where key = 'bedroom.protection' \gset
 
 -- ---------------------------------------------------------------- content
-select tests.ok('bedroom content loaded: 14 lessons, 1 waiting on store content',
-  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 14
+select tests.ok('bedroom content loaded: 13 lessons, 1 waiting on store content',
+  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 13
   and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 1);
 select tests.ok('every published bedroom lesson has a knowledge check with enough questions',
   not exists (select 1 from public.cert_lessons l
-               where l.category_id = 'bedroom' and l.content_status = 'published'
+               where l.category_id = 'bedroom' and l.content_status = 'published' and not l.retired
                  and not exists (select 1 from public.cert_assessments a
-                                  where a.lesson_id = l.id and public.cert_bank_size(a.id) >= a.question_count)));
+                                  where a.lesson_id = l.id and not a.retired
+                                    and public.cert_bank_size(a.id) >= a.question_count)));
+select tests.ok('retired Ashley quizzes are out of the certification',
+  (select bool_and(retired) from public.cert_lessons where key = 'bedroom.brands')
+  and (select bool_and(retired) from public.cert_assessments where key in ('bedroom.brands.check', 'bedroom.brand-exam'))
+  and not exists (select 1 from public.cert_questions q join public.cert_assessments a on a.id = q.assessment_id
+                   where a.key in ('bedroom.brands.check', 'bedroom.brand-exam') and q.active));
 select tests.ok('bedroom final exam can draw its 25 questions', public.cert_bank_size(:'b_fin') >= 25);
 select tests.ok('only bedroom is published so far',
   (select array_agg(id order by sort_order) from public.cert_categories where published and id <> 'testcat') = array['bedroom']);

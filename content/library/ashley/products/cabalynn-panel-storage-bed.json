@@ -1,0 +1,102 @@
+{
+  "id": "cabalynn-panel-storage-bed",
+  "category": "beds",
+  "name": "Cabalynn Panel Bed with 4 Storage Drawers",
+  "itemNumber": "B974B4",
+  "type": "Panel storage bed",
+  "source": "https://www.ashleyfurniture.com/p/cabalynn_queen_panel_bed_with_storage/B974B4.html",
+  "summary": "A panel bed with four storage drawers in the rails, made with hardwood solids and hickory veneer. It doesn't need a box spring.",
+  "images": [
+    "https://cdn.ashley.com/assets/B974-58-56-50-97S-CLSD.jpg",
+    "https://cdn.ashley.com/assets/B974-57-54-97S-50-ANGLE-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B974-57-54-97S-50-ANGLE-OPEN-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B974-57-54-97S-50-HEAD-ON-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B974-57-54-97S-50-SIDE-SW-P1-KO.jpg",
+    "https://cdn.ashley.com/assets/B974-58-56-50-97S-OPEN.jpg",
+    "https://cdn.ashley.com/assets/B974-50-DETAIL.jpg"
+  ],
+  "dimensionImage": "https://cdn.ashley.com/assets/B974-57-54-97S-50-Cabalynn-DIM.jpg",
+  "options": [
+    {
+      "name": "Queen",
+      "itemNumber": "B974B4",
+      "swatch": "https://cdn.ashley.com/assets/B974-FINISH-500.jpg"
+    },
+    {
+      "name": "King",
+      "itemNumber": "B974B8",
+      "swatch": "https://cdn.ashley.com/assets/B974-FINISH-500.jpg"
+    },
+    {
+      "name": "California King",
+      "itemNumber": "B974B9",
+      "swatch": "https://cdn.ashley.com/assets/B974-FINISH-500.jpg"
+    }
+  ],
+  "dimensions": [
+    [
+      "Queen overall",
+      "65.38\" W x 86.13\" D x 63.38\" H"
+    ],
+    [
+      "Headboard height",
+      "63.38\""
+    ],
+    [
+      "Footboard height",
+      "19.38\""
+    ]
+  ],
+  "weight": "Headboard 117 lbs, footboard 70 lbs, storage rails 49 lbs, drawers (set of 4) 158 lbs",
+  "materials": [
+    "Hardwood solids, hickory veneer and MDF substrates",
+    "Light brown glazed finish that brings out the wood grain",
+    "Handles in an aged pewter-tone finish"
+  ],
+  "construction": [
+    "Panel headboard",
+    "Footboard with roll slats",
+    "Storage rails",
+    "Four storage drawers (included)"
+  ],
+  "comfort": [],
+  "features": [
+    "Four smooth-gliding storage drawers",
+    "No foundation or box spring required",
+    "Works with most zero clearance adjustable bases when a bunkie board is added",
+    "Mattress sold separately",
+    "Compatible with other B974 items, sold separately"
+  ],
+  "pieces": [
+    {
+      "name": "Panel headboard",
+      "dimensions": "65.38\" W x 63.38\" H x 2.75\" D"
+    },
+    {
+      "name": "Footboard with roll slats",
+      "dimensions": "65.38\" W x 19.38\" H x 2.75\" D"
+    },
+    {
+      "name": "Storage rails (queen/king)",
+      "dimensions": "80.5\" W x 18.75\" H x 80.63\" D"
+    },
+    {
+      "name": "Storage drawers, set of 4",
+      "dimensions": "53.38\" W x 10.88\" H x 22.13\" D"
+    }
+  ],
+  "assembly": "About 75 minutes in total (drawers 15, headboard 15, storage rails 30). Ashley suggests two or more people.",
+  "careTypes": [
+    "wood"
+  ],
+  "careNotes": [],
+  "warrantyType": "casegoods",
+  "teaching": "The Cabalynn answers two common questions at once: **\"Where do I put my stuff?\"** and **\"Do I need a box spring?\"**\n\n**Storage:** the bed's storage rails hold four drawers, and the drawers are included in the B974B4 item number, so they don't need to be added separately. Remind the customer to leave room around the bed to open them.\n\n**Support:** the footboard includes roll slats, so the bed doesn't need a box spring or foundation. For a zero clearance adjustable base, Ashley says to add a bunkie board.\n\n**Materials:** hardwood solids with a real hickory veneer over MDF. That's real wood on the surface, finished with a light brown glaze that shows the grain.\n\n**Size codes:** queen B974B4, king B974B8, California king B974B9. The queen headboard is 63 inches tall, so check ceiling height and windows behind the bed.",
+  "notOnPage": [
+    "Drawer interior dimensions",
+    "Clearance under the bed",
+    "Center support details",
+    "Item numbers of the individual pieces"
+  ],
+  "checked": "2026-12-05"
+}

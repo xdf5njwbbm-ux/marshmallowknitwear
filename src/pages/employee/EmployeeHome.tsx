@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useProfile } from "../../auth/AuthProvider";
 import { Authorization, CategoryIcon, ProgressBar, StatusBadge } from "../../components/certs/CertBits";
@@ -104,6 +104,31 @@ export default function EmployeeHome() {
             ))}
           </ul>
         )}
+      </section>
+
+      <section aria-labelledby="product-knowledge">
+        <h2 id="product-knowledge" className="title-rule mb-6 font-display text-[28px] text-char-900">
+          Product knowledge
+        </h2>
+        <Link
+          to="/library"
+          className="group flex flex-col gap-4 rounded-[3px] border border-line bg-white p-5 transition-colors hover:border-teal-700 sm:flex-row sm:items-center sm:p-6"
+        >
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-teal-50 text-teal-700">
+            <BookOpen className="size-6" strokeWidth={1.75} aria-hidden />
+          </span>
+          <span className="flex-1">
+            <span className="block font-display text-[23px] leading-snug text-char-900 group-hover:text-teal-800">
+              Ashley Product Library
+            </span>
+            <span className="mt-1 block text-sm leading-relaxed text-char-700">
+              Photos, item numbers, dimensions, materials, construction, care and warranty for the Ashley furniture we sell.
+            </span>
+          </span>
+          <span className="caps-link">
+            Open the library <ArrowRight className="size-3.5" aria-hidden />
+          </span>
+        </Link>
       </section>
     </div>
   );
