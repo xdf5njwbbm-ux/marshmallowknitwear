@@ -1,162 +1,419 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
-import { Minus, Plus, Star, X } from "lucide-react";
-import { sized, srcSet } from "../lib/img";
-import { BADGE } from "../lib/format";
-import { Marshmallow } from "./Brand";
+import { Check, CircleCheck, Copy, Info, LoaderCircle, Share2, TriangleAlert, X, CircleX } from "lucide-react";
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+} from "react";
+import { Link } from "react-router-dom";
+import { initials } from "../lib/format";
 
-/** Responsive, lazy image that fades in, with a soft branded fallback if the photo can't load. */
-export function Img({ src, alt, sizes = "100vw", className = "", priority = false, width = 960, fit = "cover" }: {
-  src: string | null | undefined; alt: string; sizes?: string; className?: string; priority?: boolean; width?: number; fit?: "cover" | "contain";
-}) {
-  // Track which src finished loading/failed, so a cached image that loads before effects run is never hidden.
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const loaded = !!src && loadedSrc === src;
-  const failed = !src || failedSrc === src;
-  const check = (el: HTMLImageElement | null) => {
-    if (el?.complete && el.naturalWidth > 0 && src) setLoadedSrc(src);
-  };
+export function cx(...classes: (string | false | null | undefined)[]): string {
+  return classes.filter(Boolean).join(" ");
+}
+
+type ButtonVariant = "gold" | "navy" | "outline" | "ghost" | "danger";
+type ButtonSize = "sm" | "md" | "lg";
+
+export function buttonClasses(variant: ButtonVariant = "navy", size: ButtonSize = "md", className?: string): string {
+  const styles = {
+    gold: "bg-gold-500 text-navy-900 hover:bg-gold-400 shadow-sm",
+    navy: "bg-navy-900 text-white hover:bg-navy-800 shadow-sm",
+    outline: "bg-white text-navy-900 border border-line hover:border-navy-600/40 hover:bg-navy-50",
+    ghost: "text-navy-800 hover:bg-navy-50",
+    danger: "bg-white text-red-700 border border-red-200 hover:bg-red-50",
+  }[variant];
+  const sizes = { sm: "h-9 px-3 text-sm gap-1.5", md: "h-11 px-4 text-[15px] gap-2", lg: "h-12 px-5 text-base gap-2" }[size];
+  return cx(
+    "inline-flex items-center justify-center rounded-xl font-semibold transition-colors disabled:opacity-60",
+    styles,
+    sizes,
+    className,
+  );
+}
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+  icon?: ReactNode;
+};
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { variant = "navy", size = "md", loading = false, icon, className, children, disabled, type = "button", ...rest },
+  ref,
+) {
   return (
-    <div className={`relative overflow-hidden bg-oat ${className}`}>
-      {failed ? (
-        <div className="knit absolute inset-0 grid place-items-center bg-oat" role="img" aria-label={alt}>
-          <Marshmallow tone="blush" className="h-14 w-14 opacity-70" />
-        </div>
-      ) : (
-        <img
-          src={sized(src, width)}
-          srcSet={srcSet(src)}
-          sizes={sizes}
-          alt={alt}
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          fetchPriority={priority ? "high" : "auto"}
-          ref={check}
-          onLoad={() => setLoadedSrc(src ?? null)}
-          onError={() => setFailedSrc(src ?? null)}
-          className={`absolute inset-0 h-full w-full transition duration-700 ${fit === "cover" ? "object-cover" : "object-contain"} ${loaded ? "scale-100 opacity-100" : "scale-[1.02] opacity-0"}`}
+    <button ref={ref} type={type} disabled={disabled || loading} className={buttonClasses(variant, size, className)} {...rest}>
+      {loading ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : icon}
+      {children}
+    </button>
+  );
+});
+
+/** A link that looks like a button. */
+export function LinkButton({
+  to,
+  variant = "navy",
+  size = "md",
+  icon,
+  className,
+  children,
+}: {
+  to: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  icon?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link to={to} className={buttonClasses(variant, size, className)}>
+      {icon}
+      {children}
+    </Link>
+  );
+}
+
+type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  hint?: ReactNode;
+  error?: string | null;
+  trailing?: ReactNode;
+};
+
+export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
+  { label, hint, error, trailing, className, id, ...rest },
+  ref,
+) {
+  const autoId = useId();
+  const inputId = id ?? autoId;
+  const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
+  return (
+    <div className={className}>
+      <label htmlFor={inputId} className="mb-1.5 block text-sm font-semibold text-navy-900">
+        {label}
+      </label>
+      <div className="relative">
+        <input
+          ref={ref}
+          id={inputId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={cx(
+            "h-12 w-full rounded-xl border bg-white px-3.5 text-[16px] text-ink placeholder:text-muted/70 transition-colors",
+            "focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none",
+            "read-only:bg-navy-50 read-only:text-muted",
+            error ? "border-red-400" : "border-line",
+            trailing ? "pr-12" : "",
+          )}
+          {...rest}
         />
-      )}
+        {trailing && <div className="absolute inset-y-0 right-1 flex items-center">{trailing}</div>}
+      </div>
+      {error ? (
+        <p id={`${inputId}-error`} className="mt-1.5 text-sm text-red-700">
+          {error}
+        </p>
+      ) : hint ? (
+        <p id={`${inputId}-hint`} className="mt-1.5 text-sm text-muted">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
+});
+
+export function Card({ className, children }: { className?: string; children: ReactNode }) {
+  return <section className={cx("rounded-2xl border border-line bg-white shadow-card", className)}>{children}</section>;
 }
 
-/** Fades content up as it scrolls into view. */
-export function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "section" | "li" }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return setShown(true);
-    const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && (setShown(true), io.disconnect()), { rootMargin: "0px 0px -8% 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+const badgeTones = {
+  green: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  amber: "bg-amber-50 text-amber-800 ring-amber-200",
+  red: "bg-red-50 text-red-700 ring-red-200",
+  gray: "bg-slate-100 text-slate-700 ring-slate-200",
+  navy: "bg-navy-50 text-navy-800 ring-navy-100",
+  gold: "bg-gold-200/60 text-gold-700 ring-gold-300",
+};
+
+export function Badge({ tone = "gray", children }: { tone?: keyof typeof badgeTones; children: ReactNode }) {
   return (
-    <Tag ref={ref as never} className={`${className} transition duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] ${shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"}`} style={{ transitionDelay: `${delay}ms` }}>
+    <span
+      className={cx(
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
+        badgeTones[tone],
+      )}
+    >
       {children}
-    </Tag>
-  );
-}
-
-export function Stars({ value, size = 14, className = "" }: { value: number; size?: number; className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-0.5 ${className}`} aria-label={`${value} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} size={size} className={i <= Math.round(value) ? "fill-caramel text-caramel" : "text-sand"} strokeWidth={1.5} />
-      ))}
     </span>
   );
 }
 
-export function BadgeChip({ badge, className = "" }: { badge: string | null; className?: string }) {
-  if (!badge || !BADGE[badge]) return null;
-  return <span className={`chip shadow-sm ${BADGE[badge].tone} ${className}`}>{BADGE[badge].label}</span>;
-}
-
-export function Swatch({ hex, name, active, onClick, size = 28, disabled }: { hex: string; name: string; active?: boolean; onClick?: () => void; size?: number; disabled?: boolean }) {
-  const Comp = onClick ? "button" : "span";
+export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
-    <Comp
-      type={onClick ? "button" : undefined}
-      onClick={onClick}
-      disabled={disabled}
-      title={name}
-      aria-label={name}
-      aria-pressed={onClick ? active : undefined}
-      className={`relative inline-block shrink-0 rounded-full transition ${active ? "ring-2 ring-choc ring-offset-2 ring-offset-paper" : "ring-1 ring-choc/15"} ${onClick ? "hover:scale-110" : ""} disabled:opacity-40`}
-      style={{ width: size, height: size, background: hex }}
-    />
-  );
-}
-
-export function Qty({ value, onChange, min = 1, max = 10, small = false }: { value: number; onChange: (v: number) => void; min?: number; max?: number; small?: boolean }) {
-  const h = small ? "h-9" : "h-12";
-  return (
-    <div className={`inline-flex ${h} items-center rounded-full border border-sand bg-paper`}>
-      <button type="button" className={`grid ${h} w-10 place-items-center rounded-l-full text-choc hover:bg-oat disabled:opacity-30`} onClick={() => onChange(value - 1)} disabled={value <= min} aria-label="Decrease quantity">
-        <Minus size={15} />
-      </button>
-      <span className="w-8 text-center text-[15px] font-semibold tabular-nums" aria-live="polite">{value}</span>
-      <button type="button" className={`grid ${h} w-10 place-items-center rounded-r-full text-choc hover:bg-oat disabled:opacity-30`} onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="Increase quantity">
-        <Plus size={15} />
-      </button>
+    <div role="status" className="flex items-center justify-center gap-2 py-10 text-muted">
+      <LoaderCircle className="size-5 animate-spin" aria-hidden />
+      <span className="text-sm">{label}…</span>
     </div>
   );
 }
 
-export function Spinner({ className = "" }: { className?: string }) {
-  return <span className={`inline-block size-5 animate-spin rounded-full border-2 border-current border-r-transparent ${className}`} aria-label="Loading" />;
+export function FullScreenSpinner() {
+  return (
+    <div className="grid min-h-dvh place-items-center bg-canvas">
+      <Spinner />
+    </div>
+  );
 }
 
-/** Centered dialog (bottom sheet on phones). Locks page scroll and closes on Escape. */
-export function Modal({ open, onClose, children, title, wide = false }: { open: boolean; onClose: () => void; children: ReactNode; title?: string; wide?: boolean }) {
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-  if (!open) return null;
-  return createPortal(
-    <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 animate-[fade-up_.3s_ease_both] bg-choc/40 backdrop-blur-[2px]" onClick={onClose} />
-      <div className={`relative max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] bg-paper shadow-lift sm:rounded-[28px] ${wide ? "sm:max-w-4xl" : "sm:max-w-lg"} animate-fade-up`}>
-        <button onClick={onClose} className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-paper/90 text-choc shadow-sm hover:bg-oat" aria-label="Close">
-          <X size={18} />
-        </button>
-        {title && <h2 className="px-6 pt-6 pr-14 text-2xl">{title}</h2>}
+const alertTones = {
+  info: { box: "border-navy-100 bg-navy-50 text-navy-800", Icon: Info },
+  success: { box: "border-emerald-200 bg-emerald-50 text-emerald-900", Icon: CircleCheck },
+  warning: { box: "border-amber-200 bg-amber-50 text-amber-900", Icon: TriangleAlert },
+  error: { box: "border-red-200 bg-red-50 text-red-800", Icon: CircleX },
+};
+
+export function Alert({
+  tone = "info",
+  title,
+  children,
+  className,
+}: {
+  tone?: keyof typeof alertTones;
+  title?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
+  const { box, Icon } = alertTones[tone];
+  return (
+    <div role={tone === "error" ? "alert" : "status"} className={cx("flex gap-3 rounded-xl border p-3.5 text-sm", box, className)}>
+      <Icon className="mt-0.5 size-4.5 shrink-0" aria-hidden />
+      <div className="min-w-0 space-y-1 leading-relaxed">
+        {title && <p className="font-semibold">{title}</p>}
         {children}
       </div>
-    </div>,
-    document.body,
-  );
-}
-
-export function Field({ label, error, hint, children, className = "" }: { label: string; error?: string | null; hint?: string; children: ReactNode; className?: string }) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="label">{label}</span>
-      {children}
-      {error ? <span className="mt-1.5 block text-[13px] font-medium text-rose" role="alert">{error}</span> : hint ? <span className="mt-1.5 block text-[12.5px] text-choc-soft">{hint}</span> : null}
-    </label>
-  );
-}
-
-export function SectionHead({ eyebrow, title, children, center = false }: { eyebrow?: string; title: ReactNode; children?: ReactNode; center?: boolean }) {
-  return (
-    <div className={`mb-8 sm:mb-10 ${center ? "mx-auto max-w-2xl text-center" : "flex flex-wrap items-end justify-between gap-4"}`}>
-      <div>
-        {eyebrow && <div className="eyebrow mb-3">{eyebrow}</div>}
-        <h2 className="text-[32px] leading-[1.1] sm:text-[42px]">{title}</h2>
-      </div>
-      {children}
     </div>
+  );
+}
+
+export function EmptyState({
+  icon,
+  title,
+  children,
+  action,
+}: {
+  icon: ReactNode;
+  title: string;
+  children?: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col items-center px-6 py-12 text-center">
+      <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-navy-50 text-navy-700">{icon}</div>
+      <h3 className="font-display text-lg text-navy-900">{title}</h3>
+      {children && <div className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{children}</div>}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="font-display text-[28px] leading-tight text-navy-900 sm:text-3xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-[15px] text-muted">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+    </div>
+  );
+}
+
+export function Avatar({ name, email, size = "md" }: { name: string; email: string; size?: "sm" | "md" | "lg" }) {
+  const dims = { sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-14 text-lg" }[size];
+  return (
+    <span
+      aria-hidden
+      className={cx("grid shrink-0 place-items-center rounded-full bg-navy-900 font-bold tracking-wide text-gold-400", dims)}
+    >
+      {initials(name, email)}
+    </span>
+  );
+}
+
+export function Chips<T extends string>({
+  value,
+  onChange,
+  options,
+  label,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string; count?: number }[];
+  label: string;
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <button
+            key={o.value}
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(o.value)}
+            className={cx(
+              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors",
+              active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-navy-800 hover:bg-navy-50",
+            )}
+          >
+            {o.label}
+            {o.count !== undefined && (
+              <span className={cx("rounded-full px-1.5 text-xs", active ? "bg-gold-500 text-navy-900" : "bg-navy-50")}>
+                {o.count}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    panel.current?.querySelector<HTMLElement>("button, input, [href]")?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      previous?.focus();
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+      <div className="absolute inset-0 bg-navy-950/50" onClick={onClose} aria-hidden />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="fade-in relative w-full max-w-md rounded-t-3xl bg-white p-6 pb-safe shadow-2xl sm:rounded-3xl sm:pb-6"
+      >
+        <div className="mb-4 flex items-start justify-between gap-4">
+          <h2 className="font-display text-xl text-navy-900">{title}</h2>
+          <button onClick={onClose} className="-m-2 rounded-lg p-2 text-muted hover:bg-navy-50" aria-label="Close">
+            <X className="size-5" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDialog({
+  open,
+  title,
+  body,
+  confirmLabel,
+  danger,
+  busy,
+  error,
+  onConfirm,
+  onCancel,
+}: {
+  open: boolean;
+  title: string;
+  body: ReactNode;
+  confirmLabel: string;
+  danger?: boolean;
+  busy?: boolean;
+  error?: string | null;
+  onConfirm: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <Modal open={open} onClose={busy ? () => undefined : onCancel} title={title}>
+      <div className="space-y-4 text-[15px] leading-relaxed text-muted">{body}</div>
+      {error && (
+        <Alert tone="error" className="mt-4">
+          {error}
+        </Alert>
+      )}
+      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <Button variant="outline" onClick={onCancel} disabled={busy}>
+          Cancel
+        </Button>
+        <Button
+          variant={danger ? "navy" : "gold"}
+          className={danger ? "!bg-red-700 hover:!bg-red-800" : undefined}
+          loading={busy}
+          onClick={onConfirm}
+        >
+          {confirmLabel}
+        </Button>
+      </div>
+    </Modal>
+  );
+}
+
+export function CopyButton({ text, label = "Copy link" }: { text: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <Button variant="outline" size="sm" onClick={copy} icon={copied ? <Check className="size-4" /> : <Copy className="size-4" />}>
+      {copied ? "Copied" : label}
+    </Button>
+  );
+}
+
+export function ShareButton({ title, text, url }: { title: string; text: string; url: string }) {
+  if (typeof navigator === "undefined" || !("share" in navigator)) return null;
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      icon={<Share2 className="size-4" />}
+      onClick={() => navigator.share({ title, text, url }).catch(() => undefined)}
+    >
+      Share
+    </Button>
   );
 }

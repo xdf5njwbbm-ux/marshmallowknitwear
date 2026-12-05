@@ -2,4 +2,8 @@ node_modules
 dist
 .harness
 *.log
+.env
 .env.local
+tests/ui/screenshots
+supabase/.temp
+supabase/.branches

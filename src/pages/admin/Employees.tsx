@@ -1,0 +1,120 @@
+import { ChevronRight, Search, UserPlus, Users } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Alert, Avatar, Badge, Card, Chips, EmptyState, LinkButton, PageHeader, Spinner } from "../../components/ui";
+import { fetchDirectory } from "../../lib/admin";
+import { fromNow } from "../../lib/format";
+import { useLoad } from "../../lib/useLoad";
+
+type Filter = "all" | "active" | "deactivated";
+
+export default function Employees() {
+  const { data, error, loading } = useLoad(fetchDirectory);
+  const [filter, setFilter] = useState<Filter>("active");
+  const [query, setQuery] = useState("");
+
+  const employees = useMemo(() => (data ?? []).filter((p) => p.role === "employee"), [data]);
+  const counts = useMemo(
+    () => ({
+      all: employees.length,
+      active: employees.filter((p) => p.status === "active").length,
+      deactivated: employees.filter((p) => p.status === "deactivated").length,
+    }),
+    [employees],
+  );
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return employees.filter(
+      (p) =>
+        (filter === "all" || p.status === filter) &&
+        (!q || p.email.includes(q) || p.full_name.toLowerCase().includes(q)),
+    );
+  }, [employees, filter, query]);
+
+  return (
+    <div className="fade-in">
+      <PageHeader
+        title="Employees"
+        subtitle="Everyone with a Sales Academy account."
+        actions={
+          <LinkButton to="/admin/invitations?new=1" variant="gold" icon={<UserPlus className="size-4.5" />}>
+            Invite employee
+          </LinkButton>
+        }
+      />
+
+      <div className="space-y-3">
+        <Chips<Filter>
+          label="Filter employees"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: "active", label: "Active", count: counts.active },
+            { value: "deactivated", label: "Deactivated", count: counts.deactivated },
+            { value: "all", label: "All", count: counts.all },
+          ]}
+        />
+        <label className="relative block">
+          <span className="sr-only">Search employees</span>
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name or email"
+            className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-10 text-[16px] focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      {error && <Alert tone="error" className="mt-4">{error}</Alert>}
+
+      <Card className="mt-4">
+        {!data && loading ? (
+          <Spinner />
+        ) : rows.length === 0 ? (
+          <EmptyState
+            icon={<Users className="size-7" />}
+            title={employees.length === 0 ? "No employees yet" : "Nothing matches"}
+            action={
+              employees.length === 0 ? (
+                <LinkButton to="/admin/invitations?new=1" variant="gold" icon={<UserPlus className="size-4.5" />}>
+                  Invite your first employee
+                </LinkButton>
+              ) : undefined
+            }
+          >
+            {employees.length === 0
+              ? "People show up here once they accept their invitation."
+              : "Try a different filter or search."}
+          </EmptyState>
+        ) : (
+          <ul className="divide-y divide-line">
+            {rows.map((p) => (
+              <li key={p.id}>
+                <Link
+                  to={`/admin/employees/${p.id}`}
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-navy-50/60 sm:px-5"
+                >
+                  <Avatar name={p.full_name} email={p.email} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="truncate font-semibold text-navy-900">{p.full_name || p.email}</p>
+                      {p.status === "deactivated" && <Badge tone="gray">Deactivated</Badge>}
+                    </div>
+                    <p className="truncate text-sm text-muted">{p.email}</p>
+                  </div>
+                  <div className="hidden text-right text-sm sm:block">
+                    <p className="text-muted">Last sign-in</p>
+                    <p className="font-semibold text-navy-800">{fromNow(p.last_sign_in_at)}</p>
+                  </div>
+                  <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

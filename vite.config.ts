@@ -2,9 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// Served from GitHub Pages at /marshmallowknitwear/. With a custom domain, set BASE=/ when building.
+// GitHub Pages serves the app from /<repo-name>/. The deploy workflow sets BASE automatically
+// ("/" when a custom domain such as training.furnituresourcefl.com is configured).
 export default defineConfig({
   base: process.env.BASE ?? "/marshmallowknitwear/",
   plugins: [react(), tailwindcss()],
-  build: { sourcemap: false, chunkSizeWarningLimit: 900 },
+  build: { sourcemap: false },
 });

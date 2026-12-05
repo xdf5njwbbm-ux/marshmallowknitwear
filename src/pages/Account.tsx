@@ -1,64 +1,137 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Package } from "lucide-react";
-import type { Order } from "../lib/types";
-import { date, moneyExact, STATUS } from "../lib/format";
-import { useMeta } from "../lib/seo";
-import { TrackForm } from "./Track";
+import { KeyRound, LogOut, UserRound } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { passwordProblem } from "../../supabase/functions/_shared/core.ts";
+import { useAuth, useProfile } from "../auth/AuthProvider";
+import { PasswordField } from "../components/PasswordField";
+import { Alert, Badge, Button, Card, Field, PageHeader } from "../components/ui";
+import { formatDate } from "../lib/format";
+import { friendly, supabase } from "../lib/supabase";
 
-type Saved = { number: string; token: string; total_cents: number; created_at: string; status: Order["status"] };
-const KEY = "mk-orders";
+function NameCard() {
+  const profile = useProfile();
+  const { refreshProfile } = useAuth();
+  const [name, setName] = useState(profile.full_name);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
 
-/** Orders placed on this device (so customers can come back to the payment page). */
-export function recentOrders(): Saved[] {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "[]");
-  } catch {
-    return [];
-  }
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return setMessage({ tone: "error", text: "Enter your name." });
+    setBusy(true);
+    setMessage(null);
+    const { error } = await supabase.from("profiles").update({ full_name: name.trim() }).eq("id", profile.id);
+    setBusy(false);
+    if (error) return setMessage({ tone: "error", text: friendly(error) });
+    await refreshProfile();
+    setMessage({ tone: "success", text: "Name saved." });
+  };
+
+  return (
+    <Card className="p-5 sm:p-6">
+      <div className="mb-5 flex items-center gap-3">
+        <UserRound className="size-5 text-navy-700" aria-hidden />
+        <h2 className="font-display text-xl text-navy-900">Profile</h2>
+      </div>
+      <form onSubmit={save} className="space-y-5">
+        <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoComplete="name" />
+        <Field
+          label="Email"
+          value={profile.email}
+          readOnly
+          hint={profile.role === "admin" ? "Change it in Supabase: Authentication → Users." : "Ask your manager if this needs to change."}
+        />
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <Badge tone={profile.role === "admin" ? "gold" : "navy"}>{profile.role === "admin" ? "Administrator" : "Employee"}</Badge>
+          <span>Joined {formatDate(profile.created_at)}</span>
+        </div>
+        {message && <Alert tone={message.tone}>{message.text}</Alert>}
+        <Button type="submit" loading={busy} disabled={name.trim() === profile.full_name}>
+          Save name
+        </Button>
+      </form>
+    </Card>
+  );
 }
-export function rememberOrder(o: Order) {
-  const list = recentOrders().filter((x) => x.number !== o.number);
-  list.unshift({ number: o.number, token: o.token, total_cents: o.total_cents, created_at: o.created_at, status: o.status });
-  try {
-    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 20)));
-  } catch {
-    /* ignore */
-  }
+
+function PasswordCard() {
+  const profile = useProfile();
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [touched, setTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
+  const weak = passwordProblem(password, profile.email);
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setTouched(true);
+    if (weak || password !== confirm) return;
+    setBusy(true);
+    setMessage(null);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (error) return setMessage({ tone: "error", text: friendly(error) });
+    setPassword("");
+    setConfirm("");
+    setTouched(false);
+    setMessage({ tone: "success", text: "Password changed." });
+  };
+
+  return (
+    <Card className="p-5 sm:p-6">
+      <div className="mb-5 flex items-center gap-3">
+        <KeyRound className="size-5 text-navy-700" aria-hidden />
+        <h2 className="font-display text-xl text-navy-900">Change password</h2>
+      </div>
+      <form onSubmit={save} className="space-y-5">
+        <PasswordField
+          label="New password"
+          value={password}
+          onChange={setPassword}
+          autoComplete="new-password"
+          showRules
+          error={touched && weak ? weak : null}
+        />
+        <PasswordField
+          label="Confirm new password"
+          value={confirm}
+          onChange={setConfirm}
+          autoComplete="new-password"
+          error={(confirm && confirm !== password) || (touched && confirm !== password) ? "The passwords don't match." : null}
+        />
+        {message && <Alert tone={message.tone}>{message.text}</Alert>}
+        <Button type="submit" loading={busy} disabled={!password}>
+          Update password
+        </Button>
+      </form>
+    </Card>
+  );
 }
 
 export default function Account() {
-  useMeta({ title: "Your orders", noindex: true });
-  const list = recentOrders();
+  const { signOut } = useAuth();
+  const navigate = useNavigate();
   return (
-    <div className="wrap grid gap-10 py-14 lg:grid-cols-[1fr_420px] lg:py-20">
-      <div>
-        <div className="eyebrow">Account</div>
-        <h1 className="mt-3 text-[40px] sm:text-[52px]">Your orders</h1>
-        <p className="mt-3 max-w-lg text-[16px] text-choc-soft">You don't need an account to shop with us. Orders placed on this device appear below, and you can look up any order with its number and your email.</p>
-        <div className="mt-8">
-          {list.length ? (
-            <ul className="grid gap-3">
-              {list.map((o) => (
-                <li key={o.number}>
-                  <Link to={`/order/${o.number}?t=${o.token}`} className="card flex items-center gap-4 p-5 transition hover:shadow-lift">
-                    <span className="grid size-11 place-items-center rounded-full bg-oat"><Package size={20} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-mono font-bold">{o.number}</span>
-                      <span className="block text-[13.5px] text-choc-soft">{date(o.created_at)} · {moneyExact(o.total_cents)} · {STATUS[o.status]?.short}</span>
-                    </span>
-                    <ArrowRight size={18} className="text-choc-soft" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="rounded-[var(--radius-soft)] border border-dashed border-sand p-8 text-center text-choc-soft">No orders on this device yet. <Link to="/shop" className="underline">Start shopping</Link></div>
-          )}
-        </div>
-      </div>
-      <div className="card h-fit p-6 sm:p-8">
-        <h2 className="text-2xl">Look up an order</h2>
-        <div className="mt-5"><TrackForm /></div>
+    <div className="fade-in">
+      <PageHeader
+        title="Your account"
+        actions={
+          <Button
+            variant="outline"
+            icon={<LogOut className="size-4" />}
+            onClick={async () => {
+              await signOut();
+              navigate("/sign-in", { replace: true });
+            }}
+          >
+            Sign out
+          </Button>
+        }
+      />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <NameCard />
+        <PasswordCard />
       </div>
     </div>
   );

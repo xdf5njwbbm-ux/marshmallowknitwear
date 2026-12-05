@@ -1,49 +1,65 @@
 import { lazy, Suspense } from "react";
-import { Outlet, Route, Routes } from "react-router-dom";
-import Layout from "./components/Layout";
-import { Spinner } from "./components/ui";
-import Home from "./pages/Home";
-import Shop from "./pages/Shop";
-import ProductPage from "./pages/ProductPage";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./auth/AuthProvider";
+import { PublicOnly, RequireAuth, RootRedirect } from "./auth/guards";
+import { AppShell } from "./components/AppShell";
+import { FullScreenSpinner } from "./components/ui";
+import { isConfigured } from "./lib/supabase";
+import { NotFound, SetupNeeded } from "./pages/Misc";
 
-const CartPage = lazy(() => import("./pages/CartPage"));
-const Checkout = lazy(() => import("./pages/Checkout"));
-const OrderPage = lazy(() => import("./pages/OrderPage"));
-const Track = lazy(() => import("./pages/Track"));
+const SignIn = lazy(() => import("./pages/auth/SignIn"));
+const ForgotPassword = lazy(() => import("./pages/auth/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
+const AcceptInvite = lazy(() => import("./pages/auth/AcceptInvite"));
+const EmployeeHome = lazy(() => import("./pages/employee/EmployeeHome"));
 const Account = lazy(() => import("./pages/Account"));
-const CustomOrders = lazy(() => import("./pages/CustomOrders"));
-const Story = lazy(() => import("./pages/Story"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Policy = lazy(() => import("./pages/Policy"));
-const Admin = lazy(() => import("./admin/Admin"));
+const Overview = lazy(() => import("./pages/admin/Overview"));
+const Employees = lazy(() => import("./pages/admin/Employees"));
+const EmployeeDetail = lazy(() => import("./pages/admin/EmployeeDetail"));
+const Invitations = lazy(() => import("./pages/admin/Invitations"));
+const Activity = lazy(() => import("./pages/admin/Activity"));
 
-const Loading = () => (
-  <div className="grid min-h-dvh place-items-center text-cocoa"><Spinner className="size-8" /></div>
-);
-
-const PageLoading = () => <div className="grid min-h-[60vh] place-items-center text-cocoa"><Spinner className="size-8" /></div>;
+const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
 export default function App() {
+  if (!isConfigured) {
+    return (
+      <BrowserRouter basename={basename}>
+        <SetupNeeded />
+      </BrowserRouter>
+    );
+  }
+
   return (
-    <Routes>
-      <Route element={<Layout><Suspense fallback={<PageLoading />}><Outlet /></Suspense></Layout>}>
-        <Route index element={<Home />} />
-        <Route path="shop" element={<Shop />} />
-        <Route path="shop/:category" element={<Shop />} />
-        <Route path="product/:slug" element={<ProductPage />} />
-        <Route path="cart" element={<CartPage />} />
-        <Route path="track" element={<Track />} />
-        <Route path="account" element={<Account />} />
-        <Route path="custom-orders" element={<CustomOrders />} />
-        <Route path="our-story" element={<Story />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="policies/:kind" element={<Policy />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-      <Route path="checkout" element={<Suspense fallback={<Loading />}><Checkout /></Suspense>} />
-      <Route path="order/:number" element={<Suspense fallback={<Loading />}><OrderPage /></Suspense>} />
-      <Route path="admin/*" element={<Suspense fallback={<Loading />}><Admin /></Suspense>} />
-    </Routes>
+    <BrowserRouter basename={basename}>
+      <AuthProvider>
+        <Suspense fallback={<FullScreenSpinner />}>
+          <Routes>
+            <Route path="/" element={<RootRedirect />} />
+            <Route path="/sign-in" element={<PublicOnly><SignIn /></PublicOnly>} />
+            <Route path="/forgot-password" element={<PublicOnly><ForgotPassword /></PublicOnly>} />
+            {/* These two work from a one-time link, even if someone is already signed in on the device. */}
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/accept-invite" element={<AcceptInvite />} />
+
+            <Route element={<RequireAuth><AppShell /></RequireAuth>}>
+              <Route path="/account" element={<Account />} />
+            </Route>
+            <Route element={<RequireAuth role="employee"><AppShell /></RequireAuth>}>
+              <Route path="/home" element={<EmployeeHome />} />
+            </Route>
+            <Route element={<RequireAuth role="admin"><AppShell /></RequireAuth>}>
+              <Route path="/admin" element={<Overview />} />
+              <Route path="/admin/employees" element={<Employees />} />
+              <Route path="/admin/employees/:id" element={<EmployeeDetail />} />
+              <Route path="/admin/invitations" element={<Invitations />} />
+              <Route path="/admin/activity" element={<Activity />} />
+            </Route>
+
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

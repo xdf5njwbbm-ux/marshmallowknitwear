@@ -1,0 +1,21 @@
+# Supabase CLI settings for the Sales Academy.
+# The functions check sign-in themselves (admin functions verify the caller is the active
+# administrator; the public ones work from one-time tokens), so the gateway JWT check is off.
+project_id = "furniture-source-sales-academy"
+
+[auth]
+# Employees join only through invitations. Keep public sign-ups OFF in the dashboard too:
+# Authentication -> Sign In / Providers -> "Allow new users to sign up".
+enable_signup = false
+
+[functions.admin-invitations]
+verify_jwt = false
+
+[functions.admin-employees]
+verify_jwt = false
+
+[functions.accept-invite]
+verify_jwt = false
+
+[functions.password-reset]
+verify_jwt = false

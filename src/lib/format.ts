@@ -1,43 +1,47 @@
-import type { OrderStatus } from "./types";
+const dateTime = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+});
+const dateOnly = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+const relative = new Intl.RelativeTimeFormat("en-US", { numeric: "auto" });
 
-export const money = (cents: number) =>
-  (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 });
+export function formatDateTime(iso: string | null | undefined): string {
+  return iso ? dateTime.format(new Date(iso)) : "—";
+}
 
-export const moneyExact = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+export function formatDate(iso: string | null | undefined): string {
+  return iso ? dateOnly.format(new Date(iso)) : "—";
+}
 
-export const date = (iso: string, withTime = false) =>
-  new Date(iso).toLocaleString("en-US", withTime ? { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" } : { month: "long", day: "numeric", year: "numeric" });
+/** "3 hours ago", "in 2 days", "yesterday". */
+export function fromNow(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return "never";
+  const seconds = Math.round((new Date(iso).getTime() - now) / 1000);
+  const abs = Math.abs(seconds);
+  if (abs < 45) return "just now";
+  if (abs < 3600) return relative.format(Math.round(seconds / 60), "minute");
+  if (abs < 86_400) return relative.format(Math.round(seconds / 3600), "hour");
+  if (abs < 86_400 * 30) return relative.format(Math.round(seconds / 86_400), "day");
+  return formatDate(iso);
+}
 
-export const STATUS: Record<OrderStatus, { label: string; short: string; tone: string; about: string }> = {
-  awaiting_payment: { label: "Awaiting Payment", short: "Awaiting payment", tone: "bg-butter text-cocoa", about: "We've received your order and are waiting to confirm your Venmo payment." },
-  payment_confirmed: { label: "Payment Confirmed", short: "Paid", tone: "bg-sage text-choc", about: "Your payment is confirmed. Thank you!" },
-  preparing: { label: "Preparing Your Order", short: "Preparing", tone: "bg-sky text-choc", about: "We're gathering yarn and preparing your pieces." },
-  production: { label: "Handmade Production", short: "Being knitted", tone: "bg-lilac text-choc", about: "Your cardigan is being knitted by hand, stitch by stitch." },
-  shipped: { label: "Shipped", short: "Shipped", tone: "bg-blush text-choc", about: "Your order is on its way." },
-  delivered: { label: "Delivered", short: "Delivered", tone: "bg-sage text-choc", about: "Delivered — we hope you love it." },
-  cancelled: { label: "Cancelled", short: "Cancelled", tone: "bg-oat text-choc-soft", about: "This order was cancelled." },
-};
-export const FLOW: OrderStatus[] = ["awaiting_payment", "payment_confirmed", "preparing", "production", "shipped", "delivered"];
+export function firstName(fullName: string, fallback = "there"): string {
+  return fullName.trim().split(/\s+/)[0] || fallback;
+}
 
-export const BADGE: Record<string, { label: string; tone: string }> = {
-  new: { label: "New Arrival", tone: "bg-paper/95 text-choc" },
-  bestseller: { label: "Best Seller", tone: "bg-blush text-choc" },
-  limited: { label: "Limited", tone: "bg-sky text-choc" },
-  "one-of-a-kind": { label: "One of a Kind", tone: "bg-butter text-choc" },
-};
+export function initials(fullName: string, email: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return email.slice(0, 2).toUpperCase();
+}
 
-export const slugify = (s: string) =>
-  s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
-
-export const US_STATES: [string, string][] = [
-  ["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"],
-  ["DE", "Delaware"], ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"],
-  ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"],
-  ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"],
-  ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"],
-  ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"],
-  ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"],
-  ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"], ["PR", "Puerto Rico"], ["GU", "Guam"],
-  ["VI", "U.S. Virgin Islands"], ["AS", "American Samoa"], ["MP", "Northern Mariana Islands"], ["AA", "Armed Forces Americas"],
-  ["AE", "Armed Forces Europe"], ["AP", "Armed Forces Pacific"],
-];
+export function greeting(date = new Date()): string {
+  const hour = date.getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}

@@ -1,18 +1,49 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, FunctionsFetchError, FunctionsHttpError } from "@supabase/supabase-js";
 
-// Public (publishable) values — safe in the browser. Row-level security protects the data;
-// no private keys or payment credentials ever live in this code.
-export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? "https://dmynmniiapfrpzfxgqwn.supabase.co";
-export const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_KEY ?? "sb_publishable_3wszEFLCya9n0bCSpArFvg_A0DI2e7n";
+// Publishable values only. Row-level security and the Edge Functions protect the data.
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? "";
+const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ?? "";
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, storageKey: "mk-auth" },
+export const isConfigured = Boolean(url && key);
+
+export const supabase = createClient(url || "http://localhost:54321", key || "missing-key", {
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: "fsfl-academy-auth" },
 });
 
-/** Turns a Supabase/Postgres error into a sentence a shopper can read. */
+/** Calls an Edge Function and turns failures into a sentence a person can act on. */
+export async function callFunction<T>(name: string, body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.functions.invoke(name, { body });
+  if (error) {
+    if (error instanceof FunctionsHttpError) {
+      let message = "";
+      try {
+        const payload = await error.context.json();
+        message = payload?.error ?? "";
+      } catch {
+        message = "";
+      }
+      throw new Error(message || "The server couldn't complete that. Please try again.");
+    }
+    if (error instanceof FunctionsFetchError) {
+      throw new Error("Couldn't reach the server. Check your connection and try again.");
+    }
+    throw new Error(error.message || "Something went wrong. Please try again.");
+  }
+  return data as T;
+}
+
+/** Friendly text for Supabase/Postgres errors. */
 export function friendly(e: unknown): string {
-  const m = (e as { message?: string })?.message ?? String(e ?? "");
-  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "We couldn't reach the shop — check your connection and try again.";
-  if (/JWT|not allowed|permission denied|42501/i.test(m)) return "You don't have access to that.";
-  return m.replace(/^Error:\s*/, "") || "Something went wrong. Please try again.";
+  const message = (e as { message?: string })?.message ?? String(e ?? "");
+  if (/Failed to fetch|NetworkError|Load failed/i.test(message)) {
+    return "Couldn't reach the server. Check your connection and try again.";
+  }
+  if (/Invalid login credentials/i.test(message)) return "That email and password don't match.";
+  if (/banned/i.test(message)) return "This account is deactivated. Contact your manager.";
+  if (/Email not confirmed/i.test(message)) return "This account isn't active yet. Use the link in your invitation email.";
+  if (/rate limit|too many/i.test(message)) return "Too many attempts. Wait a few minutes and try again.";
+  if (/JWT|permission denied|42501|Administrator access required/i.test(message)) {
+    return "You don't have access to that. Try signing out and back in.";
+  }
+  return message.replace(/^Error:\s*/, "") || "Something went wrong. Please try again.";
 }
