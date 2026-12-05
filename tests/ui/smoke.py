@@ -253,6 +253,71 @@ def cert_rpc(name, body, route):
     return False  # not a certification call this mock knows
 
 
+# ---------------------------------------------------------------- onboarding (mocked)
+ANSWER_KEYS = ["about_me", "hobbies", "days_off", "passions", "fun_fact", "looking_forward"]
+SAMPLE_INTRO = {
+    "about_me": "Born and raised in Jacksonville. I'm the friend who helps everyone move.",
+    "hobbies": "Fishing off the Mayport jetties and pickup basketball.",
+    "days_off": "Beach mornings with my daughter, then grilling.",
+    "passions": "Saving up to buy my first house.",
+    "fun_fact": "I once sold a sofa to a sofa designer.",
+    "looking_forward": "Learning the bedroom collections and closing my first big set.",
+}
+VIDEO_NONE = {"kind": "none", "video_path": None, "embed_url": None, "poster_path": None, "updated_at": iso(now)}
+onboard = {"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_NONE)}
+
+
+def onboarding_status(sub):
+    if sub != EMPLOYEE["id"]:
+        return {"required": False, "step": "not_needed", "answers": dict.fromkeys(ANSWER_KEYS, ""),
+                "welcome_seen_at": None, "completed_at": None, "video": onboard["video"]}
+    step = "complete" if onboard["completed"] else "introduction" if onboard["seen"] else "welcome"
+    return {"required": not onboard["completed"], "step": step, "answers": onboard["answers"],
+            "welcome_seen_at": iso(now) if onboard["seen"] else None, "completed_at": onboard["completed"],
+            "video": onboard["video"]}
+
+
+def onboarding_rpc(name, body, route):
+    sub = caller(route)
+    if name == "onboarding_status":
+        return reply(route, onboarding_status(sub))
+    if name in ("onboarding_save", "onboarding_complete"):
+        if onboard["completed"]:
+            return reply(route, {"code": "P0001", "message": "Your introduction is already submitted."}, 400)
+        for k, v in (body.get("p_answers") or {}).items():
+            onboard["answers"][k] = v
+        if body.get("p_welcome_seen") or name == "onboarding_complete":
+            onboard["seen"] = True
+        if name == "onboarding_save":
+            return reply(route, onboarding_status(sub))
+        if any(not onboard["answers"][k].strip() for k in ANSWER_KEYS):
+            return reply(route, {"code": "22023", "message": "Answer every question before you finish."}, 400)
+        onboard["completed"] = iso(datetime.now(timezone.utc))
+        activity.insert(0, {"id": 100 + len(activity), "actor_id": EMPLOYEE["id"], "actor_email": EMPLOYEE["email"],
+                            "action": "onboarding.completed", "target_type": "profile", "target_id": EMPLOYEE["id"],
+                            "target_label": "Marcus Bell", "details": {}, "created_at": onboard["completed"]})
+        return reply(route, {"completed_at": onboard["completed"], "start": {"category": "bedroom", "lesson": "l-0"}})
+    if name == "admin_onboarding_overview":
+        return reply(route, {"video": onboard["video"], "employees": [
+            {"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"], "account_status": "active",
+             "status": "complete" if onboard["completed"] else "in_progress", "answered": 6,
+             "completed_at": onboard["completed"]},
+            {"id": directory[2]["id"], "full_name": "Keisha Grant", "email": directory[2]["email"],
+             "account_status": "deactivated", "status": "not_started", "answered": 0, "completed_at": None}]})
+    if name == "admin_employee_introduction":
+        done = body.get("p_user") == EMPLOYEE["id"] and onboard["completed"]
+        return reply(route, {"status": "complete" if done else "not_started", "answered": 6 if done else 0, "total": 6,
+                             "welcome_seen_at": None, "started_at": None, "completed_at": onboard["completed"] if done else None,
+                             "answers": onboard["answers"] if done else None})
+    if name == "admin_set_onboarding_video":
+        kind = body["p_kind"]
+        onboard["video"] = {"kind": kind, "video_path": body.get("p_video_path") if kind == "upload" else None,
+                            "embed_url": (body.get("p_embed_url") or "").strip() if kind == "embed" else None,
+                            "poster_path": body.get("p_poster_path"), "updated_at": iso(datetime.now(timezone.utc))}
+        return reply(route, onboard["video"])
+    return False
+
+
 def b64(obj) -> str:
     return base64.urlsafe_b64encode(json.dumps(obj).encode()).decode().rstrip("=")
 
@@ -323,6 +388,15 @@ def handle(route: Route):
     if path.startswith("/rest/v1/rpc/cert_") or path.startswith("/rest/v1/rpc/admin_cert_"):
         if cert_rpc(path.rsplit("/", 1)[1], body, route) is not False:
             return None
+    if path.startswith("/rest/v1/rpc/onboarding_") or path in (
+            "/rest/v1/rpc/admin_onboarding_overview", "/rest/v1/rpc/admin_employee_introduction",
+            "/rest/v1/rpc/admin_set_onboarding_video"):
+        if onboarding_rpc(path.rsplit("/", 1)[1], body, route) is not False:
+            return None
+    if path.startswith("/storage/v1/object/sign/onboarding-media/"):
+        return reply(route, {"signedURL": path.replace("/storage/v1", "") + "?token=t"})
+    if path.startswith("/storage/v1/object/onboarding-media"):
+        return reply(route, {"Key": path.split("/object/", 1)[1]} if req.method == "POST" else [])
     if path == "/rest/v1/rpc/admin_employee_directory":
         return reply(route, directory)
     if path == "/rest/v1/invitation_overview":
@@ -358,10 +432,13 @@ def handle(route: Route):
 
 def run(page: Page, tag: str):
     cert.update({"done": {0}, "passed": {0}, "answers": {}})
+    onboard.update({"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_NONE)})
     errors: list[str] = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route(f"{API}/**", handle)
+    thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
+    page.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
 
     def shot(name):
         page.wait_for_timeout(350)
@@ -389,7 +466,36 @@ def run(page: Page, tag: str):
     page.get_by_label("Create a password").fill("Sofa-Sale-2026")
     page.get_by_label("Confirm password").fill("Sofa-Sale-2026")
     page.get_by_role("button", name="Create account and start training").click()
-    page.wait_for_url(re.compile(r".*/home$"))
+
+    # First sign-in: the welcome page and owner video, then the introduction, before any training.
+    page.wait_for_url(re.compile(r".*/welcome$"))
+    page.get_by_role("heading", name="Welcome to the team!").wait_for()
+    page.get_by_role("heading", name="A Personal Welcome From Our Owner").wait_for()
+    page.get_by_text("The owner's welcome video is on its way").wait_for()
+    shot("02a-welcome")
+    page.get_by_role("button", name="Continue").click()
+    page.wait_for_url(re.compile(r".*/welcome/about-you$"))
+    page.get_by_role("heading", name="Let's get to know you!").wait_for()
+    page.get_by_role("button", name="Complete introduction & start training").click()
+    page.get_by_text("6 questions still need an answer.").wait_for()
+    page.get_by_label("Tell us a little about yourself.").fill(SAMPLE_INTRO["about_me"])
+    page.get_by_label("What are two of your favorite hobbies?").fill(SAMPLE_INTRO["hobbies"])
+    page.get_by_text("Saved. You can come back and finish later.").wait_for()
+    # Leaving and coming back: training is still locked, and the saved answers are still there.
+    page.goto(f"{BASE}/home")
+    page.wait_for_url(re.compile(r".*/welcome/about-you$"))
+    assert page.get_by_label("Tell us a little about yourself.").input_value() == SAMPLE_INTRO["about_me"]
+    page.get_by_label("What do you usually enjoy doing on your days off?").fill(SAMPLE_INTRO["days_off"])
+    page.get_by_label("What are some things you're passionate about?").fill(SAMPLE_INTRO["passions"])
+    page.get_by_label("What's one interesting or fun fact about yourself?").fill(SAMPLE_INTRO["fun_fact"])
+    page.get_by_label("What are you most looking forward to about joining our team?").fill(SAMPLE_INTRO["looking_forward"])
+    shot("02b-about-you")
+    page.get_by_role("button", name="Complete introduction & start training").click()
+    page.wait_for_url(re.compile(r".*/certifications/bedroom/lessons/l-0$"))
+    page.get_by_text("Welcome aboard! Your training starts here.").wait_for()
+    shot("02c-first-lesson")
+    page.goto(f"{BASE}/welcome")
+    page.wait_for_url(re.compile(r".*/home$"))  # onboarding isn't shown again
     page.get_by_role("heading", name="Welcome, Marcus").wait_for()
     page.get_by_role("heading", name="My Sales Certifications").wait_for()
     page.get_by_text("Member since").wait_for()
@@ -463,8 +569,30 @@ def run(page: Page, tag: str):
     page.get_by_text("Reset link emailed to").wait_for()
     shot("09-admin-employee-detail")
 
+    page.get_by_role("heading", name="Personal Introduction").wait_for()
+    page.get_by_text(SAMPLE_INTRO["fun_fact"]).wait_for()
+
+    page.goto(f"{BASE}/admin/onboarding")
+    page.get_by_role("heading", name="Owner welcome video").wait_for()
+    page.get_by_text("1 of 2 employees finished onboarding").wait_for()
+    shot("15-admin-onboarding")
+    page.get_by_role("radio", name="Use a link").click()
+    page.get_by_label("YouTube, Vimeo or Loom link").fill("https://example.com/not-a-video")
+    page.get_by_role("button", name="Save link").click()
+    page.get_by_text("That link isn't a YouTube, Vimeo or Loom video").wait_for()
+    page.get_by_label("YouTube, Vimeo or Loom link").fill("https://youtu.be/dQw4w9WgXcQ")
+    page.get_by_role("button", name="Save link").click()
+    page.get_by_text("Video link saved").wait_for()
+    page.get_by_role("button", name="Play welcome video").wait_for()
+    shot("16-admin-onboarding-link")
+    page.get_by_role("link", name=re.compile("Marcus Bell")).click()
+    page.wait_for_url(re.compile(r".*/admin/employees/.*#introduction$"))
+    page.get_by_text("Two favorite hobbies").wait_for()
+    shot("17-admin-introduction")
+
     page.goto(f"{BASE}/admin/activity")
     page.get_by_text("Administrator account set up").wait_for()
+    page.get_by_text("Marcus Bell finished onboarding and introduced themselves").first.wait_for()
     shot("10-admin-activity")
 
     page.goto(f"{BASE}/admin/certifications")

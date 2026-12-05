@@ -2,6 +2,7 @@ import { BookOpen, ChevronLeft, Clock, KeyRound, Pencil, UserCheck, UserX } from
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { IssuedLinkPanel } from "../../components/admin/IssuedLinkPanel";
+import { PersonalIntroduction } from "../../components/admin/PersonalIntroduction";
 import { Alert, Avatar, Badge, Button, Card, ConfirmDialog, EmptyState, Field, LinkButton, Modal, Spinner } from "../../components/ui";
 import { describeActivity, fetchActivity, fetchDirectory, renameEmployee, sendResetLink, setEmployeeActive } from "../../lib/admin";
 import { formatDate, formatDateTime, fromNow } from "../../lib/format";
@@ -178,6 +179,8 @@ export default function EmployeeDetail() {
           </div>
         )}
       </Card>
+
+      <PersonalIntroduction userId={person.id} name={person.full_name || person.email} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

@@ -1,17 +1,19 @@
-import { Award, GraduationCap, History, LayoutDashboard, LogOut, Mail, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Award, GraduationCap, HeartHandshake, History, LayoutDashboard, LogOut, Mail, UserRound, Users, type LucideIcon } from "lucide-react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth, useProfile } from "../auth/AuthProvider";
 import { BrandBand, Wordmark } from "./Brand";
 import { Avatar, cx } from "./ui";
 
 // `phone: false` keeps an item out of the phone tab bar (the avatar in the top bar opens Account).
-type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean; phone?: boolean };
+// `short` is the label under the icon in the phone tab bar.
+type NavItem = { to: string; label: string; short?: string; icon: LucideIcon; end?: boolean; phone?: boolean };
 
 const ADMIN_NAV: NavItem[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
-  { to: "/admin/employees", label: "Employees", icon: Users },
-  { to: "/admin/certifications", label: "Certifications", icon: Award },
-  { to: "/admin/invitations", label: "Invitations", icon: Mail },
+  { to: "/admin/employees", label: "Employees", short: "Team", icon: Users },
+  { to: "/admin/onboarding", label: "Onboarding", short: "Welcome", icon: HeartHandshake },
+  { to: "/admin/certifications", label: "Certifications", short: "Certs", icon: Award },
+  { to: "/admin/invitations", label: "Invitations", short: "Invites", icon: Mail },
   { to: "/admin/activity", label: "Activity", icon: History },
   { to: "/account", label: "Account", icon: UserRound, phone: false },
 ];
@@ -115,7 +117,8 @@ export function AppShell() {
                   }
                 >
                   <item.icon className="size-5" strokeWidth={1.75} aria-hidden />
-                  {item.label}
+                  <span aria-hidden={item.short ? true : undefined}>{item.short ?? item.label}</span>
+                  {item.short && <span className="sr-only">{item.label}</span>}
                 </NavLink>
               </li>
             ))}

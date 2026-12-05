@@ -69,3 +69,17 @@ else
   echo "Certification tests did not finish." >&2
   exit 1
 fi
+
+# Onboarding tests build on both sets of fixtures.
+if ! OUT="$("${PSQL[@]}" -o /dev/null -f "$TESTS/onboarding_test.sql" 2>&1)"; then
+  echo "$OUT" | sed -E 's/^psql:[^ ]+ (NOTICE:  )?//' | grep -vE '^\s*$'
+  exit 1
+fi
+echo "$OUT" | grep -oE 'ok - .*' | sed 's/^/  /'
+PASSED="$(echo "$OUT" | grep -c 'ok - ' || true)"
+if echo "$OUT" | grep -q 'ALL ONBOARDING TESTS PASSED'; then
+  echo "All $PASSED onboarding checks passed."
+else
+  echo "Onboarding tests did not finish." >&2
+  exit 1
+fi

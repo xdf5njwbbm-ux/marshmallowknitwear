@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthProvider";
 import { PublicOnly, RequireAuth, RootRedirect } from "./auth/guards";
+import { OnboardingGate } from "./auth/OnboardingGate";
 import { AppShell } from "./components/AppShell";
 import { FullScreenSpinner } from "./components/ui";
 import { isConfigured } from "./lib/supabase";
@@ -24,6 +25,10 @@ const Activity = lazy(() => import("./pages/admin/Activity"));
 const Certifications = lazy(() => import("./pages/admin/Certifications"));
 const EmployeeCertifications = lazy(() => import("./pages/admin/EmployeeCertifications"));
 const AttemptReview = lazy(() => import("./pages/admin/AttemptReview"));
+const AdminOnboarding = lazy(() => import("./pages/admin/Onboarding"));
+const OnboardingLayout = lazy(() => import("./pages/onboarding/OnboardingLayout"));
+const Welcome = lazy(() => import("./pages/onboarding/Welcome"));
+const AboutYou = lazy(() => import("./pages/onboarding/AboutYou"));
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 
@@ -51,7 +56,12 @@ export default function App() {
             <Route element={<RequireAuth><AppShell /></RequireAuth>}>
               <Route path="/account" element={<Account />} />
             </Route>
-            <Route element={<RequireAuth role="employee"><AppShell /></RequireAuth>}>
+            {/* First sign-in: welcome video, then a personal introduction. Training waits until both are done. */}
+            <Route element={<RequireAuth role="employee"><OnboardingLayout /></RequireAuth>}>
+              <Route path="/welcome" element={<Welcome />} />
+              <Route path="/welcome/about-you" element={<AboutYou />} />
+            </Route>
+            <Route element={<RequireAuth role="employee"><OnboardingGate><AppShell /></OnboardingGate></RequireAuth>}>
               <Route path="/home" element={<EmployeeHome />} />
               <Route path="/certifications/:category" element={<CertCategory />} />
               <Route path="/certifications/:category/lessons/:lessonId" element={<Lesson />} />
@@ -67,6 +77,7 @@ export default function App() {
               <Route path="/admin/employees/:id/certifications" element={<EmployeeCertifications />} />
               <Route path="/admin/attempts/:id" element={<AttemptReview />} />
               <Route path="/admin/lessons/:lessonId" element={<Lesson />} />
+              <Route path="/admin/onboarding" element={<AdminOnboarding />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />

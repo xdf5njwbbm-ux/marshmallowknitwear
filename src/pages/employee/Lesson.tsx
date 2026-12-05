@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, CircleCheck, Clock, Lock, TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ItemBadge } from "../../components/certs/CertBits";
 import { Markdown } from "../../components/Markdown";
 import { Alert, Button, Card, LinkButton, Spinner } from "../../components/ui";
@@ -12,6 +12,8 @@ import { AssessmentAction } from "./CertCategory";
 export default function Lesson() {
   const { lessonId = "" } = useParams();
   const navigate = useNavigate();
+  // Set when the employee arrives straight from finishing onboarding.
+  const welcomed = Boolean((useLocation().state as { welcome?: boolean } | null)?.welcome);
   const { data, error, loading, reload } = useLoad(() => fetchLesson(lessonId), lessonId);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -55,6 +57,12 @@ export default function Lesson() {
         </div>
       </div>
 
+      {welcomed && !preview && (
+        <Alert tone="success" title="Welcome aboard! Your training starts here.">
+          Thanks for introducing yourself. This is your first lesson. Your progress saves automatically, and you can
+          see every category under My training.
+        </Alert>
+      )}
       {preview && <Alert tone="info">Administrator preview. Nothing you do here counts as progress.</Alert>}
       {data.assigned_reason && (
         <Alert tone="warning" title="Your manager assigned this lesson again">

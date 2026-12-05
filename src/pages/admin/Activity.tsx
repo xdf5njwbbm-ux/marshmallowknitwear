@@ -7,7 +7,7 @@ import { friendly } from "../../lib/supabase";
 import type { ActivityEntry } from "../../lib/types";
 import { useLoad } from "../../lib/useLoad";
 
-type Filter = "all" | "invitation" | "employee" | "cert" | "password" | "admin";
+type Filter = "all" | "invitation" | "employee" | "onboarding" | "cert" | "password" | "admin";
 
 export default function Activity() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -48,6 +48,7 @@ export default function Activity() {
           { value: "all", label: "Everything" },
           { value: "invitation", label: "Invitations" },
           { value: "employee", label: "Accounts" },
+          { value: "onboarding", label: "Onboarding" },
           { value: "cert", label: "Certifications" },
           { value: "password", label: "Passwords" },
           { value: "admin", label: "Administrator" },

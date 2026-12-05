@@ -91,6 +91,10 @@ export function describeActivity(e: ActivityEntry): string {
       return `Required ${who} to retake “${e.details?.assessment ?? ""}”: ${e.details?.reason ?? ""}`;
     case "cert.training_assigned":
       return `Assigned ${e.details?.category ?? ""} training to ${who}: ${e.details?.reason ?? ""}`;
+    case "onboarding.completed":
+      return `${who} finished onboarding and introduced themselves`;
+    case "onboarding.video_updated":
+      return e.details?.kind === "none" ? "Removed the owner's welcome video" : "Updated the owner's welcome video";
     case "cert.retraining_required":
       return `Required retraining in ${who}: ${e.details?.reason ?? ""}`;
     default:

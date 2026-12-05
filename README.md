@@ -10,6 +10,7 @@ Stack: React 19, Vite, Tailwind CSS v4, Supabase (Postgres with row-level securi
 |---|---|---|
 | 1 | Sign-in, invitations, password resets, single administrator, employee management, activity log, database security | **Done** |
 | 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written; brand and protection-plan sections wait on store details) |
+| 2.5 | New-employee onboarding: owner welcome video and a personal introduction before training; admin video manager and introductions on each profile | **Done** |
 | 3 | Content for Living Room, Dining Room, Mattresses and Home Office; brand and protection-plan content; financing; objections library; admin content editor with versioning | Next |
 | 4 | Customer simulator, admin analytics and report exports | Planned |
 
@@ -36,6 +37,15 @@ Every invitation, sign-up, reset and account change is written to an append-only
 
 `supabase/tests/security_test.sql` checks all of this (81 checks) against the real migrations.
 
+
+## Onboarding (first sign-in)
+
+The first time an employee signs in they see two pages before any training:
+
+1. **Welcome to the team** with the owner's introduction video (16:9 player with a thumbnail and play button). The administrator uploads the video (MP4, MOV or WebM up to 50 MB on the Supabase Free plan) or pastes a YouTube, Vimeo or Loom link under **Onboarding** in the dashboard, and can add a thumbnail image. Uploaded files sit in a private storage bucket that only signed-in academy members can read.
+2. **Let's get to know you**: six short questions. Answers save as they type, so they can leave and finish later. Submitting marks onboarding complete, logs it, and takes them straight to their first lesson. It's never shown again.
+
+Training stays locked in the database until the introduction is submitted, not just hidden in the app. The administrator reads each person's answers in the **Personal Introduction** section of their employee profile (answers show once submitted; before that, just how many questions are done). Rules and tests: `supabase/migrations/20261205000400_onboarding.sql` and `supabase/tests/onboarding_test.sql`.
 
 ## How certifications work
 

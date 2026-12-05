@@ -32,6 +32,10 @@ $$;
 grant execute on all functions in schema tests to anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------- fixtures (as the database owner)
+-- Training is locked until onboarding is done (see onboarding_test.sql); this employee has finished it.
+insert into public.employee_introductions
+  (user_id, about_me, hobbies, days_off, passions, fun_fact, looking_forward, welcome_seen_at, completed_at)
+values (:'emp', 'a', 'b', 'c', 'd', 'e', 'f', now(), now());
 insert into public.cert_categories (id, name, sort_order, published) values ('testcat', 'Test category', 99, true);
 insert into public.cert_lessons (key, category_id, title, body, sort_order) values
   ('t.l1', 'testcat', 'Lesson one', 'Body one', 10),
