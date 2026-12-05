@@ -60,7 +60,7 @@ export default function AcceptInvite() {
     return (
       <AuthLayout title="This link can't be used">
         <Alert tone="warning">{check.message}</Alert>
-        <Link to="/sign-in" className="mt-6 inline-block font-semibold text-navy-700 underline-offset-4 hover:underline">
+        <Link to="/sign-in" className="mt-6 inline-block font-semibold text-char-700 underline-offset-4 hover:underline">
           Go to sign in
         </Link>
       </AuthLayout>
@@ -134,7 +134,7 @@ export default function AcceptInvite() {
           error={mismatch || (touched && confirm !== password) ? "The passwords don't match." : null}
         />
         {error && <Alert tone="error">{error}</Alert>}
-        <Button type="submit" variant="gold" size="lg" className="w-full" loading={busy}>
+        <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>
           Create account and start training
         </Button>
       </form>

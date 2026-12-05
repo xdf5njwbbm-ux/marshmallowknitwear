@@ -47,12 +47,12 @@ export default function SignIn() {
         />
         <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
         {error && <Alert tone="error">{error}</Alert>}
-        <Button type="submit" variant="gold" size="lg" className="w-full" loading={busy} disabled={!email || !password}>
+        <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy} disabled={!email || !password}>
           Sign in
         </Button>
       </form>
       <div className="mt-6 flex flex-col gap-2 text-sm">
-        <Link to="/forgot-password" className="font-semibold text-navy-700 underline-offset-4 hover:underline">
+        <Link to="/forgot-password" className="font-semibold text-char-700 underline-offset-4 hover:underline">
           Forgot your password?
         </Link>
         <span className="text-muted">New here? Use the link in your invitation email.</span>

@@ -66,7 +66,7 @@ export default function Activity() {
             {rows.map((e) => (
               <li key={e.id} className="flex flex-col gap-0.5 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                 <div className="min-w-0">
-                  <p className="text-[15px] text-navy-900">{describeActivity(e)}</p>
+                  <p className="text-[15px] text-char-900">{describeActivity(e)}</p>
                   {e.actor_email && e.actor_email !== e.target_label && (
                     <p className="text-xs text-muted">by {e.actor_email}</p>
                   )}

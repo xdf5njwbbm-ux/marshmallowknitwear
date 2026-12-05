@@ -392,7 +392,7 @@ def run(page: Page, tag: str):
     page.wait_for_url(re.compile(r".*/home$"))
     page.get_by_role("heading", name="Welcome, Marcus").wait_for()
     page.get_by_role("heading", name="My Sales Certifications").wait_for()
-    page.get_by_text("Authorized in 0 of 5 categories").wait_for()
+    page.get_by_text("Member since").wait_for()
     shot("03-employee-home")
 
     # Certifications: category, a lesson, its knowledge check (one wrong answer), result and review.

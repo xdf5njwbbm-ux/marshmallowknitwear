@@ -1,30 +1,40 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/eb-garamond";
+@import "@fontsource-variable/eb-garamond/wght-italic.css";
 
+/*
+ * Furniture Source look: black and white with warm showroom neutrals,
+ * EB Garamond headings over Figtree text, square-cornered panels and thin rules.
+ */
 @theme {
-  --color-navy-950: #06142a;
-  --color-navy-900: #0b1f3a;
-  --color-navy-800: #12294a;
-  --color-navy-700: #1b3a66;
-  --color-navy-600: #2a5089;
-  --color-navy-100: #e3eaf5;
-  --color-navy-50: #f1f5fb;
-  --color-gold-200: #f8e7b0;
-  --color-gold-300: #f3d77c;
-  --color-gold-400: #eec84f;
-  --color-gold-500: #e8b931;
-  --color-gold-600: #c3960f;
-  --color-gold-700: #8f6c06;
-  --color-ink: #0b1f3a;
-  --color-muted: #5b6b82;
-  --color-line: #e1e7f0;
-  --color-canvas: #f4f6fa;
+  /* Charcoal scale: text, buttons and dark panels. */
+  --color-char-950: #0e0e0e;
+  --color-char-900: #1a1a1a;
+  --color-char-800: #262626;
+  --color-char-700: #333333;
+  --color-char-600: #555555;
+  --color-char-100: #e9e7e3;
+  --color-char-50: #f4f3f0;
+
+  /* Warm taupe from the showroom site, used for quiet accents. */
+  --color-sand-100: #f3f1ed;
+  --color-sand-200: #e8e4de;
+  --color-sand-300: #d1cdc7;
+  --color-sand-400: #b9b2a8;
+  --color-sand-500: #9b9387;
+  --color-sand-600: #7b7368;
+  --color-sand-700: #5d564c;
+
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6762;
+  --color-line: #e4e1dc;
+  --color-canvas: #f7f6f4;
 
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-display: "EB Garamond Variable", Garamond, Georgia, "Times New Roman", serif;
 
-  --shadow-card: 0 1px 2px rgb(11 31 58 / 0.06), 0 4px 16px rgb(11 31 58 / 0.05);
+  --shadow-card: 0 1px 2px rgb(26 26 26 / 0.04);
 }
 
 @layer base {
@@ -36,7 +46,7 @@
     @apply bg-canvas text-ink font-sans antialiased;
   }
   :focus-visible {
-    outline: 3px solid var(--color-gold-400);
+    outline: 2px solid var(--color-char-900);
     outline-offset: 2px;
   }
   button {
@@ -47,12 +57,42 @@
   }
 }
 
-/* Fine diagonal grain used on navy panels. */
-.navy-grain {
-  background-color: var(--color-navy-900);
-  background-image:
-    radial-gradient(120% 80% at 100% 0%, rgb(232 185 49 / 0.16), transparent 55%),
-    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 9px);
+@layer components {
+  /* Short black rule under a heading, like the showroom site's section titles. */
+  .title-rule::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-top: 0.75rem;
+    background: currentColor;
+  }
+  .title-rule-center::after {
+    margin-inline: auto;
+  }
+
+  /* Small tracked capitals for labels and section eyebrows. */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* "LEARN MORE" style text link. */
+  .caps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    color: var(--color-char-900);
+  }
 }
 
 .pb-safe {

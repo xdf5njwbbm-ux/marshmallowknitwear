@@ -52,10 +52,10 @@ export default function ResetPassword() {
       <AuthLayout title="This link can't be used">
         <Alert tone="warning">{check.message}</Alert>
         <div className="mt-6 flex gap-5 text-sm font-semibold">
-          <Link to="/forgot-password" className="text-navy-700 underline-offset-4 hover:underline">
+          <Link to="/forgot-password" className="text-char-700 underline-offset-4 hover:underline">
             Request a new link
           </Link>
-          <Link to="/sign-in" className="text-navy-700 underline-offset-4 hover:underline">
+          <Link to="/sign-in" className="text-char-700 underline-offset-4 hover:underline">
             Sign in
           </Link>
         </div>
@@ -110,7 +110,7 @@ export default function ResetPassword() {
           error={(confirm && confirm !== password) || (touched && confirm !== password) ? "The passwords don't match." : null}
         />
         {error && <Alert tone="error">{error}</Alert>}
-        <Button type="submit" variant="gold" size="lg" className="w-full" loading={busy}>
+        <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>
           Save password and sign in
         </Button>
       </form>

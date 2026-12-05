@@ -24,8 +24,8 @@ import { useLoad } from "../../lib/useLoad";
 type Filter = "all" | InvitationState;
 type Issued = { email: string; link: string; delivery: Delivery; expiresAt: string };
 
-const STATUS_BADGE: Record<InvitationState, { tone: "navy" | "amber" | "green" | "gray"; label: string }> = {
-  pending: { tone: "navy", label: "Pending" },
+const STATUS_BADGE: Record<InvitationState, { tone: "sand" | "amber" | "green" | "gray"; label: string }> = {
+  pending: { tone: "sand", label: "Pending" },
   expired: { tone: "amber", label: "Expired" },
   accepted: { tone: "green", label: "Accepted" },
   revoked: { tone: "gray", label: "Revoked" },
@@ -74,7 +74,7 @@ function InviteForm({ onIssued, onCancel }: { onIssued: (issued: Issued) => void
 
   return (
     <Card className="fade-in p-5 sm:p-6">
-      <h2 className="font-display text-xl text-navy-900">Invite an employee</h2>
+      <h2 className="font-display text-2xl text-char-900">Invite an employee</h2>
       <p className="mt-1 text-sm text-muted">
         They'll get a one-time link to create their password. It expires in 48 hours.
       </p>
@@ -103,7 +103,7 @@ function InviteForm({ onIssued, onCancel }: { onIssued: (issued: Issued) => void
           <Button variant="outline" onClick={onCancel} disabled={busy}>
             Cancel
           </Button>
-          <Button type="submit" variant="gold" loading={busy} icon={<Send className="size-4" />}>
+          <Button type="submit" variant="primary" loading={busy} icon={<Send className="size-4" />}>
             Send invitation
           </Button>
         </div>
@@ -191,7 +191,7 @@ export default function Invitations() {
         subtitle="Only people you invite can create an account."
         actions={
           !showForm && (
-            <Button variant="gold" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
+            <Button variant="primary" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
               Invite employee
             </Button>
           )
@@ -233,7 +233,7 @@ export default function Invitations() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by email or name"
-            className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-10 text-[16px] focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none"
+            className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none"
           />
         </label>
       </div>
@@ -249,7 +249,7 @@ export default function Invitations() {
             title={counts.all === 0 ? "No invitations yet" : "Nothing matches"}
             action={
               counts.all === 0 && !showForm ? (
-                <Button variant="gold" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
+                <Button variant="primary" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
                   Invite your first employee
                 </Button>
               ) : undefined
@@ -266,11 +266,11 @@ export default function Invitations() {
                 <li key={i.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="truncate font-semibold text-navy-900">{i.email}</p>
+                      <p className="truncate font-semibold text-char-900">{i.email}</p>
                       <Badge tone={badge.tone}>{badge.label}</Badge>
                     </div>
                     <p className="mt-0.5 text-sm text-muted">
-                      {i.full_name && <span className="text-navy-800">{i.full_name} · </span>}
+                      {i.full_name && <span className="text-char-800">{i.full_name} · </span>}
                       {statusLine(i)}
                       {open && i.email_delivered === false && " · link shared by hand"}
                     </p>
@@ -312,7 +312,7 @@ export default function Invitations() {
         title="Revoke invitation?"
         body={
           <p>
-            The link sent to <b className="text-navy-900">{revoking?.email}</b> will stop working immediately. You can invite
+            The link sent to <b className="text-char-900">{revoking?.email}</b> will stop working immediately. You can invite
             them again later.
           </p>
         }

@@ -37,7 +37,7 @@ export function PasswordField({
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="rounded-lg p-2.5 text-muted hover:bg-navy-50 hover:text-navy-900"
+            className="rounded-sm p-2.5 text-muted hover:bg-char-50 hover:text-char-900"
             aria-label={visible ? "Hide password" : "Show password"}
           >
             {visible ? <EyeOff className="size-5" /> : <Eye className="size-5" />}

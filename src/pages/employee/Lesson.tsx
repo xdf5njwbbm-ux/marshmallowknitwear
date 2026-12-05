@@ -40,13 +40,13 @@ export default function Lesson() {
   return (
     <div className="fade-in mx-auto max-w-3xl space-y-6">
       <div>
-        <Link to={back} className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+        <Link to={back} className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
           <ArrowLeft className="size-4" aria-hidden /> {category.name}
         </Link>
         <p className="mt-3 text-xs font-semibold tracking-wider text-muted uppercase">
           Lesson {data.position} of {data.total}
         </p>
-        <h1 className="mt-1 font-display text-[28px] leading-tight text-navy-900 sm:text-3xl">{lesson.title}</h1>
+        <h1 className="mt-1 title-rule font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">{lesson.title}</h1>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
           <span className="inline-flex items-center gap-1">
             <Clock className="size-4" aria-hidden /> {lesson.minutes} min
@@ -83,7 +83,7 @@ export default function Lesson() {
       {!preview && data.state === "available" && (
         <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-ink">Read it all? Mark the lesson done, then take its knowledge check.</p>
-          <Button variant="gold" loading={busy} onClick={finish} icon={<CircleCheck className="size-4.5" />}>
+          <Button variant="primary" loading={busy} onClick={finish} icon={<CircleCheck className="size-4.5" />}>
             Mark lesson complete
           </Button>
         </Card>
@@ -93,7 +93,7 @@ export default function Lesson() {
       {!preview && data.state === "completed" && data.check && (
         <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="flex items-center gap-2 font-semibold text-navy-900">
+            <p className="flex items-center gap-2 font-semibold text-char-900">
               Knowledge check <ItemBadge state={data.check.state} />
             </p>
             <p className="text-sm text-muted">

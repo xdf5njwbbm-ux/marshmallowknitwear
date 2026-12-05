@@ -16,18 +16,18 @@ import { useLoad } from "../../lib/useLoad";
 /** The button for a check or exam, based on its state. */
 export function AssessmentAction({ categoryId, item }: { categoryId: string; item: CertCheck | CertAssessmentItem }) {
   const to = `/certifications/${categoryId}/assessments/${item.id}`;
-  if (item.open_attempt_id) return <LinkButton to={to} size="sm" variant="gold">Resume</LinkButton>;
+  if (item.open_attempt_id) return <LinkButton to={to} size="sm" variant="primary">Resume</LinkButton>;
   switch (item.state) {
     case "available":
-      return <LinkButton to={to} size="sm" variant="gold">Start</LinkButton>;
+      return <LinkButton to={to} size="sm" variant="primary">Start</LinkButton>;
     case "review_required":
       return (
-        <LinkButton to={`${to}?review=${item.last_attempt_id}`} size="sm" variant="navy">
+        <LinkButton to={`${to}?review=${item.last_attempt_id}`} size="sm" variant="dark">
           Review misses
         </LinkButton>
       );
     case "retake_available":
-      return <LinkButton to={to} size="sm" variant="gold">Retake</LinkButton>;
+      return <LinkButton to={to} size="sm" variant="primary">Retake</LinkButton>;
     default:
       return null;
   }
@@ -58,14 +58,14 @@ function Summary({ detail }: { detail: CertDetail }) {
         </Alert>
       )}
       {!detail.authorized && detail.blockers.length > 0 && (
-        <div className="mt-4 rounded-xl border border-line bg-canvas p-4">
-          <p className="flex items-center gap-2 font-semibold text-navy-900">
+        <div className="mt-4 rounded-sm border border-line bg-canvas p-4">
+          <p className="flex items-center gap-2 font-semibold text-char-900">
             <Lock className="size-4.5" aria-hidden /> Why you're not authorized yet
           </p>
           <ul className="mt-2 space-y-1.5 text-[15px] text-ink">
             {detail.blockers.map((b) => (
               <li key={b} className="flex gap-2.5">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold-500" aria-hidden />
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-char-900" aria-hidden />
                 {b}
               </li>
             ))}
@@ -94,10 +94,10 @@ export default function CertCategory() {
   return (
     <div className="fade-in space-y-6">
       <div>
-        <Link to="/home" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+        <Link to="/home" className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
           <ChevronLeft className="size-4" aria-hidden /> My Sales Certifications
         </Link>
-        <h1 className="mt-2 font-display text-[28px] leading-tight text-navy-900 sm:text-3xl">{data.category.name}</h1>
+        <h1 className="mt-2 title-rule font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">{data.category.name}</h1>
         <p className="mt-1 text-[15px] text-muted">{data.category.description}</p>
       </div>
 
@@ -106,20 +106,20 @@ export default function CertCategory() {
       {published && (
         <Card>
           <div className="flex items-center gap-2 border-b border-line px-5 py-4">
-            <BookOpen className="size-5 text-navy-700" aria-hidden />
-            <h2 className="font-display text-xl text-navy-900">Lessons</h2>
+            <BookOpen className="size-5 text-char-700" aria-hidden />
+            <h2 className="font-display text-2xl text-char-900">Lessons</h2>
           </div>
           <ol className="divide-y divide-line">
             {data.lessons.map((l, i) => {
               const open = l.state === "available" || l.state === "completed";
               const inner = (
                 <div className="flex gap-4 px-5 py-4">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-navy-50 text-sm font-bold text-navy-800">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-char-50 text-sm font-bold text-char-800">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-navy-900">{l.title}</p>
+                      <p className="font-semibold text-char-900">{l.title}</p>
                       <ItemBadge state={l.state} />
                     </div>
                     <p className="text-sm text-muted">
@@ -132,7 +132,7 @@ export default function CertCategory() {
                     )}
                     {l.check && l.state !== "awaiting_content" && (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-sm text-navy-800">Knowledge check</span>
+                        <span className="text-sm text-char-800">Knowledge check</span>
                         <ItemBadge state={l.check.state} />
                         {l.check.best_score !== null && <span className="text-xs text-muted">Best {l.check.best_score}%</span>}
                       </div>
@@ -144,7 +144,7 @@ export default function CertCategory() {
               return (
                 <li key={l.id}>
                   {open ? (
-                    <Link to={`/certifications/${data.category.id}/lessons/${l.id}`} className="block hover:bg-navy-50/60">
+                    <Link to={`/certifications/${data.category.id}/lessons/${l.id}`} className="block hover:bg-char-50/60">
                       {inner}
                     </Link>
                   ) : (
@@ -160,8 +160,8 @@ export default function CertCategory() {
       {published && (
         <Card>
           <div className="flex items-center gap-2 border-b border-line px-5 py-4">
-            <ClipboardCheck className="size-5 text-navy-700" aria-hidden />
-            <h2 className="font-display text-xl text-navy-900">Exams</h2>
+            <ClipboardCheck className="size-5 text-char-700" aria-hidden />
+            <h2 className="font-display text-2xl text-char-900">Exams</h2>
           </div>
           <ul className="divide-y divide-line">
             {data.assessments.map((a) => (
@@ -169,7 +169,7 @@ export default function CertCategory() {
                 <div className="min-w-0 flex-1 space-y-1">
                   <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[a.kind]}</p>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-semibold text-navy-900">{a.title}</p>
+                    <p className="font-semibold text-char-900">{a.title}</p>
                     <ItemBadge state={a.state} />
                   </div>
                   {a.content_status === "awaiting_content" ? (
@@ -197,13 +197,13 @@ export default function CertCategory() {
         <Card>
           <div className="flex items-center gap-2 border-b border-line px-5 py-4">
             <ShieldAlert className="size-5 text-red-700" aria-hidden />
-            <h2 className="font-display text-xl text-navy-900">Questions to review</h2>
+            <h2 className="font-display text-2xl text-char-900">Questions to review</h2>
           </div>
           <ul className="divide-y divide-line">
             {data.failed_questions!.map((q, i) => (
               <li key={`${q.attempt_id}-${i}`} className="space-y-1.5 px-5 py-4">
                 <p className="text-xs font-semibold tracking-wider text-muted uppercase">{q.assessment_title}</p>
-                <p className="font-semibold text-navy-900">{q.prompt}</p>
+                <p className="font-semibold text-char-900">{q.prompt}</p>
                 <p className="text-sm text-red-700">Your answer: {q.your_answer ?? "—"}</p>
                 <p className="text-sm leading-relaxed text-ink">{q.explanation}</p>
               </li>
@@ -215,8 +215,8 @@ export default function CertCategory() {
       {(data.history?.length ?? 0) > 0 && (
         <Card>
           <details>
-            <summary className="flex cursor-pointer items-center gap-2 px-5 py-4 font-display text-xl text-navy-900">
-              <History className="size-5 text-navy-700" aria-hidden /> Training history
+            <summary className="flex cursor-pointer items-center gap-2 px-5 py-4 font-display text-2xl text-char-900">
+              <History className="size-5 text-char-700" aria-hidden /> Training history
             </summary>
             <ul className="divide-y divide-line border-t border-line">
               {data.history!.map((e, i) => (
@@ -224,7 +224,7 @@ export default function CertCategory() {
                   {e.event === "certified" ? (
                     <PartyPopper className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden />
                   ) : (
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-navy-600" aria-hidden />
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-char-600" aria-hidden />
                   )}
                   <div className="min-w-0">
                     <p className="text-ink">{describeEvent(e)}</p>

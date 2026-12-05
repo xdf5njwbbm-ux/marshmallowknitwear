@@ -21,11 +21,11 @@ function Blocked({ deactivated }: { deactivated: boolean }) {
           : `You're signed in as ${session?.user.email ?? "an unknown user"}, but that sign-in isn't linked to a Sales Academy account. Accounts are created from an invitation.`
       }
     >
-      <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-navy-800">
+      <div className="flex items-center gap-3 rounded-sm border border-line bg-white p-4 text-char-800">
         {deactivated ? <UserX className="size-6 shrink-0" /> : <ShieldCheck className="size-6 shrink-0" />}
         <p className="text-sm">Ask your manager to {deactivated ? "reactivate your account" : "send you an invitation"}.</p>
       </div>
-      <Button variant="navy" className="mt-6 w-full" onClick={() => void signOut()}>
+      <Button variant="dark" className="mt-6 w-full" onClick={() => void signOut()}>
         Sign out
       </Button>
     </AuthLayout>

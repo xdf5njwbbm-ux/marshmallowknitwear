@@ -28,7 +28,7 @@ function Review({ attemptId, categoryId }: { attemptId: string; categoryId: stri
     <div className="space-y-5">
       <Card className="p-5 sm:p-6">
         <p className="text-xs font-semibold tracking-wider text-muted uppercase">Review · {KIND_LABEL[data.assessment.kind]}</p>
-        <h1 className="mt-1 font-display text-2xl text-navy-900">{data.assessment.title}</h1>
+        <h1 className="mt-1 font-display text-[30px] text-char-900">{data.assessment.title}</h1>
         <p className="mt-2 text-[15px] text-ink">
           You scored <b>{data.score}%</b> ({data.correct} of {data.total}). The pass mark is {data.pass_percent}%.
         </p>
@@ -41,7 +41,7 @@ function Review({ attemptId, categoryId }: { attemptId: string; categoryId: stri
       <MissedList missed={data.missed} />
       <div className="flex flex-col gap-2 sm:flex-row">
         {!data.passed && !data.invalidated && (
-          <Button variant="gold" onClick={() => navigate(`/certifications/${categoryId}/assessments/${data.assessment.id}`)}>
+          <Button variant="primary" onClick={() => navigate(`/certifications/${categoryId}/assessments/${data.assessment.id}`)}>
             Retake now
           </Button>
         )}
@@ -61,11 +61,11 @@ function MissedList({ missed }: { missed: ReviewResult["missed"] }) {
         {missed.map((m, i) => (
           <li key={m.question_id} className="space-y-2 px-5 py-4">
             <p className="text-xs font-semibold tracking-wider text-muted uppercase">Missed question {i + 1}</p>
-            <p className="font-semibold text-navy-900">{m.prompt}</p>
+            <p className="font-semibold text-char-900">{m.prompt}</p>
             <p className="flex items-start gap-1.5 text-sm text-red-700">
               <CircleX className="mt-0.5 size-4 shrink-0" aria-hidden /> Your answer: {m.your_answer ?? "—"}
             </p>
-            <p className="rounded-xl bg-navy-50 p-3 text-sm leading-relaxed text-ink">{m.explanation}</p>
+            <p className="rounded-sm bg-char-50 p-3 text-sm leading-relaxed text-ink">{m.explanation}</p>
           </li>
         ))}
       </ul>
@@ -78,17 +78,17 @@ function Result({ result, categoryId, onReview }: { result: SubmitResult; catego
     <Card className="p-6 text-center sm:p-10">
       <div
         className={cx(
-          "mx-auto grid size-16 place-items-center rounded-2xl",
-          result.newly_certified ? "bg-gold-500 text-navy-900" : result.passed ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700",
+          "mx-auto grid size-16 place-items-center rounded-full",
+          result.newly_certified ? "bg-char-900 text-white" : result.passed ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700",
         )}
       >
         {result.newly_certified ? <Award className="size-8" /> : result.passed ? <CircleCheck className="size-8" /> : <CircleX className="size-8" />}
       </div>
-      <p className="mt-4 text-5xl font-bold text-navy-900">{result.score}%</p>
-      <p className="mt-1 text-muted">
+      <p className="mt-5 font-display text-[64px] leading-none text-char-900">{result.score}%</p>
+      <p className="mt-2 text-muted">
         {result.correct} of {result.total} correct · pass mark {result.pass_percent}%
       </p>
-      <h1 className="mt-4 font-display text-2xl text-navy-900">
+      <h1 className="mt-4 font-display text-[30px] text-char-900">
         {result.newly_certified ? "You're certified!" : result.passed ? "Passed" : "Not passed yet"}
       </h1>
       <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted">
@@ -100,11 +100,11 @@ function Result({ result, categoryId, onReview }: { result: SubmitResult; catego
       </p>
       <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
         {result.missed > 0 && (
-          <Button variant={result.passed ? "outline" : "gold"} onClick={onReview}>
+          <Button variant={result.passed ? "outline" : "primary"} onClick={onReview}>
             Review missed questions
           </Button>
         )}
-        <LinkButton to={`/certifications/${categoryId}`} variant={result.passed ? "gold" : "outline"}>
+        <LinkButton to={`/certifications/${categoryId}`} variant={result.passed ? "primary" : "outline"}>
           Back to the category
         </LinkButton>
       </div>
@@ -173,7 +173,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
               key={x.id}
               className={cx(
                 "h-1.5 flex-1 rounded-full",
-                i === index ? "bg-navy-900" : answers[x.id] ? "bg-gold-500" : "bg-navy-100",
+                i === index ? "bg-char-900" : answers[x.id] ? "bg-sand-500" : "bg-char-100",
               )}
             />
           ))}
@@ -181,7 +181,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
       </div>
 
       <Card className="p-5 sm:p-7">
-        <h2 className="text-lg leading-snug font-semibold text-navy-900 sm:text-xl">{q.prompt}</h2>
+        <h2 className="text-lg leading-snug font-semibold text-char-900 sm:text-xl">{q.prompt}</h2>
         <fieldset className="mt-5 space-y-2.5" aria-label="Answers">
           {q.options.map((o) => {
             const selected = answers[q.id] === o.id;
@@ -189,8 +189,8 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
               <label
                 key={o.id}
                 className={cx(
-                  "flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-[15px] leading-relaxed transition-colors",
-                  selected ? "border-navy-900 bg-navy-50 ring-2 ring-navy-900" : "border-line hover:border-navy-600/40 hover:bg-navy-50/50",
+                  "flex cursor-pointer items-start gap-3 rounded-sm border p-4 text-[15px] leading-relaxed transition-colors",
+                  selected ? "border-char-900 bg-char-50 ring-2 ring-char-900" : "border-line hover:border-char-600/40 hover:bg-char-50/50",
                 )}
               >
                 <input
@@ -199,7 +199,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
                   value={o.id}
                   checked={selected}
                   onChange={() => void choose(o.id)}
-                  className="mt-1 size-4 accent-navy-900"
+                  className="mt-1 size-4 accent-char-900"
                 />
                 <span className="text-ink">{o.text}</span>
               </label>
@@ -223,11 +223,11 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
           Back
         </Button>
         {index < questions.length - 1 ? (
-          <Button variant="navy" onClick={() => setIndex((i) => i + 1)}>
+          <Button variant="dark" onClick={() => setIndex((i) => i + 1)}>
             Next <ArrowRight className="size-4" aria-hidden />
           </Button>
         ) : (
-          <Button variant="gold" disabled={!allAnswered || saving !== null} onClick={() => setConfirm(true)} icon={<Send className="size-4" />}>
+          <Button variant="primary" disabled={!allAnswered || saving !== null} onClick={() => setConfirm(true)} icon={<Send className="size-4" />}>
             Submit
           </Button>
         )}
@@ -310,7 +310,7 @@ export default function Assessment() {
       <div className="fade-in mx-auto max-w-3xl space-y-4">
         <div>
           <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[item.kind]}</p>
-          <h1 className="font-display text-2xl text-navy-900">{item.title}</h1>
+          <h1 className="font-display text-[30px] text-char-900">{item.title}</h1>
         </div>
         <Quiz attempt={mode.attempt} onSubmitted={(result) => setMode({ kind: "result", result })} />
       </div>
@@ -322,15 +322,15 @@ export default function Assessment() {
 
   return (
     <div className="fade-in mx-auto max-w-2xl space-y-5">
-      <Link to={back} className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+      <Link to={back} className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> Back
       </Link>
       <Card className="p-6 sm:p-8">
-        <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-navy-50 text-navy-700">
+        <div className="mb-4 grid size-12 place-items-center rounded-sm bg-char-50 text-char-700">
           <ClipboardCheck className="size-6" aria-hidden />
         </div>
         <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[item.kind]}</p>
-        <h1 className="mt-1 font-display text-[26px] leading-tight text-navy-900">{item.title}</h1>
+        <h1 className="mt-1 font-display text-[30px] leading-tight text-char-900">{item.title}</h1>
         {description && <p className="mt-2 text-[15px] text-muted">{description}</p>}
         <ul className="mt-5 space-y-2 text-[15px] text-ink">
           <li>• {item.question_count} multiple-choice questions</li>
@@ -348,13 +348,13 @@ export default function Assessment() {
 
         <div className="mt-6">
           {canStart ? (
-            <Button variant="gold" size="lg" loading={starting} onClick={start}>
+            <Button variant="primary" size="lg" loading={starting} onClick={start}>
               {item.open_attempt_id ? "Resume" : item.state === "retake_available" ? "Start retake" : "Start"}
             </Button>
           ) : item.state === "passed" ? (
             <Alert tone="success">You've passed this.</Alert>
           ) : item.state === "review_required" && item.last_attempt_id ? (
-            <LinkButton to={`?review=${item.last_attempt_id}`} variant="navy">
+            <LinkButton to={`?review=${item.last_attempt_id}`} variant="dark">
               Review missed questions first
             </LinkButton>
           ) : item.state === "awaiting_content" ? (

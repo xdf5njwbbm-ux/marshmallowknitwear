@@ -16,20 +16,20 @@ export function cx(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-type ButtonVariant = "gold" | "navy" | "outline" | "ghost" | "danger";
+type ButtonVariant = "primary" | "dark" | "outline" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
-export function buttonClasses(variant: ButtonVariant = "navy", size: ButtonSize = "md", className?: string): string {
+export function buttonClasses(variant: ButtonVariant = "dark", size: ButtonSize = "md", className?: string): string {
   const styles = {
-    gold: "bg-gold-500 text-navy-900 hover:bg-gold-400 shadow-sm",
-    navy: "bg-navy-900 text-white hover:bg-navy-800 shadow-sm",
-    outline: "bg-white text-navy-900 border border-line hover:border-navy-600/40 hover:bg-navy-50",
-    ghost: "text-navy-800 hover:bg-navy-50",
-    danger: "bg-white text-red-700 border border-red-200 hover:bg-red-50",
+    primary: "bg-char-900 text-white hover:bg-char-700",
+    dark: "bg-char-900 text-white hover:bg-char-700",
+    outline: "bg-white text-char-900 border border-char-900/25 hover:border-char-900 hover:bg-white",
+    ghost: "text-char-800 hover:bg-char-50",
+    danger: "bg-white text-red-800 border border-red-300 hover:border-red-700 hover:bg-red-50",
   }[variant];
-  const sizes = { sm: "h-9 px-3 text-sm gap-1.5", md: "h-11 px-4 text-[15px] gap-2", lg: "h-12 px-5 text-base gap-2" }[size];
+  const sizes = { sm: "h-9 px-3.5 text-sm gap-1.5", md: "h-11 px-5 text-[15px] gap-2", lg: "h-12 px-6 text-base gap-2" }[size];
   return cx(
-    "inline-flex items-center justify-center rounded-xl font-semibold transition-colors disabled:opacity-60",
+    "inline-flex items-center justify-center rounded-[3px] font-semibold tracking-[0.01em] transition-colors disabled:opacity-55",
     styles,
     sizes,
     className,
@@ -44,7 +44,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = "navy", size = "md", loading = false, icon, className, children, disabled, type = "button", ...rest },
+  { variant = "dark", size = "md", loading = false, icon, className, children, disabled, type = "button", ...rest },
   ref,
 ) {
   return (
@@ -58,7 +58,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 /** A link that looks like a button. */
 export function LinkButton({
   to,
-  variant = "navy",
+  variant = "dark",
   size = "md",
   icon,
   className,
@@ -95,7 +95,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
   return (
     <div className={className}>
-      <label htmlFor={inputId} className="mb-1.5 block text-sm font-semibold text-navy-900">
+      <label htmlFor={inputId} className="mb-1.5 block text-sm font-semibold text-char-900">
         {label}
       </label>
       <div className="relative">
@@ -105,9 +105,9 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cx(
-            "h-12 w-full rounded-xl border bg-white px-3.5 text-[16px] text-ink placeholder:text-muted/70 transition-colors",
-            "focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none",
-            "read-only:bg-navy-50 read-only:text-muted",
+            "h-12 w-full rounded-[3px] border bg-white px-3.5 text-[16px] text-ink placeholder:text-muted/70 transition-colors",
+            "focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none",
+            "read-only:bg-char-50 read-only:text-muted",
             error ? "border-red-400" : "border-line",
             trailing ? "pr-12" : "",
           )}
@@ -129,23 +129,23 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
 });
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <section className={cx("rounded-2xl border border-line bg-white shadow-card", className)}>{children}</section>;
+  return <section className={cx("rounded-[3px] border border-line bg-white", className)}>{children}</section>;
 }
 
 const badgeTones = {
-  green: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  amber: "bg-amber-50 text-amber-800 ring-amber-200",
-  red: "bg-red-50 text-red-700 ring-red-200",
-  gray: "bg-slate-100 text-slate-700 ring-slate-200",
-  navy: "bg-navy-50 text-navy-800 ring-navy-100",
-  gold: "bg-gold-200/60 text-gold-700 ring-gold-300",
+  green: "bg-emerald-50 text-emerald-900 ring-emerald-700/25",
+  amber: "bg-amber-50 text-amber-900 ring-amber-700/25",
+  red: "bg-red-50 text-red-800 ring-red-700/25",
+  gray: "bg-char-50 text-char-600 ring-char-900/10",
+  sand: "bg-sand-100 text-char-800 ring-sand-400/60",
+  dark: "bg-char-900 text-white ring-char-900",
 };
 
 export function Badge({ tone = "gray", children }: { tone?: keyof typeof badgeTones; children: ReactNode }) {
   return (
     <span
       className={cx(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
+        "inline-flex items-center rounded-[2px] px-2 py-[3px] text-[10.5px] leading-none font-semibold tracking-[0.1em] whitespace-nowrap uppercase ring-1 ring-inset",
         badgeTones[tone],
       )}
     >
@@ -172,7 +172,7 @@ export function FullScreenSpinner() {
 }
 
 const alertTones = {
-  info: { box: "border-navy-100 bg-navy-50 text-navy-800", Icon: Info },
+  info: { box: "border-sand-300 bg-sand-100 text-char-800", Icon: Info },
   success: { box: "border-emerald-200 bg-emerald-50 text-emerald-900", Icon: CircleCheck },
   warning: { box: "border-amber-200 bg-amber-50 text-amber-900", Icon: TriangleAlert },
   error: { box: "border-red-200 bg-red-50 text-red-800", Icon: CircleX },
@@ -191,7 +191,7 @@ export function Alert({
 }) {
   const { box, Icon } = alertTones[tone];
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={cx("flex gap-3 rounded-xl border p-3.5 text-sm", box, className)}>
+    <div role={tone === "error" ? "alert" : "status"} className={cx("flex gap-3 rounded-[3px] border p-3.5 text-sm", box, className)}>
       <Icon className="mt-0.5 size-4.5 shrink-0" aria-hidden />
       <div className="min-w-0 space-y-1 leading-relaxed">
         {title && <p className="font-semibold">{title}</p>}
@@ -214,8 +214,8 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center px-6 py-12 text-center">
-      <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-navy-50 text-navy-700">{icon}</div>
-      <h3 className="font-display text-lg text-navy-900">{title}</h3>
+      <div className="mb-4 grid size-14 place-items-center rounded-full border border-line bg-sand-100 text-char-700">{icon}</div>
+      <h3 className="font-display text-2xl text-char-900">{title}</h3>
       {children && <div className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{children}</div>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -224,10 +224,10 @@ export function EmptyState({
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="font-display text-[28px] leading-tight text-navy-900 sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-[15px] text-muted">{subtitle}</p>}
+        <h1 className="title-rule font-display text-[32px] leading-tight text-char-900 sm:text-[38px]">{title}</h1>
+        {subtitle && <p className="mt-3 text-[15px] text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </div>
@@ -239,7 +239,7 @@ export function Avatar({ name, email, size = "md" }: { name: string; email: stri
   return (
     <span
       aria-hidden
-      className={cx("grid shrink-0 place-items-center rounded-full bg-navy-900 font-bold tracking-wide text-gold-400", dims)}
+      className={cx("grid shrink-0 place-items-center rounded-full bg-char-900 font-semibold tracking-wider text-white", dims)}
     >
       {initials(name, email)}
     </span>
@@ -268,13 +268,13 @@ export function Chips<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={cx(
-              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition-colors",
-              active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-navy-800 hover:bg-navy-50",
+              "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[3px] border px-3.5 text-sm font-semibold transition-colors",
+              active ? "border-char-900 bg-char-900 text-white" : "border-line bg-white text-char-800 hover:border-char-900",
             )}
           >
             {o.label}
             {o.count !== undefined && (
-              <span className={cx("rounded-full px-1.5 text-xs", active ? "bg-gold-500 text-navy-900" : "bg-navy-50")}>
+              <span className={cx("rounded-full px-1.5 text-xs", active ? "bg-white/20 text-white" : "bg-char-50")}>
                 {o.count}
               </span>
             )}
@@ -315,17 +315,17 @@ export function Modal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-navy-950/50" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-char-950/45" onClick={onClose} aria-hidden />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="fade-in relative w-full max-w-md rounded-t-3xl bg-white p-6 pb-safe shadow-2xl sm:rounded-3xl sm:pb-6"
+        className="fade-in relative w-full max-w-md rounded-t-md bg-white p-6 pb-safe shadow-2xl sm:rounded-md sm:pb-6"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="font-display text-xl text-navy-900">{title}</h2>
-          <button onClick={onClose} className="-m-2 rounded-lg p-2 text-muted hover:bg-navy-50" aria-label="Close">
+          <h2 className="font-display text-[30px] text-char-900">{title}</h2>
+          <button onClick={onClose} className="-m-2 rounded-sm p-2 text-muted hover:bg-char-50" aria-label="Close">
             <X className="size-5" />
           </button>
         </div>
@@ -369,7 +369,7 @@ export function ConfirmDialog({
           Cancel
         </Button>
         <Button
-          variant={danger ? "navy" : "gold"}
+          variant={danger ? "dark" : "primary"}
           className={danger ? "!bg-red-700 hover:!bg-red-800" : undefined}
           loading={busy}
           onClick={onConfirm}

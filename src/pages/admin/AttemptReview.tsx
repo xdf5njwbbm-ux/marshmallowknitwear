@@ -18,17 +18,17 @@ export default function AttemptReview() {
     <div className="fade-in mx-auto max-w-3xl space-y-5">
       <Link
         to={`/admin/employees/${employee.id}/certifications`}
-        className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline"
       >
         <ChevronLeft className="size-4" aria-hidden /> {employee.full_name || employee.email}
       </Link>
 
       <Card className="p-5 sm:p-6">
         <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[assessment.kind]}</p>
-        <h1 className="mt-1 font-display text-2xl text-navy-900">{assessment.title}</h1>
+        <h1 className="mt-1 font-display text-[30px] text-char-900">{assessment.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
           {attempt.score !== null ? (
-            <span className="text-lg font-bold text-navy-900">{attempt.score}%</span>
+            <span className="text-lg font-bold text-char-900">{attempt.score}%</span>
           ) : (
             <Badge tone="gray">Not submitted</Badge>
           )}
@@ -65,7 +65,7 @@ export default function AttemptReview() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-muted">Question {i + 1}</p>
-                  <p className="font-semibold text-navy-900">{q.prompt}</p>
+                  <p className="font-semibold text-char-900">{q.prompt}</p>
                   <ul className="mt-3 space-y-1.5">
                     {q.options.map((o) => {
                       const correct = o.id === q.correct_option;
@@ -74,13 +74,13 @@ export default function AttemptReview() {
                         <li
                           key={o.id}
                           className={cx(
-                            "rounded-lg border px-3 py-2 text-sm",
+                            "rounded-sm border px-3 py-2 text-sm",
                             correct ? "border-emerald-300 bg-emerald-50" : chosen ? "border-red-300 bg-red-50" : "border-line",
                           )}
                         >
                           {o.text}
                           {correct && <span className="ml-2 text-xs font-semibold text-emerald-800">Correct answer</span>}
-                          {chosen && <span className="ml-2 text-xs font-semibold text-navy-800">Their answer</span>}
+                          {chosen && <span className="ml-2 text-xs font-semibold text-char-800">Their answer</span>}
                         </li>
                       );
                     })}

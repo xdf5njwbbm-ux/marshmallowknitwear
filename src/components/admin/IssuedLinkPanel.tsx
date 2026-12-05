@@ -37,7 +37,7 @@ export function IssuedLinkPanel({
           ? `It works once and expires ${formatDateTime(expiresAt)}. You can also copy the link and text it.`
           : `Copy this ${what} and text or email it to ${email} yourself. It works once and expires ${formatDateTime(expiresAt)}.`}
       </p>
-      <p className="rounded-lg bg-white/70 px-3 py-2 font-mono text-xs break-all text-navy-900">{link}</p>
+      <p className="rounded-sm bg-white/70 px-3 py-2 font-mono text-xs break-all text-char-900">{link}</p>
       <p className="text-xs opacity-80">
         For security, this link is shown only now.{" "}
         {kind === "invitation" ? "If it gets lost, use Resend to issue a new one." : "If it gets lost, send a new one."}
@@ -52,7 +52,7 @@ export function IssuedLinkPanel({
       </div>
       <button
         onClick={onDismiss}
-        className="absolute top-2.5 right-2.5 rounded-lg p-1.5 opacity-70 hover:bg-black/5 hover:opacity-100"
+        className="absolute top-2.5 right-2.5 rounded-sm p-1.5 opacity-70 hover:bg-black/5 hover:opacity-100"
         aria-label="Dismiss"
       >
         <X className="size-4" />

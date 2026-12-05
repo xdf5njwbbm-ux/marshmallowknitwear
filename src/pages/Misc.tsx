@@ -5,7 +5,7 @@ import { Alert } from "../components/ui";
 export function NotFound() {
   return (
     <AuthLayout title="Page not found" subtitle="That page doesn't exist or has moved.">
-      <Link to="/" className="font-semibold text-navy-700 underline-offset-4 hover:underline">
+      <Link to="/" className="font-semibold text-char-700 underline-offset-4 hover:underline">
         Go to the Sales Academy
       </Link>
     </AuthLayout>

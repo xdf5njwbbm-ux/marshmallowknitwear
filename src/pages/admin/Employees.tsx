@@ -37,7 +37,7 @@ export default function Employees() {
         title="Employees"
         subtitle="Everyone with a Sales Academy account."
         actions={
-          <LinkButton to="/admin/invitations?new=1" variant="gold" icon={<UserPlus className="size-4.5" />}>
+          <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
             Invite employee
           </LinkButton>
         }
@@ -62,7 +62,7 @@ export default function Employees() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or email"
-            className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-10 text-[16px] focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none"
+            className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none"
           />
         </label>
       </div>
@@ -78,7 +78,7 @@ export default function Employees() {
             title={employees.length === 0 ? "No employees yet" : "Nothing matches"}
             action={
               employees.length === 0 ? (
-                <LinkButton to="/admin/invitations?new=1" variant="gold" icon={<UserPlus className="size-4.5" />}>
+                <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
                   Invite your first employee
                 </LinkButton>
               ) : undefined
@@ -94,19 +94,19 @@ export default function Employees() {
               <li key={p.id}>
                 <Link
                   to={`/admin/employees/${p.id}`}
-                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-navy-50/60 sm:px-5"
+                  className="flex items-center gap-3 px-4 py-3.5 hover:bg-char-50/60 sm:px-5"
                 >
                   <Avatar name={p.full_name} email={p.email} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="truncate font-semibold text-navy-900">{p.full_name || p.email}</p>
+                      <p className="truncate font-semibold text-char-900">{p.full_name || p.email}</p>
                       {p.status === "deactivated" && <Badge tone="gray">Deactivated</Badge>}
                     </div>
                     <p className="truncate text-sm text-muted">{p.email}</p>
                   </div>
                   <div className="hidden text-right text-sm sm:block">
                     <p className="text-muted">Last sign-in</p>
-                    <p className="font-semibold text-navy-800">{fromNow(p.last_sign_in_at)}</p>
+                    <p className="font-semibold text-char-800">{fromNow(p.last_sign_in_at)}</p>
                   </div>
                   <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />
                 </Link>

@@ -30,8 +30,8 @@ function NameCard() {
   return (
     <Card className="p-5 sm:p-6">
       <div className="mb-5 flex items-center gap-3">
-        <UserRound className="size-5 text-navy-700" aria-hidden />
-        <h2 className="font-display text-xl text-navy-900">Profile</h2>
+        <UserRound className="size-5 text-char-700" aria-hidden />
+        <h2 className="font-display text-2xl text-char-900">Profile</h2>
       </div>
       <form onSubmit={save} className="space-y-5">
         <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoComplete="name" />
@@ -42,7 +42,7 @@ function NameCard() {
           hint={profile.role === "admin" ? "Change it in Supabase: Authentication → Users." : "Ask your manager if this needs to change."}
         />
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <Badge tone={profile.role === "admin" ? "gold" : "navy"}>{profile.role === "admin" ? "Administrator" : "Employee"}</Badge>
+          <Badge tone={profile.role === "admin" ? "dark" : "sand"}>{profile.role === "admin" ? "Administrator" : "Employee"}</Badge>
           <span>Joined {formatDate(profile.created_at)}</span>
         </div>
         {message && <Alert tone={message.tone}>{message.text}</Alert>}
@@ -81,8 +81,8 @@ function PasswordCard() {
   return (
     <Card className="p-5 sm:p-6">
       <div className="mb-5 flex items-center gap-3">
-        <KeyRound className="size-5 text-navy-700" aria-hidden />
-        <h2 className="font-display text-xl text-navy-900">Change password</h2>
+        <KeyRound className="size-5 text-char-700" aria-hidden />
+        <h2 className="font-display text-2xl text-char-900">Change password</h2>
       </div>
       <form onSubmit={save} className="space-y-5">
         <PasswordField

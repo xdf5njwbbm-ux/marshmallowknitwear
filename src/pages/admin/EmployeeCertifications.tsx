@@ -95,11 +95,11 @@ function ActionDialog({
         {action.kind === "retake" &&
           (passedItems.length ? (
             <label className="block">
-              <span className="mb-1.5 block text-sm font-semibold text-navy-900">Which passed exam or check</span>
+              <span className="mb-1.5 block text-sm font-semibold text-char-900">Which passed exam or check</span>
               <select
                 value={assessment}
                 onChange={(e) => setAssessment(e.target.value)}
-                className="h-12 w-full rounded-xl border border-line bg-white px-3 text-[16px]"
+                className="h-12 w-full rounded-sm border border-line bg-white px-3 text-[16px]"
               >
                 {passedItems.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -116,13 +116,13 @@ function ActionDialog({
           ))}
         {action.kind === "assign" && (
           <fieldset className="space-y-2">
-            <legend className="mb-1.5 text-sm font-semibold text-navy-900">Lessons to redo</legend>
-            <div className="max-h-56 space-y-1 overflow-y-auto rounded-xl border border-line p-2">
+            <legend className="mb-1.5 text-sm font-semibold text-char-900">Lessons to redo</legend>
+            <div className="max-h-56 space-y-1 overflow-y-auto rounded-sm border border-line p-2">
               {lessons.map((l) => (
-                <label key={l.id} className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-navy-50">
+                <label key={l.id} className="flex items-center gap-3 rounded-sm px-2 py-2 hover:bg-char-50">
                   <input
                     type="checkbox"
-                    className="size-4 accent-navy-900"
+                    className="size-4 accent-char-900"
                     checked={picked.includes(l.id)}
                     onChange={(e) => setPicked((p) => (e.target.checked ? [...p, l.id] : p.filter((x) => x !== l.id)))}
                   />
@@ -143,7 +143,7 @@ function ActionDialog({
           </Button>
           <Button
             type="submit"
-            variant={action.kind === "reinstate" ? "gold" : "navy"}
+            variant={action.kind === "reinstate" ? "primary" : "dark"}
             loading={busy}
             disabled={(action.kind === "retake" && !passedItems.length) || (action.kind === "assign" && !picked.length)}
           >
@@ -167,14 +167,14 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
         aria-expanded={open}
       >
         <div>
-          <h2 className="font-display text-xl text-navy-900">{cat.category.name}</h2>
+          <h2 className="font-display text-2xl text-char-900">{cat.category.name}</h2>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <StatusBadge status={cat.status} />
             <Authorization authorized={cat.authorized} />
             {cat.certified_at && <span className="text-sm text-muted">Certified {formatDate(cat.certified_at)}</span>}
           </div>
         </div>
-        <span className="text-sm font-semibold text-navy-700">{open ? "Hide" : "Details"}</span>
+        <span className="text-sm font-semibold text-char-700">{open ? "Hide" : "Details"}</span>
       </button>
 
       {open && (
@@ -193,7 +193,7 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
                 <ProgressBar value={cat.counts.exams_passed} total={cat.counts.exams_total} label="Exams" />
               </div>
               {!cat.authorized && cat.blockers.length > 0 && (
-                <ul className="space-y-1 rounded-xl bg-canvas p-4 text-sm text-ink">
+                <ul className="space-y-1 rounded-sm bg-canvas p-4 text-sm text-ink">
                   {cat.blockers.map((b) => (
                     <li key={b}>• {b}</li>
                   ))}
@@ -201,7 +201,7 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
               )}
               <div className="flex flex-wrap gap-2">
                 {cat.suspension ? (
-                  <Button size="sm" variant="gold" icon={<PlayCircle className="size-4" />} onClick={() => onAction({ kind: "reinstate", category: cat })}>
+                  <Button size="sm" variant="primary" icon={<PlayCircle className="size-4" />} onClick={() => onAction({ kind: "reinstate", category: cat })}>
                     Reinstate
                   </Button>
                 ) : (
@@ -219,10 +219,10 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
 
               <div>
                 <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Requirements</h3>
-                <ul className="divide-y divide-line rounded-xl border border-line">
+                <ul className="divide-y divide-line rounded-sm border border-line">
                   {cat.lessons.map((l) => (
                     <li key={l.id} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm">
-                      <Link to={`/admin/lessons/${l.id}`} className="min-w-0 flex-1 font-semibold text-navy-900 hover:underline">
+                      <Link to={`/admin/lessons/${l.id}`} className="min-w-0 flex-1 font-semibold text-char-900 hover:underline">
                         {l.title}
                       </Link>
                       <ItemBadge state={l.state} />
@@ -238,7 +238,7 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
                     <li key={a.id} className="flex flex-wrap items-center gap-2 bg-canvas/60 px-4 py-2.5 text-sm">
                       <span className="min-w-0 flex-1">
                         <span className="text-xs text-muted">{KIND_LABEL[a.kind]} · </span>
-                        <span className="font-semibold text-navy-900">{a.title}</span>
+                        <span className="font-semibold text-char-900">{a.title}</span>
                       </span>
                       <ItemBadge state={a.state} />
                       {a.best_score !== null && <span className="text-xs text-muted">best {a.best_score}%</span>}
@@ -252,12 +252,12 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
           {cat.attempts.length > 0 && (
             <div>
               <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Exam answers and scores</h3>
-              <ul className="divide-y divide-line rounded-xl border border-line">
+              <ul className="divide-y divide-line rounded-sm border border-line">
                 {cat.attempts.map((t) => (
                   <li key={t.id}>
-                    <Link to={`/admin/attempts/${t.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm hover:bg-navy-50/60">
+                    <Link to={`/admin/attempts/${t.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm hover:bg-char-50/60">
                       <span className="min-w-0 flex-1">
-                        <span className="font-semibold text-navy-900">{t.title}</span>
+                        <span className="font-semibold text-char-900">{t.title}</span>
                         <span className="block text-xs text-muted">
                           {t.submitted_at ? formatDateTime(t.submitted_at) : `Started ${formatDateTime(t.started_at)} · not submitted`}
                           {t.cycle !== cat.category.cycle && ` · earlier training cycle`}
@@ -319,18 +319,18 @@ export default function EmployeeCertifications() {
 
   return (
     <div className="fade-in space-y-5">
-      <Link to="/admin/certifications" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+      <Link to="/admin/certifications" className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
         <ChevronLeft className="size-4" aria-hidden /> Certifications
       </Link>
       <div className="flex items-center gap-4">
         <Avatar name={emp.full_name} email={emp.email} size="lg" />
         <div className="min-w-0">
-          <h1 className="truncate font-display text-[26px] leading-tight text-navy-900">{name}</h1>
+          <h1 className="truncate font-display text-[30px] leading-tight text-char-900">{name}</h1>
           <p className="truncate text-sm text-muted">
             {emp.email}
             {emp.status === "deactivated" && " · account deactivated"}
           </p>
-          <Link to={`/admin/employees/${emp.id}`} className="text-sm font-semibold text-navy-700 hover:underline">
+          <Link to={`/admin/employees/${emp.id}`} className="text-sm font-semibold text-char-700 hover:underline">
             Account details
           </Link>
         </div>
@@ -346,8 +346,8 @@ export default function EmployeeCertifications() {
 
       <Card>
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
-          <History className="size-5 text-navy-700" aria-hidden />
-          <h2 className="font-display text-xl text-navy-900">Complete training history</h2>
+          <History className="size-5 text-char-700" aria-hidden />
+          <h2 className="font-display text-2xl text-char-900">Complete training history</h2>
         </div>
         {data.history.length === 0 ? (
           <p className="flex items-center gap-2 px-5 py-6 text-sm text-muted">
@@ -357,7 +357,7 @@ export default function EmployeeCertifications() {
           <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto">
             {data.history.map((e, i) => (
               <li key={i} className="flex gap-3 px-5 py-3 text-sm">
-                <span className={cx("mt-2 size-1.5 shrink-0 rounded-full", e.by_admin ? "bg-gold-500" : "bg-navy-600")} aria-hidden />
+                <span className={cx("mt-2 size-1.5 shrink-0 rounded-full", e.by_admin ? "bg-sand-500" : "bg-char-600")} aria-hidden />
                 <div className="min-w-0">
                   <p className="text-ink">
                     <span className="font-semibold">

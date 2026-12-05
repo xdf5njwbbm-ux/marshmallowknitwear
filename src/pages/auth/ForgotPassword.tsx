@@ -30,9 +30,9 @@ export default function ForgotPassword() {
     return (
       <AuthLayout title={result.email_configured ? "Check your email" : "Ask your manager"}>
         {result.email_configured ? (
-          <div className="rounded-2xl border border-line bg-white p-5">
-            <MailCheck className="size-7 text-navy-700" aria-hidden />
-            <p className="mt-3 leading-relaxed text-navy-900">
+          <div className="rounded-sm border border-line bg-white p-5">
+            <MailCheck className="size-7 text-char-700" aria-hidden />
+            <p className="mt-3 leading-relaxed text-char-900">
               If <b>{email.trim().toLowerCase()}</b> belongs to an active Sales Academy account, a reset link is on its way.
               It works once and expires in 1 hour.
             </p>
@@ -43,7 +43,7 @@ export default function ForgotPassword() {
             Your manager can send you a reset link from the admin dashboard (Employees, then your name).
           </Alert>
         )}
-        <Link to="/sign-in" className="mt-6 inline-block font-semibold text-navy-700 underline-offset-4 hover:underline">
+        <Link to="/sign-in" className="mt-6 inline-block font-semibold text-char-700 underline-offset-4 hover:underline">
           Back to sign in
         </Link>
       </AuthLayout>
@@ -64,11 +64,11 @@ export default function ForgotPassword() {
           required
         />
         {error && <Alert tone="error">{error}</Alert>}
-        <Button type="submit" variant="gold" size="lg" className="w-full" loading={busy} disabled={!email.trim()}>
+        <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy} disabled={!email.trim()}>
           Send reset link
         </Button>
       </form>
-      <Link to="/sign-in" className="mt-6 inline-block text-sm font-semibold text-navy-700 underline-offset-4 hover:underline">
+      <Link to="/sign-in" className="mt-6 inline-block text-sm font-semibold text-char-700 underline-offset-4 hover:underline">
         Back to sign in
       </Link>
     </AuthLayout>

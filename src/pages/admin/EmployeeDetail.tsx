@@ -66,7 +66,7 @@ export default function EmployeeDetail() {
     return (
       <Card>
         <EmptyState icon={<UserX className="size-7" />} title="Employee not found">
-          <Link to="/admin/employees" className="font-semibold text-navy-700 underline">
+          <Link to="/admin/employees" className="font-semibold text-char-700 underline">
             Back to employees
           </Link>
         </EmptyState>
@@ -107,7 +107,7 @@ export default function EmployeeDetail() {
 
   return (
     <div className="fade-in space-y-6">
-      <Link to="/admin/employees" className="inline-flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+      <Link to="/admin/employees" className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
         <ChevronLeft className="size-4" /> Employees
       </Link>
 
@@ -116,11 +116,11 @@ export default function EmployeeDetail() {
           <Avatar name={person.full_name} email={person.email} size="lg" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-2xl text-navy-900 sm:text-3xl">{person.full_name || person.email}</h1>
+              <h1 className="font-display text-[32px] leading-tight text-char-900 sm:text-[38px]">{person.full_name || person.email}</h1>
               <Badge tone={active ? "green" : "gray"}>{active ? "Active" : "Deactivated"}</Badge>
               <button
                 onClick={() => setRenaming(true)}
-                className="rounded-lg p-1.5 text-muted hover:bg-navy-50 hover:text-navy-900"
+                className="rounded-sm p-1.5 text-muted hover:bg-char-50 hover:text-char-900"
                 aria-label="Edit name"
               >
                 <Pencil className="size-4" />
@@ -130,18 +130,18 @@ export default function EmployeeDetail() {
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
               <div>
                 <dt className="text-muted">Joined</dt>
-                <dd className="font-semibold text-navy-900">{formatDate(person.created_at)}</dd>
+                <dd className="font-semibold text-char-900">{formatDate(person.created_at)}</dd>
               </div>
               <div>
                 <dt className="text-muted">Last sign-in</dt>
-                <dd className="font-semibold text-navy-900" title={formatDateTime(person.last_sign_in_at)}>
+                <dd className="font-semibold text-char-900" title={formatDateTime(person.last_sign_in_at)}>
                   {fromNow(person.last_sign_in_at)}
                 </dd>
               </div>
               {!active && (
                 <div>
                   <dt className="text-muted">Deactivated</dt>
-                  <dd className="font-semibold text-navy-900">{formatDate(person.deactivated_at)}</dd>
+                  <dd className="font-semibold text-char-900">{formatDate(person.deactivated_at)}</dd>
                 </div>
               )}
             </dl>
@@ -154,7 +154,7 @@ export default function EmployeeDetail() {
             </Button>
           )}
           <Button
-            variant={active ? "danger" : "gold"}
+            variant={active ? "danger" : "primary"}
             icon={active ? <UserX className="size-4" /> : <UserCheck className="size-4" />}
             onClick={() => {
               setToggleError(null);
@@ -182,13 +182,13 @@ export default function EmployeeDetail() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Certifications and training</h2>
+            <h2 className="font-display text-2xl text-char-900">Certifications and training</h2>
           </div>
           <EmptyState
             icon={<BookOpen className="size-7" />}
             title="Category certifications"
             action={
-              <LinkButton to={`/admin/employees/${person.id}/certifications`} variant="gold">
+              <LinkButton to={`/admin/employees/${person.id}/certifications`} variant="primary">
                 Open certifications
               </LinkButton>
             }
@@ -199,7 +199,7 @@ export default function EmployeeDetail() {
 
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Account history</h2>
+            <h2 className="font-display text-2xl text-char-900">Account history</h2>
           </div>
           {!activity.data && activity.loading ? (
             <Spinner />
@@ -207,7 +207,7 @@ export default function EmployeeDetail() {
             <ul className="divide-y divide-line">
               {activity.data.map((e) => (
                 <li key={e.id} className="px-5 py-3.5">
-                  <p className="text-[15px] text-navy-900">{describeActivity(e)}</p>
+                  <p className="text-[15px] text-char-900">{describeActivity(e)}</p>
                   <p className="mt-0.5 text-xs text-muted">{formatDateTime(e.created_at)}</p>
                 </li>
               ))}
@@ -224,12 +224,12 @@ export default function EmployeeDetail() {
         body={
           active ? (
             <p>
-              <b className="text-navy-900">{person.full_name || person.email}</b> will lose access right away and won't be
+              <b className="text-char-900">{person.full_name || person.email}</b> will lose access right away and won't be
               able to sign in. Their training history is kept, and you can reactivate them any time.
             </p>
           ) : (
             <p>
-              <b className="text-navy-900">{person.full_name || person.email}</b> will be able to sign in again with their
+              <b className="text-char-900">{person.full_name || person.email}</b> will be able to sign in again with their
               existing password and pick up where they left off.
             </p>
           )

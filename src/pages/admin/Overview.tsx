@@ -26,10 +26,10 @@ function Stat({
     <div className="flex h-full flex-col justify-between gap-4 p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-muted">{label}</p>
-        <span className={warn ? "text-amber-600" : "text-navy-600"}>{icon}</span>
+        <span className={warn ? "text-amber-600" : "text-char-600"}>{icon}</span>
       </div>
       <div>
-        <p className="font-display text-[34px] leading-none text-navy-900">{value}</p>
+        <p className="font-display text-[42px] leading-none text-char-900">{value}</p>
         {detail && <p className="mt-1.5 text-xs text-muted">{detail}</p>}
       </div>
     </div>
@@ -37,7 +37,7 @@ function Stat({
   return (
     <Card className={warn ? "border-amber-200" : undefined}>
       {to ? (
-        <Link to={to} className="block h-full rounded-2xl hover:bg-navy-50/60">
+        <Link to={to} className="block h-full rounded-sm hover:bg-char-50/60">
           {body}
         </Link>
       ) : (
@@ -59,7 +59,7 @@ export default function Overview() {
         title={`${greeting()}, ${firstName(profile.full_name, "")}`.replace(/, $/, "")}
         subtitle="Here's where your team stands."
         actions={
-          <LinkButton to="/admin/invitations?new=1" variant="gold" icon={<UserPlus className="size-4.5" />}>
+          <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
             Invite employee
           </LinkButton>
         }
@@ -104,8 +104,8 @@ export default function Overview() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card>
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Recent activity</h2>
-            <Link to="/admin/activity" className="flex items-center gap-1 text-sm font-semibold text-navy-700 hover:underline">
+            <h2 className="font-display text-2xl text-char-900">Recent activity</h2>
+            <Link to="/admin/activity" className="flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -116,7 +116,7 @@ export default function Overview() {
             <ul className="divide-y divide-line">
               {activity.data.slice(0, 8).map((e) => (
                 <li key={e.id} className="flex items-start justify-between gap-4 px-5 py-3.5">
-                  <p className="text-[15px] text-navy-900">{describeActivity(e)}</p>
+                  <p className="text-[15px] text-char-900">{describeActivity(e)}</p>
                   <time className="shrink-0 text-xs text-muted" dateTime={e.created_at}>
                     {fromNow(e.created_at)}
                   </time>
@@ -132,7 +132,7 @@ export default function Overview() {
 
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-xl text-navy-900">Training results</h2>
+            <h2 className="font-display text-2xl text-char-900">Training results</h2>
           </div>
           <EmptyState icon={<BookOpen className="size-7" />} title="No training data yet">
             Completion rates, average scores, certifications and the most-missed questions will appear here once

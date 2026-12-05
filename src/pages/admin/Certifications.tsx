@@ -17,8 +17,8 @@ import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
 
 const CELL: Record<CertStatus, string> = {
-  locked: "bg-slate-100 text-slate-600",
-  in_progress: "bg-navy-50 text-navy-800",
+  locked: "bg-char-50 text-char-600",
+  in_progress: "bg-sand-100 text-char-800",
   exam_required: "bg-amber-50 text-amber-800",
   failed: "bg-red-50 text-red-700",
   certified: "bg-emerald-100 text-emerald-900",
@@ -28,14 +28,14 @@ const CELL: Record<CertStatus, string> = {
 export function ReasonField({ value, onChange, label = "Reason (saved in the activity log)" }: { value: string; onChange: (v: string) => void; label?: string }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-navy-900">{label}</span>
+      <span className="mb-1.5 block text-sm font-semibold text-char-900">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         rows={3}
         maxLength={500}
         required
-        className="w-full rounded-xl border border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-navy-600 focus:ring-4 focus:ring-navy-100 focus:outline-none"
+        className="w-full rounded-sm border border-line bg-white px-3.5 py-3 text-[16px] text-ink focus:border-char-900 focus:ring-1 focus:ring-char-900 focus:outline-none"
       />
     </label>
   );
@@ -66,11 +66,11 @@ function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData[
           finish again. Past certifications stay in each person's history.
         </Alert>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-navy-900">Why</span>
+          <span className="mb-1.5 block text-sm font-semibold text-char-900">Why</span>
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as RetrainingKind)}
-            className="h-12 w-full rounded-xl border border-line bg-white px-3 text-[16px]"
+            className="h-12 w-full rounded-sm border border-line bg-white px-3 text-[16px]"
           >
             {RETRAINING_KINDS.map((k) => (
               <option key={k.value} value={k.value}>
@@ -85,7 +85,7 @@ function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData[
           <Button variant="outline" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button type="submit" variant="navy" className="!bg-red-700 hover:!bg-red-800" loading={busy}>
+          <Button type="submit" variant="dark" className="!bg-red-700 hover:!bg-red-800" loading={busy}>
             Require retraining
           </Button>
         </div>
@@ -129,7 +129,7 @@ export default function Certifications() {
           <li key={c.id}>
             <Card className="flex h-full flex-col gap-2 p-5">
               <div className="flex items-start justify-between gap-2">
-                <h2 className="font-display text-lg leading-snug text-navy-900">{c.name}</h2>
+                <h2 className="font-display text-[21px] leading-snug text-char-900">{c.name}</h2>
                 {c.published ? (
                   <Badge tone="green">Published</Badge>
                 ) : (
@@ -139,7 +139,7 @@ export default function Certifications() {
                 )}
               </div>
               <p className="flex items-center gap-1.5 text-sm text-ink">
-                <Award className="size-4 text-gold-600" aria-hidden />
+                <Award className="size-4 text-sand-600" aria-hidden />
                 {totals.find((t) => t.id === c.id)?.certified ?? 0} of {activeCount} active employees certified
               </p>
               {c.published && (
@@ -170,7 +170,7 @@ export default function Certifications() {
 
       <Card>
         <div className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-xl text-navy-900">Authorization by employee</h2>
+          <h2 className="font-display text-2xl text-char-900">Authorization by employee</h2>
           <Chips<Show>
             label="Which employees"
             value={show}
@@ -205,13 +205,13 @@ export default function Certifications() {
                 {people.map((p) => (
                   <tr
                     key={p.id}
-                    className="cursor-pointer hover:bg-navy-50/60"
+                    className="cursor-pointer hover:bg-char-50/60"
                     onClick={() => navigate(`/admin/employees/${p.id}/certifications`)}
                   >
                     <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-3 text-left font-normal">
                       <Link
                         to={`/admin/employees/${p.id}/certifications`}
-                        className="font-semibold text-navy-900 hover:underline"
+                        className="font-semibold text-char-900 hover:underline"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {p.full_name || p.email}
@@ -223,7 +223,7 @@ export default function Certifications() {
                       return (
                         <td key={c.id} className="px-3 py-3">
                           <span
-                            className={cx("inline-flex rounded-lg px-2 py-1 text-xs font-semibold whitespace-nowrap", CELL[cell.status])}
+                            className={cx("inline-flex rounded-sm px-2 py-1 text-xs font-semibold whitespace-nowrap", CELL[cell.status])}
                             title={cell.certified_at ? `Certified ${formatDate(cell.certified_at)}` : undefined}
                           >
                             {STATUS_LABEL[cell.status]}
