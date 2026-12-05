@@ -75,6 +75,8 @@ export function describeActivity(e: ActivityEntry): string {
       return `Revoked the invitation for ${who}`;
     case "invitation.accepted":
       return `${who} accepted their invitation and created an account`;
+    case "employee.test_account_created":
+      return `Created a test employee account for ${who}`;
     case "employee.deactivated":
       return `Deactivated ${who}`;
     case "employee.reactivated":
