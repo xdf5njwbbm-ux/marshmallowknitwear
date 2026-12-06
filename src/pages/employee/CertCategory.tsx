@@ -101,6 +101,13 @@ export default function CertCategory() {
         <p className="mt-1 text-[15px] text-muted">{data.category.description}</p>
       </div>
 
+      {data.preview_access && (
+        <Alert tone="info" title="Preview access">
+          Every lesson, knowledge check and exam is open on this account, in any order, so you can review the training.
+          Certification still needs every lesson, check and exam actually completed and passed.
+        </Alert>
+      )}
+
       <Summary detail={data} />
 
       {published && (

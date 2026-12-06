@@ -65,6 +65,16 @@ All of this is enforced in the database (`supabase/migrations/20261205000200_cer
 
 Furniture Care Protection is its own certification, separate from the furniture categories (`content/certifications/furniture-care.mjs`). It has five lessons (why it matters; fabric, microfiber, A&P leather and vinyl; wood; outdoor; plan rules), each with a 10-question check, and a 20-question certification exam of customer scenarios that passes at 85%. Everything comes from the Furniture Care Protection brochure. The brochure doesn't give plan length, pricing, claim steps or the full exclusion list, so the lessons send employees to the complete plan (a copy is kept in the store) instead of guessing. Situations a list doesn't name are taught as "check the plan", never as covered or not covered.
 
+### Preview access (review accounts)
+
+An account on the `cert_preview_access` list can open every lesson, knowledge check and exam in any order, to review the training the way an employee sees it. It only unlocks: nothing is marked complete or passed, and certification still needs every lesson, check and exam actually done. No browser or API call can grant it. The database owner adds or removes accounts in the SQL editor:
+
+```sql
+insert into public.cert_preview_access (user_id, note)
+select id, 'Test account' from public.profiles where full_name = 'Test Employee';
+delete from public.cert_preview_access where user_id = (select id from public.profiles where full_name = 'Test Employee');
+```
+
 ### Editing training content
 
 Content lives in `content/certifications/<category>.mjs` (format in `content/certifications/schema.mjs`). Lessons and exams marked `awaiting` show as "Coming soon", and nobody can be certified in that category until they're filled in. After editing, generate a migration and apply it:

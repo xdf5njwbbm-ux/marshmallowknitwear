@@ -18,7 +18,13 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
     <div className="flex h-full flex-col gap-3.5 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <CategoryIcon id={category.id} className={cx(comingSoon && "text-char-600")} />
-        {comingSoon ? <Badge tone="gray">Coming soon</Badge> : <StatusBadge status={cert.status} />}
+        {comingSoon ? (
+          <Badge tone="gray">Coming soon</Badge>
+        ) : cert.preview_access && cert.status === "locked" ? (
+          <Badge tone="dark">Preview</Badge>
+        ) : (
+          <StatusBadge status={cert.status} />
+        )}
       </div>
       <h3 className={cx("font-display text-[23px] leading-tight", comingSoon ? "text-char-600" : "text-char-900")}>
         {category.name}

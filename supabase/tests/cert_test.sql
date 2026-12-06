@@ -331,6 +331,31 @@ select tests.ok('the employee is told what store content is missing',
   (tests.my('testwait') -> 'blockers')::text like '%Waiting on store content%protection plan%');
 rollback;
 
+-- ---------------------------------------------------------------- preview access
+-- A review account opens everything in any order but never gets anything passed for it.
+begin;
+insert into public.cert_preview_access (user_id, note) values (:'emp', 'Test account');
+set local role authenticated;
+select set_config('request.jwt.claims', :'emp_claims', true);
+select tests.ok('the employee is told preview access is on', (tests.my('testcat') ->> 'preview_access')::boolean);
+select tests.ok('preview access opens lesson two before lesson one',
+  tests.lesson('testcat', 'Lesson two') ->> 'state' = 'available');
+select tests.ok('a later lesson''s text is readable with preview access',
+  public.cert_get_lesson(:'l2') -> 'lesson' ->> 'body' = 'Body two');
+select tests.ok('a knowledge check opens before its lesson is read',
+  tests.lesson('testcat', 'Lesson two') -> 'check' ->> 'state' = 'available');
+select tests.ok('preview access opens the category exams and the final exam',
+  (select bool_and(x ->> 'state' = 'available') from jsonb_array_elements(tests.my('testcat') -> 'assessments') x));
+select tests.take(:'fin', 'a');
+select tests.ok('passing the final exam alone does not certify a preview account',
+  tests.my('testcat') ->> 'status' <> 'certified' and not (tests.my('testcat') ->> 'authorized')::boolean);
+select tests.throws('employees cannot read preview access', $$select * from public.cert_preview_access$$, '42501');
+select tests.throws('employees cannot grant themselves preview access',
+  format($$insert into public.cert_preview_access (user_id) values (%L)$$, :'emp'), '42501');
+rollback;
+select tests.ok('without preview access, lesson two stays locked',
+  (select public.cert_evaluate(:'emp', 'testcat') -> 'lessons' -> 1 ->> 'state') = 'locked');
+
 -- ---------------------------------------------------------------- history is append-only
 insert into public.cert_events (user_id, category_id, cycle, event) values (:'emp', 'bedroom', 1, 'test');
 select tests.throws('history rows cannot be edited, even by the owner', $$update public.cert_events set event = 'x'$$, '42501');

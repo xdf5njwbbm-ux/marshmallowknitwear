@@ -51,6 +51,8 @@ export type CertSummary = {
   suspension: { reason: string; suspended_at: string } | null;
   counts: CertCounts;
   blockers: string[];
+  /** Review account: everything opens in any order. Nothing is passed for it. */
+  preview_access?: boolean;
 };
 
 export type CertCheck = {
