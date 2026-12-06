@@ -41,8 +41,8 @@ export function AppShell() {
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-white px-5 pt-9 pb-8 lg:flex">
         <BrandBand className="absolute inset-x-0 top-0" />
-        <div className="px-1">
-          <Wordmark size="md" />
+        <div className="flex justify-center">
+          <Wordmark size="md" align="center" />
         </div>
         <p className="eyebrow mt-6 border-t border-line px-1 pt-5 text-muted">
           {profile.role === "admin" ? "Administrator" : "Employee portal"}
