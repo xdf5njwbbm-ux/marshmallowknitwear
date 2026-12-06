@@ -13,7 +13,7 @@ import bedroom from "../content/certifications/bedroom.mjs";
 
 test("bedroom content is well formed", () => {
   const { lessons, assessments, questions } = normalize(bedroom);
-  assert.equal(lessons.length, 13);
+  assert.equal(lessons.length, 14);
   assert.ok(questions.length >= 100, `only ${questions.length} questions`);
   assert.equal(assessments.filter((a: { kind: string }) => a.kind === "final").length, 1);
 });

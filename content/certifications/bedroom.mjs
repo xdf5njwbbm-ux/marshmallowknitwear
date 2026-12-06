@@ -2568,6 +2568,246 @@ The customer's real concern was price, and nothing else. Isolating it kept the c
     },
 
     {
+      key: "bedroom.financing",
+      title: "Financing: Synchrony, Snap Finance and Kafene",
+      summary:
+        "The three ways customers can pay over time at Furniture Source, how each one works, and how to explain them accurately.",
+      minutes: 9,
+      topics: ["Financing options"],
+      body: `
+Financing lets a customer take home the bedroom they want and pay over time. Furniture Source offers three options. **Synchrony** is a credit card. **Snap Finance** and **Kafene** are lease-to-own programs. Those are very different products, so explaining them correctly protects the customer and the store.
+
+## The three options at a glance
+
+| | Synchrony | Snap Finance | Kafene |
+|---|---|---|---|
+| What it is | A credit card from Synchrony Bank | Lease-to-own | Lease-to-own |
+| Our store's offer | 12 months of promotional financing | Pay off within 4 months for the lowest cost | Early purchase option for the lowest cost |
+| Credit | Subject to credit approval | No credit needed, but Snap uses information from consumer reporting agencies | Approves poor or no credit, using alternative data |
+| Who owns the furniture while paying | The customer | Snap, until the lease is paid or bought out | Kafene, until the lease is paid or bought out |
+| Approval amounts | Set by Synchrony | $300 to $5,000 | Up to $5,000 |
+
+## Synchrony: 12 months of promotional financing
+
+Synchrony Bank issues the **Synchrony HOME credit card**, which is accepted at furniture stores nationwide. The customer applies, and approval depends on their credit.
+
+### How "no interest if paid in full" works
+
+Synchrony HOME's everyday 12-month offer, on purchases of $1,999 or more, uses **deferred interest**:
+
+- Interest adds up in the background from the **purchase date**.
+- If the customer pays the **whole promotional balance within 12 months**, none of that interest is charged.
+- If **any** of it is left at the end, interest is charged on the **full purchase price, back to the purchase date**, not just on what's left.
+
+**Minimum payments are still required every month.** Deferred interest doesn't mean deferred payments, and paying only the minimum usually won't clear the balance in time. Synchrony's own example is a $1,200 purchase: paying the minimums leaves about $806 due in month 12, while paying $100 a month clears it on time.
+
+**Give the customer a simple rule:** divide the purchase by 12 and pay at least that much every month.
+
+The interest rate after the promotion is high: Synchrony lists a 34.99% purchase APR for new Synchrony HOME accounts. That's why paying in full on time matters.
+
+### Say it correctly
+
+Say **"No interest if paid in full within 12 months."** Don't call a deferred interest offer "0% interest" or "interest-free."
+
+Synchrony also offers other kinds of promotions, such as equal monthly payments at 0% APR. Check the in-store sign or ask your manager which offer is running and what the minimum purchase is.
+
+## Snap Finance: lease-to-own
+
+### How it works
+
+1. **The customer applies.** Snap lists these requirements: 18 or older, a steady monthly income (at least $750 or $1,000, depending on the product), an active checking account, and an email address and smartphone.
+2. **Snap approves an amount** between $300 and $5,000.
+3. **Snap buys the furniture from us and leases it to the customer.** The customer takes it home, but Snap owns it until the lease is paid or bought out.
+4. **Payments are automatic** and line up with the customer's paydays. There may be a processing fee or an initial payment when they sign.
+
+### Ways to own it
+
+- **Full term (12 to 18 months):** the lowest payments, but the highest total cost.
+- **Our 4-month early buyout:** paying off within the store's 4-month promotional period is the lowest-cost way to own the furniture. Snap's standard version of this is its 100-Day Option.
+- **Early buyout after that:** still saves on lease cost, but less.
+
+**The customer has to set up the early buyout with Snap,** in the Snap customer portal or by calling Snap Customer Care at 877-557-3769. We can't activate it for them. Remind them to make every regular payment on time, too.
+
+### Say it correctly
+
+Lease-to-own isn't a loan and doesn't charge interest, but it does include a **cost of lease** above the cash price. Snap says its early buyout promotions may also include a cost of lease above the merchandise price. So:
+
+- Don't call it "0% interest" or "same as cash."
+- **Do say:** "Pay it off within 4 months for the lowest total cost. Your agreement shows the exact amount."
+- Don't say "no credit check." Snap uses information from consumer reporting agencies.
+
+## Kafene: lease-to-own
+
+- **It's a lease, not a loan.** Kafene buys the furniture from us and leases it to the customer until they own it.
+- **To apply,** customers need to be 18 or older, with a valid government ID, a monthly income of at least $800 and an active checking account.
+- **Approval** is up to $5,000. Kafene considers alternative data and approves customers with poor or no credit. An approval may be valid for up to 30 days.
+- **Early purchase option:** paying the total within the early purchase period (Kafene's example is 90 days) gives the lowest total cost: the cash price, tax and any applicable fees. Ask your manager for our store's exact period.
+- **Early payoff:** after that period, the customer can still buy it out early, with a discount on the remaining payments.
+- **Cancelling:** the customer can end the lease at any time in the Kafene Customer Dashboard, with no continuing obligation. Kafene then contacts them about returning the furniture.
+- **Payments** line up with paydays. Customers pay in the dashboard or through Kafene's automated line at 855-420-0747.
+
+## Which option to offer
+
+1. **Customers with good credit** who can pay within a year usually pay the least with **Synchrony**, if they pay the balance in full in time.
+2. **Customers who don't qualify for credit, or would rather not use it,** can choose **Snap** or **Kafene**. Explain the early ownership option, because that's how they keep the cost down.
+3. **Always explain the total cost** and the deadline for the best price, not just the payment.
+
+## Never
+
+- Promise approval, or quote a payment before the customer has applied.
+- Call lease-to-own a loan, "0% interest" or "same as cash."
+- Say a lease is "no credit check."
+- Change or promise terms that aren't in the agreement. **The agreement sets the terms,** so give the customer time to read it.
+
+## Questions customers ask
+
+**"What's the difference between Synchrony and Snap?"**
+Synchrony is a credit card: you own the furniture and pay the card. Snap is a lease: Snap owns the furniture until you finish paying or buy it out early.
+
+**"Can I pay it off early?"**
+Yes, with all three. With Synchrony, paying in full within 12 months avoids the deferred interest. With Snap or Kafene, paying off early is how you get the lowest total cost.
+
+**"What if I can't make a payment?"**
+Contact the company right away. Kafene says it offers hardship plans and lets customers cancel. With Synchrony or Snap, the customer should call them before missing a payment.
+
+> Tip: When a customer asks "How much a month?", answer with the plan: "If you pay about this much each month, it's paid off in time and you pay no interest" (Synchrony), or "Pay it off within 4 months for the lowest cost" (Snap).`,
+      check: {
+        questions: [
+          {
+            q: "Which of the store's financing options is a credit card?",
+            a: ["Synchrony", "Snap Finance", "Kafene", "All three"],
+            why: "Synchrony issues the Synchrony HOME credit card. Snap and Kafene are lease-to-own programs.",
+          },
+          {
+            q: "What kind of product are Snap Finance and Kafene?",
+            a: ["Lease-to-own", "Credit cards", "Bank loans", "Layaway plans"],
+            why: "Both buy the furniture and lease it to the customer until it's paid off or bought out early.",
+          },
+          {
+            q: "On a Snap lease, who owns the furniture until the lease is paid or bought out?",
+            a: ["Snap", "The customer", "Furniture Source", "Ashley"],
+            why: "Snap buys the furniture from the store and owns it until the customer completes the lease or buys it out.",
+          },
+          {
+            q: "On a 12-month deferred interest offer, what happens if any of the promotional balance is left at the end?",
+            a: [
+              "Interest is charged on the full purchase price, back to the purchase date",
+              "Interest is charged only on what's left",
+              "Nothing: the promotion is extended automatically",
+              "The furniture is returned",
+            ],
+            why: "Interest adds up from the purchase date and is charged in full if the balance isn't paid off within the promotion.",
+          },
+          {
+            q: "What's the correct way to describe the 12-month Synchrony promotion?",
+            a: [
+              "\"No interest if paid in full within 12 months\"",
+              "\"0% interest for 12 months\"",
+              "\"Interest-free, no matter what\"",
+              "\"No payments for 12 months\"",
+            ],
+            why: "It's a deferred interest offer. Calling it 0% or interest-free is inaccurate.",
+          },
+          {
+            q: "During the Synchrony promotional period, are monthly payments required?",
+            a: [
+              "Yes, minimum monthly payments are required",
+              "No, payments start after 12 months",
+              "Only if the customer misses the deadline",
+              "Only for purchases under $1,999",
+            ],
+            why: "Deferred interest doesn't mean deferred payments.",
+          },
+          {
+            q: "What simple rule helps a customer pay off a 12-month promotion in time?",
+            a: [
+              "Divide the purchase by 12 and pay at least that much each month",
+              "Pay the minimum each month",
+              "Pay nothing until the last month",
+              "Pay half in month 1 and nothing after",
+            ],
+            why: "Minimum payments alone usually won't clear the balance in time.",
+          },
+          {
+            q: "What is the store's Snap early buyout period for the lowest cost?",
+            a: ["4 months", "100 days", "18 months", "30 days"],
+            why: "At Furniture Source, paying off within the 4-month promotional period is the lowest-cost way to own the furniture.",
+          },
+          {
+            q: "How does a customer use Snap's early buyout?",
+            a: [
+              "They schedule it with Snap, in the customer portal or by calling Snap Customer Care",
+              "The salesperson activates it at the register",
+              "It happens automatically, with nothing to do",
+              "They mail a check to the store",
+            ],
+            why: "The customer has to set it up with Snap. The store can't activate it.",
+          },
+          {
+            q: "What's Snap's standard full lease term?",
+            a: ["12 to 18 months", "3 months", "36 months", "5 years"],
+            why: "The full term gives the lowest payments but the highest total cost.",
+          },
+          {
+            q: "Why shouldn't you call Snap's lease \"0% interest\"?",
+            a: [
+              "Lease-to-own includes a cost of lease above the cash price",
+              "Snap charges a 34.99% APR",
+              "Snap is a credit card",
+              "It's against store policy to mention Snap",
+            ],
+            why: "A lease doesn't charge interest, but it does have a cost of lease, so \"0% interest\" or \"same as cash\" misleads the customer.",
+          },
+          {
+            q: "A customer asks, \"Is Snap a no credit check?\" What's accurate?",
+            a: [
+              "No credit is needed, but Snap uses information from consumer reporting agencies",
+              "Yes, Snap never looks at any credit information",
+              "Snap requires a 700 credit score",
+              "Snap only approves customers with credit cards",
+            ],
+            why: "Don't promise \"no credit check.\" Point the customer to the application's disclosures.",
+          },
+          {
+            q: "What monthly income does Kafene require?",
+            a: ["At least $800", "At least $5,000", "At least $200", "No income is required"],
+            why: "Kafene lists a monthly income of at least $800, plus an active checking account, a valid ID and age 18 or older.",
+          },
+          {
+            q: "What does Kafene's early purchase option give the customer?",
+            a: [
+              "The lowest total cost: the cash price, tax and applicable fees",
+              "A free item",
+              "A lower interest rate",
+              "Twelve more months to pay",
+            ],
+            why: "Paying the total within the early purchase period is the cheapest way to own the furniture with Kafene.",
+          },
+          {
+            q: "A Kafene customer wants to end their lease. What's accurate?",
+            a: [
+              "They can cancel at any time in the Kafene dashboard, with no continuing obligation",
+              "They can never cancel",
+              "They must pay the full lease first",
+              "Only the store can cancel it",
+            ],
+            why: "Kafene leases can be ended at any time. Kafene then arranges the return.",
+          },
+          {
+            q: "A customer has good credit and can pay off the bedroom within a year. Which option usually costs them the least?",
+            a: [
+              "Synchrony's 12-month promotion, paid in full in time",
+              "Snap's full 18-month lease",
+              "Kafene's full lease term",
+              "It makes no difference",
+            ],
+            why: "Paid in full within 12 months, the Synchrony promotion charges no interest.",
+          },
+        ],
+      },
+    },
+
+    {
       key: "bedroom.protection",
       title: "Presenting the protection plan for bedroom furniture",
       summary: "What the Furniture Source FL protection plan covers on bedroom pieces and how to present it.",

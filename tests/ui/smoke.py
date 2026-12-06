@@ -140,9 +140,9 @@ def summary(cid, status=None):
     return {"category": cat_info(cid), "status": status or ("in_progress" if done else "locked"), "authorized": status == "certified",
             "complete": status == "certified", "certified_at": iso(now - timedelta(days=2)) if status == "certified" else None,
             "suspension": None,
-            "counts": {"lessons_done": done, "lessons_total": 13, "checks_passed": passed, "checks_total": 12,
+            "counts": {"lessons_done": done, "lessons_total": 14, "checks_passed": passed, "checks_total": 13,
                        "exams_passed": 0, "exams_total": 4},
-            "blockers": [f"Finish the lessons: {done} of 13 done.", f"Pass the lesson knowledge checks: {passed} of 12 passed.",
+            "blockers": [f"Finish the lessons: {done} of 14 done.", f"Pass the lesson knowledge checks: {passed} of 13 passed.",
                          "Pass the Furniture identification quiz (85% or higher).",
                          "Waiting on store content from your manager: Presenting the protection plan for bedroom furniture."]}
 
@@ -213,7 +213,7 @@ def cert_rpc(name, body, route):
         def cells(status_for_bedroom):
             return {c: {"status": status_for_bedroom if c == "bedroom" else "locked", "authorized": status_for_bedroom == "certified" and c == "bedroom",
                         "certified_at": None, "counts": summary(c)["counts"]} for c, _, _ in CATS}
-        return reply(route, {"categories": [{**cat_info(c), "lessons": 13 if c == "bedroom" else 0, "awaiting": 1 if c == "bedroom" else 0}
+        return reply(route, {"categories": [{**cat_info(c), "lessons": 14 if c == "bedroom" else 0, "awaiting": 1 if c == "bedroom" else 0}
                                             for c, _, _ in CATS],
                              "employees": [{"id": EMPLOYEE["id"], "full_name": "Marcus Bell", "email": EMPLOYEE["email"],
                                             "account_status": "active", "cells": cells("in_progress")},

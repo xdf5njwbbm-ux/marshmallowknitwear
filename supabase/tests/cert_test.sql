@@ -67,8 +67,8 @@ select id as b_fin from public.cert_assessments where key = 'bedroom.final' \gse
 select id as b_protect from public.cert_lessons where key = 'bedroom.protection' \gset
 
 -- ---------------------------------------------------------------- content
-select tests.ok('bedroom content loaded: 13 lessons, 1 waiting on store content',
-  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 13
+select tests.ok('bedroom content loaded: 14 lessons, 1 waiting on store content',
+  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 14
   and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 1);
 select tests.ok('every published bedroom lesson has a knowledge check with enough questions',
   not exists (select 1 from public.cert_lessons l
