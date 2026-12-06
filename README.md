@@ -9,9 +9,9 @@ Stack: React 19, Vite, Tailwind CSS v4, Supabase (Postgres with row-level securi
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Sign-in, invitations, password resets, single administrator, employee management, activity log, database security | **Done** |
-| 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written, including the Furniture Care Protection lessons and exam) |
+| 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written; Furniture Care Protection is its own certification) |
 | 2.5 | New-employee onboarding: owner welcome video and a personal introduction before training; admin video manager and introductions on each profile | **Done** |
-| 3 | Content for Living Room, Dining Room, Mattresses and Home Office (reusing the Furniture Care Protection lessons); financing; objections library; admin content editor with versioning | Next |
+| 3 | Content for Living Room, Dining Room, Mattresses and Home Office; financing; objections library; admin content editor with versioning | Next |
 | 4 | Customer simulator, admin analytics and report exports | Planned |
 
 Categories without published training show "Coming soon" rather than placeholder content.
@@ -49,7 +49,7 @@ Training stays locked in the database until the introduction is submitted, not j
 
 ## How certifications work
 
-Every furniture category (Bedroom, Living Room, Dining Room, Mattresses and Bedding, Home Office and Occasional) is its own certification. Passing one never unlocks another.
+Every furniture category (Bedroom, Living Room, Dining Room, Mattresses and Bedding, Home Office and Occasional) is its own certification, and so is Furniture Care Protection. Passing one never unlocks another.
 
 1. **Lessons, in order.** Each lesson has a knowledge check (80% to pass). The next lesson opens only after the previous lesson and its check are done.
 2. **Category exams** (identification, materials, brand, customer scenarios, protection plan where it applies) open once every lesson and check is passed. They pass at 85%.
@@ -63,7 +63,7 @@ All of this is enforced in the database (`supabase/migrations/20261205000200_cer
 
 ### Furniture Care Protection
 
-The Bedroom certification includes five protection plan lessons (why it matters; fabric, microfiber, A&P leather and vinyl; wood; outdoor; plan rules), each with a 10-question check, and a 20-question **Furniture Care Protection exam** of customer scenarios that passes at 85%. Everything comes from the Furniture Care Protection brochure. The brochure doesn't give plan length, pricing, claim steps or the full exclusion list, so the lessons send employees to the complete plan (a copy is kept in the store) instead of guessing. Situations a list doesn't name are taught as "check the plan", never as covered or not covered.
+Furniture Care Protection is its own certification, separate from the furniture categories (`content/certifications/furniture-care.mjs`). It has five lessons (why it matters; fabric, microfiber, A&P leather and vinyl; wood; outdoor; plan rules), each with a 10-question check, and a 20-question certification exam of customer scenarios that passes at 85%. Everything comes from the Furniture Care Protection brochure. The brochure doesn't give plan length, pricing, claim steps or the full exclusion list, so the lessons send employees to the complete plan (a copy is kept in the store) instead of guessing. Situations a list doesn't name are taught as "check the plan", never as covered or not covered.
 
 ### Editing training content
 

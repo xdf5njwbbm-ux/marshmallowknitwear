@@ -10,10 +10,12 @@ import { test } from "node:test";
 import { normalize } from "../content/certifications/schema.mjs";
 // @ts-expect-error: plain JavaScript module
 import bedroom from "../content/certifications/bedroom.mjs";
+// @ts-expect-error: plain JavaScript module
+import furnitureCare from "../content/certifications/furniture-care.mjs";
 
 test("bedroom content is well formed", () => {
   const { lessons, assessments, questions } = normalize(bedroom);
-  assert.equal(lessons.length, 18);
+  assert.equal(lessons.length, 13);
   assert.ok(questions.length >= 100, `only ${questions.length} questions`);
   assert.equal(assessments.filter((a: { kind: string }) => a.kind === "final").length, 1);
 });
@@ -24,9 +26,9 @@ test("bedroom covers every topic in the certification spec", () => {
     "Headboards and footboards", "Twin, full, queen, king, and California king sizes", "Nightstands", "Dressers",
     "Chests", "Mirrors", "Armoires", "Bedroom furniture sets", "Bedroom furniture materials and construction",
     "Matching bedroom collections", "Bedroom furniture sales techniques",
-    "Bedroom customer discovery questions", "Bedroom furniture objections", "Bedroom protection plan presentation",
-    "Bedroom furniture closing techniques",
+    "Bedroom customer discovery questions", "Bedroom furniture objections", "Bedroom furniture closing techniques",
   ];
+  // The protection plan is its own certification (furniture-care.mjs), not part of Bedroom.
   // Brand knowledge (Ashley) is taught in the Ashley Product Library, not quizzed in the certification.
   const covered = new Set(bedroom.lessons.flatMap((l: { topics: string[] }) => l.topics));
   for (const topic of required) assert.ok(covered.has(topic), `missing topic: ${topic}`);
@@ -35,19 +37,25 @@ test("bedroom covers every topic in the certification spec", () => {
   for (const kind of ["identification", "materials", "scenario", "final"]) assert.ok(kinds.has(kind), `missing ${kind}`);
 });
 
-test("bedroom includes the full Furniture Care Protection training", () => {
-  const { lessons, assessments, questions } = normalize(bedroom);
-  const protection = lessons.filter((l: { key: string }) => l.key.startsWith("bedroom.protection"));
+test("Furniture Care Protection is its own certification", () => {
+  const { category, lessons, assessments, questions } = normalize(furnitureCare);
+  assert.equal(category, "furniture_care");
+  assert.ok(!bedroom.lessons.some((l: { key: string }) => l.key.includes("protection")), "Bedroom has no protection lessons");
+  const protection = lessons;
   assert.equal(protection.length, 5, "five protection plan lessons");
   for (const l of protection as { key: string; content_status: string; body: string }[]) {
     assert.equal(l.content_status, "published", `${l.key} is published`);
   }
   assert.equal(lessons.filter((l: { content_status: string }) => l.content_status !== "published").length, 0, "nothing waits on store content");
-  const exam = assessments.find((a: { key: string }) => a.key === "bedroom.protection-exam");
-  assert.ok(exam, "protection plan exam exists");
-  assert.equal(exam.kind, "protection_plan");
+  const exam = assessments.find((a: { kind: string }) => a.kind === "final");
+  assert.ok(exam, "certification exam exists");
   assert.equal(exam.question_count, 20);
-  assert.equal(questions.filter((q: { assessment_key: string }) => q.assessment_key === "bedroom.protection-exam").length, 20);
+  assert.equal(exam.pass_percent, 85);
+  assert.ok(exam.draws_from_category);
+  assert.equal(questions.filter((q: { assessment_key: string }) => q.assessment_key === exam.key).length, 20, "20 scenario questions");
+  for (const a of assessments as { kind: string; pass_percent: number; title: string }[]) {
+    if (a.kind === "lesson_check") assert.equal(a.pass_percent, 80, `${a.title} should pass at 80%`);
+  }
   // The brochure covers fabric, wood and outdoor lists plus the plan's limits; every one must be taught.
   const text = protection.map((l: { body: string }) => l.body).join("\n");
   for (const phrase of [
@@ -71,7 +79,7 @@ test("pass marks match the certification policy", () => {
 });
 
 test("no question gives itself away", () => {
-  const { questions } = normalize(bedroom);
+  const questions = [...normalize(bedroom).questions, ...normalize(furnitureCare).questions];
   for (const q of questions as { prompt: string; options: { text: string }[]; key: string }[]) {
     const longest = Math.max(...q.options.map((o) => o.text.length));
     const correct = q.options[0].text.length;

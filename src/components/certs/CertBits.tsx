@@ -95,6 +95,7 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
   dining_room: UtensilsCrossed,
   mattresses: BedSingle,
   home_office: LampDesk,
+  furniture_care: ShieldCheck,
 };
 
 /** Line icon for a furniture category, in a thin circle. */

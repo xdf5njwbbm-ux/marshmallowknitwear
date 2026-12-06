@@ -66,13 +66,14 @@ select id as b_ident from public.cert_assessments where key = 'bedroom.identific
 select id as b_fin from public.cert_assessments where key = 'bedroom.final' \gset
 
 -- ---------------------------------------------------------------- content
-select tests.ok('bedroom content loaded: 18 lessons, none waiting on store content',
-  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 18
+select tests.ok('bedroom content loaded: 13 lessons, none waiting on store content',
+  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 13
   and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 0);
-select tests.ok('bedroom has five protection plan lessons and a 20-question protection plan exam',
-  (select count(*) from public.cert_lessons where key like 'bedroom.protection%' and not retired and content_status = 'published') = 5
-  and (select public.cert_bank_size(id) >= 20 and question_count = 20 and pass_percent = 85 and kind = 'protection_plan'
-         from public.cert_assessments where key = 'bedroom.protection-exam'));
+select tests.ok('Furniture Care Protection is its own certification: five lessons and a 20-question exam at 85%',
+  (select count(*) from public.cert_lessons where category_id = 'furniture_care' and not retired and content_status = 'published') = 5
+  and (select public.cert_bank_size(id) >= 20 and question_count = 20 and pass_percent = 85 and kind = 'final'
+         from public.cert_assessments where key = 'fcp.final')
+  and not exists (select 1 from public.cert_lessons where category_id = 'bedroom' and key like 'bedroom.protection%' and not retired));
 select tests.ok('every published bedroom lesson has a knowledge check with enough questions',
   not exists (select 1 from public.cert_lessons l
                where l.category_id = 'bedroom' and l.content_status = 'published' and not l.retired
@@ -85,8 +86,8 @@ select tests.ok('retired Ashley quizzes are out of the certification',
   and not exists (select 1 from public.cert_questions q join public.cert_assessments a on a.id = q.assessment_id
                    where a.key in ('bedroom.brands.check', 'bedroom.brand-exam') and q.active));
 select tests.ok('bedroom final exam can draw its 25 questions', public.cert_bank_size(:'b_fin') >= 25);
-select tests.ok('only bedroom is published so far',
-  (select array_agg(id order by sort_order) from public.cert_categories where published and id <> 'testcat') = array['bedroom']);
+select tests.ok('bedroom and Furniture Care Protection are published so far',
+  (select array_agg(id order by sort_order) from public.cert_categories where published and id <> 'testcat') = array['bedroom', 'furniture_care']);
 select tests.throws('a question''s correct answer must be one of its options',
   $$insert into public.cert_questions (key, assessment_id, prompt, options, correct_option)
     values ('t.bad', (select id from public.cert_assessments where key = 't.id'), 'Bad question',
@@ -148,7 +149,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', :'emp_claims', true);
 
 select tests.ok('overview lists every category',
-  jsonb_array_length(public.cert_my_overview()) = 6);
+  jsonb_array_length(public.cert_my_overview()) = 7);
 select tests.ok('a new employee is locked everywhere and authorized nowhere',
   (select bool_and(x ->> 'status' = 'locked' and not (x ->> 'authorized')::boolean)
      from jsonb_array_elements(public.cert_my_overview()) x));

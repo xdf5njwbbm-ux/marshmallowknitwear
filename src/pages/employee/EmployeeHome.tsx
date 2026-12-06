@@ -67,8 +67,9 @@ export default function EmployeeHome() {
               Welcome, {firstName(profile.full_name, "team member")}
             </h1>
             <p className="mt-5 leading-relaxed text-char-700">
-              Each furniture category has its own certification. You're authorized to sell a category on your own once
-              you've finished its lessons and passed its exams. Your progress saves automatically.
+              Each furniture category, and the Furniture Care Protection plan, has its own certification. You're
+              authorized to sell on your own once you've finished its lessons and passed its exams. Your progress saves
+              automatically.
             </p>
           </div>
           {data && (
