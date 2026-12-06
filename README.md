@@ -9,9 +9,9 @@ Stack: React 19, Vite, Tailwind CSS v4, Supabase (Postgres with row-level securi
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Sign-in, invitations, password resets, single administrator, employee management, activity log, database security | **Done** |
-| 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written; brand and protection-plan sections wait on store details) |
+| 2 | Product-category certifications: per-category lessons, knowledge checks, exams and final exams graded on the server; authorization only when certified; admin overrides with reasons; retraining cycles; full history | **Done** (Bedroom content written, including the Furniture Care Protection lessons and exam) |
 | 2.5 | New-employee onboarding: owner welcome video and a personal introduction before training; admin video manager and introductions on each profile | **Done** |
-| 3 | Content for Living Room, Dining Room, Mattresses and Home Office; brand and protection-plan content; financing; objections library; admin content editor with versioning | Next |
+| 3 | Content for Living Room, Dining Room, Mattresses and Home Office (reusing the Furniture Care Protection lessons); financing; objections library; admin content editor with versioning | Next |
 | 4 | Customer simulator, admin analytics and report exports | Planned |
 
 Categories without published training show "Coming soon" rather than placeholder content.
@@ -60,6 +60,10 @@ Every furniture category (Bedroom, Living Room, Dining Room, Mattresses and Bedd
 The administrator can **suspend** and **reinstate** authorization, **require a retake** of a passed exam, **assign training** (lessons to redo) and **require retraining** for a whole category (product changes, new collections, financing or protection-plan terms, new policies). Every override needs a reason, is written to the activity log and the employee's training history, and can only remove or pause authorization. Nothing can mark someone as having passed.
 
 All of this is enforced in the database (`supabase/migrations/20261205000200_certifications.sql`). The certification tables are closed to the browser. Employees and the administrator go through functions that check who's calling, grade on the server, and never send answer keys to employees. `supabase/tests/cert_test.sql` checks the rules (88 checks).
+
+### Furniture Care Protection
+
+The Bedroom certification includes five protection plan lessons (why it matters; fabric, microfiber, A&P leather and vinyl; wood; outdoor; plan rules), each with a 10-question check, and a 20-question **Furniture Care Protection exam** of customer scenarios that passes at 85%. Everything comes from the Furniture Care Protection brochure. The brochure doesn't give plan length, pricing, claim steps or the full exclusion list, so the lessons send employees to the complete plan (a copy is kept in the store) instead of guessing. Situations a list doesn't name are taught as "check the plan", never as covered or not covered.
 
 ### Editing training content
 

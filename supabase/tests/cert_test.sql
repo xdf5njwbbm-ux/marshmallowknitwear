@@ -64,12 +64,15 @@ select id as b_l2 from public.cert_lessons where key = 'bedroom.panel-sleigh' \g
 select id as b_c1 from public.cert_assessments where key = 'bedroom.frames.check' \gset
 select id as b_ident from public.cert_assessments where key = 'bedroom.identification' \gset
 select id as b_fin from public.cert_assessments where key = 'bedroom.final' \gset
-select id as b_protect from public.cert_lessons where key = 'bedroom.protection' \gset
 
 -- ---------------------------------------------------------------- content
-select tests.ok('bedroom content loaded: 14 lessons, 1 waiting on store content',
-  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 14
-  and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 1);
+select tests.ok('bedroom content loaded: 18 lessons, none waiting on store content',
+  (select count(*) from public.cert_lessons where category_id = 'bedroom' and not retired) = 18
+  and (select count(*) from public.cert_lessons where category_id = 'bedroom' and content_status = 'awaiting_content') = 0);
+select tests.ok('bedroom has five protection plan lessons and a 20-question protection plan exam',
+  (select count(*) from public.cert_lessons where key like 'bedroom.protection%' and not retired and content_status = 'published') = 5
+  and (select public.cert_bank_size(id) >= 20 and question_count = 20 and pass_percent = 85 and kind = 'protection_plan'
+         from public.cert_assessments where key = 'bedroom.protection-exam'));
 select tests.ok('every published bedroom lesson has a knowledge check with enough questions',
   not exists (select 1 from public.cert_lessons l
                where l.category_id = 'bedroom' and l.content_status = 'published' and not l.retired
@@ -286,18 +289,45 @@ select tests.ok('earlier certifications stay in the history',
 select tests.ok('the retraining is recorded in the history',
   exists (select 1 from jsonb_array_elements(tests.my('testcat') -> 'history') h where h ->> 'event' = 'retraining_required'));
 
--- Bedroom: content waiting on the store blocks the final exam and certification, not the rest
+-- Bedroom
 select public.cert_complete_lesson(:'b_l1');
 select tests.ok('a bedroom knowledge check draws 10 questions with 4 shuffled options each',
   jsonb_array_length(public.cert_start_attempt(:'b_c1') -> 'questions') = 10
   and (select bool_and(jsonb_array_length(q -> 'options') = 4)
          from jsonb_array_elements(public.cert_start_attempt(:'b_c1') -> 'questions') q));
+select tests.ok('nothing in bedroom waits on store content',
+  (tests.my('bedroom') -> 'blockers')::text not like '%Waiting on store content%');
+rollback;
+
+-- ---------------------------------------------------------------- content waiting on the store
+-- A throwaway category with one lesson still waiting on store content: it blocks that lesson, the final exam
+-- and certification, not the rest.
+begin;
+insert into public.cert_categories (id, name, sort_order, published) values ('testwait', 'Waiting category', 98, true);
+insert into public.cert_lessons (key, category_id, title, body, sort_order, content_status, awaiting_note) values
+  ('w.l1', 'testwait', 'Ready lesson', 'Body', 10, 'published', null),
+  ('w.l2', 'testwait', 'Presenting the protection plan', '', 20, 'awaiting_content', 'Needs the store''s protection plan details.');
+insert into public.cert_assessments
+  (key, category_id, lesson_id, kind, title, pass_percent, question_count, sort_order, draws_from_category) values
+  ('w.c1', 'testwait', (select id from public.cert_lessons where key = 'w.l1'), 'lesson_check', 'Ready check', 80, 1, 10, false),
+  ('w.fin', 'testwait', null, 'final', 'Waiting final', 90, 1, 1010, true);
+insert into public.cert_questions (key, assessment_id, prompt, options, correct_option, explanation)
+values ('w.c1.q1', (select id from public.cert_assessments where key = 'w.c1'), 'Question w1',
+        '[{"id":"a","text":"Right"},{"id":"b","text":"Wrong"}]', 'a', 'a is right');
+select id as w_l1 from public.cert_lessons where key = 'w.l1' \gset
+select id as w_l2 from public.cert_lessons where key = 'w.l2' \gset
+select id as w_c1 from public.cert_assessments where key = 'w.c1' \gset
+select id as w_fin from public.cert_assessments where key = 'w.fin' \gset
+set local role authenticated;
+select set_config('request.jwt.claims', :'emp_claims', true);
+select public.cert_complete_lesson(:'w_l1');
+select tests.take(:'w_c1', 'a');
 select tests.throws('a lesson waiting on store content cannot be completed',
-  format($$select public.cert_complete_lesson(%L)$$, :'b_protect'), 'P0001');
-select tests.throws('the bedroom final exam waits on store content',
-  format($$select public.cert_start_attempt(%L)$$, :'b_fin'), 'P0001');
+  format($$select public.cert_complete_lesson(%L)$$, :'w_l2'), 'P0001');
+select tests.throws('the final exam waits on store content',
+  format($$select public.cert_start_attempt(%L)$$, :'w_fin'), 'P0001');
 select tests.ok('the employee is told what store content is missing',
-  (tests.my('bedroom') -> 'blockers')::text like '%Waiting on store content%protection plan%');
+  (tests.my('testwait') -> 'blockers')::text like '%Waiting on store content%protection plan%');
 rollback;
 
 -- ---------------------------------------------------------------- history is append-only

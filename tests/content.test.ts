@@ -13,7 +13,7 @@ import bedroom from "../content/certifications/bedroom.mjs";
 
 test("bedroom content is well formed", () => {
   const { lessons, assessments, questions } = normalize(bedroom);
-  assert.equal(lessons.length, 14);
+  assert.equal(lessons.length, 18);
   assert.ok(questions.length >= 100, `only ${questions.length} questions`);
   assert.equal(assessments.filter((a: { kind: string }) => a.kind === "final").length, 1);
 });
@@ -33,6 +33,33 @@ test("bedroom covers every topic in the certification spec", () => {
 
   const kinds = new Set(bedroom.assessments.map((a: { kind: string }) => a.kind));
   for (const kind of ["identification", "materials", "scenario", "final"]) assert.ok(kinds.has(kind), `missing ${kind}`);
+});
+
+test("bedroom includes the full Furniture Care Protection training", () => {
+  const { lessons, assessments, questions } = normalize(bedroom);
+  const protection = lessons.filter((l: { key: string }) => l.key.startsWith("bedroom.protection"));
+  assert.equal(protection.length, 5, "five protection plan lessons");
+  for (const l of protection as { key: string; content_status: string; body: string }[]) {
+    assert.equal(l.content_status, "published", `${l.key} is published`);
+  }
+  assert.equal(lessons.filter((l: { content_status: string }) => l.content_status !== "published").length, 0, "nothing waits on store content");
+  const exam = assessments.find((a: { key: string }) => a.key === "bedroom.protection-exam");
+  assert.ok(exam, "protection plan exam exists");
+  assert.equal(exam.kind, "protection_plan");
+  assert.equal(exam.question_count, 20);
+  assert.equal(questions.filter((q: { assessment_key: string }) => q.assessment_key === "bedroom.protection-exam").length, 20);
+  // The brochure covers fabric, wood and outdoor lists plus the plan's limits; every one must be taught.
+  const text = protection.map((l: { body: string }) => l.body).join("\n");
+  for (const phrase of [
+    "not offered on all plans", "single incident", "Additional exclusions apply", "available for review",
+    "only one incident per furniture piece", "manufacturer's warranty", "in lieu of", "excluding accumulation",
+    "topcoat", "perspiration, body oil and hair oil", "glass tabletops", "umbrella mechanism", "welds",
+    "suntan oil and lotion", "bleach and caustic solutions", "ink, markers and dye", "fading from sun exposure",
+    "failure of assembled joints", "solid wood or veneer", "top-grain leather in seating areas", "non-seating areas",
+    "denim jeans or newspaper", "wax crayon", "facial cosmetics", "household pet damage",
+  ]) {
+    assert.ok(text.toLowerCase().includes(phrase.toLowerCase()), `protection lessons should teach: ${phrase}`);
+  }
 });
 
 test("pass marks match the certification policy", () => {
