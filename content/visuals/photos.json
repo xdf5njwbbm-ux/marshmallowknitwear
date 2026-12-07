@@ -190,5 +190,429 @@
     "item": "607-C9001B",
     "store": "https://millyhomefurniture.com/summer-house-bench-ready-to-assemble/",
     "library": null
+  },
+  "sofa-stationary": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10736/30103-38-ANGLE-SW-P1-KO__22147.1793924666.jpg?c=1",
+    "name": "Adlai Sofa",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-30103",
+    "store": "https://millyhomefurniture.com/adlai-sofa-loveseat/",
+    "library": "/library/sofas-loveseats/adlai-sofa-loveseat"
+  },
+  "sofa-nailhead": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2324/10705/28105-38-ANGLE-SW-P1-KO__51768.1793924643.jpg?c=1",
+    "name": "Allmaxx Sofa",
+    "brand": "Benchcraft",
+    "item": "FS-28105",
+    "store": "https://millyhomefurniture.com/allmaxx-sofa-loveseat/",
+    "library": "/library/sofas-loveseats/allmaxx-sofa-loveseat"
+  },
+  "sofa-loveseat-set": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2324/10706/28105-38-SET-10X8-CROP__70880.1793924644.jpg?c=1",
+    "name": "Allmaxx Sofa & Loveseat",
+    "brand": "Benchcraft",
+    "item": "FS-28105",
+    "store": "https://millyhomefurniture.com/allmaxx-sofa-loveseat/",
+    "library": "/library/sofas-loveseats/allmaxx-sofa-loveseat"
+  },
+  "sofa-tufted": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2340/10765/33003-38-ANGLE-SW-P1-KO__73844.1793924701.jpg?c=1",
+    "name": "Maxon Place Sofa",
+    "brand": "Benchcraft",
+    "item": "FS-33003",
+    "store": "https://millyhomefurniture.com/maxon-place-sofa/",
+    "library": "/library/sofas-loveseats/maxon-place-sofa"
+  },
+  "sofa-chaise": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2407/11065/67204-18-ANGLE-SW-P1-KO__49015.1793924985.jpg?c=1",
+    "name": "Amity Bay Sofa Chaise",
+    "brand": "Benchcraft",
+    "item": "FS-67204",
+    "store": "https://millyhomefurniture.com/amity-bay-sofa-chaise/",
+    "library": "/library/sofas-loveseats/amity-bay-sofa-chaise"
+  },
+  "chair-chaise": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5960/28045/6014pb-11pc_large__71890.1796426085.jpg?c=1",
+    "name": "Angelo Power Chair/Chaise (Oslo Pebble Leather)",
+    "brand": "Liberty Furniture",
+    "item": "6014PB-11PC",
+    "store": "https://millyhomefurniture.com/angelo-power-chair-chaise-oslo-pebble-leather/",
+    "library": "/library/accent-chairs/angelo-power-chair-chaise"
+  },
+  "sofa-incliner": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/8404/41075/6021to-uph-sorec_large__56557.1796491180.jpg?c=1",
+    "name": "Baker Sofa & Recliner (Aline Toast Leather)",
+    "brand": "Liberty Furniture",
+    "item": "6021TO-UPH-SOREC",
+    "store": "https://millyhomefurniture.com/baker-sofa-recliner-aline-toast-leather/",
+    "library": "/library/sofas-loveseats/baker-sofa-recliner-leather"
+  },
+  "recl-sofa-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2325/10713/28201-88-ANGLE-CLSD-SW-P1-KO__33138.1793924648.jpg?c=1",
+    "name": "Alphons Reclining Sofa (closed)",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-28201",
+    "store": "https://millyhomefurniture.com/alphons-reclining-sofa-reclining-loveseat/",
+    "library": "/library/sofas-loveseats/alphons-reclining-sofa-loveseat"
+  },
+  "recl-sofa-open": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2325/10714/28201-88-ANGLE-OPEN-SW-P1-KO__33700.1793924648.jpg?c=1",
+    "name": "Alphons Reclining Sofa (reclined)",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-28201",
+    "store": "https://millyhomefurniture.com/alphons-reclining-sofa-reclining-loveseat/",
+    "library": "/library/sofas-loveseats/alphons-reclining-sofa-loveseat"
+  },
+  "power-sofa-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2433/11157/90503-15-ANGLE-CLSD-SW-P1-KO__66678.1793925129.jpg?c=1",
+    "name": "Biscoe Power Reclining Sofa (closed)",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-90503",
+    "store": "https://millyhomefurniture.com/biscoe-power-reclining-sofa-with-adjustable-headrest-power-reclining-loveseat-con-adjustable-headrest/",
+    "library": "/library/sofas-loveseats/biscoe-power-reclining-sofa-loveseat"
+  },
+  "power-sofa-open": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2433/11158/90503-15-ANGLE-OPEN-SW-P1-KO__56545.1793925129.jpg?c=1",
+    "name": "Biscoe Power Reclining Sofa (reclined)",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-90503",
+    "store": "https://millyhomefurniture.com/biscoe-power-reclining-sofa-with-adjustable-headrest-power-reclining-loveseat-con-adjustable-headrest/",
+    "library": "/library/sofas-loveseats/biscoe-power-reclining-sofa-loveseat"
+  },
+  "power-set-console": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/4213/18296/36603-15-ANGLE-CLSD-SW__50242.1794344698.jpg?c=1",
+    "name": "Fyne-Dyme Power Reclining Sofa and Console Loveseat",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-36603",
+    "store": "https://millyhomefurniture.com/fyne-dyme-power-reclining-sofa-with-adjustable-headrest-power-reclining-loveseat-console-adjustable-headrest/",
+    "library": null
+  },
+  "recliner-power-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2247/10353/U25502-13-ANGLE-CLSD-SW-P1-KO__54213.1793922114.jpg?c=1",
+    "name": "Alessandro Power Recliner (closed)",
+    "brand": "Signature Design by Ashley",
+    "item": "U2550213",
+    "store": "https://millyhomefurniture.com/alessandro-pwr-recliner-adj-headrest/",
+    "library": "/library/recliners/alessandro-power-recliner"
+  },
+  "recliner-power-open": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2247/10355/U25502-13-ANGLE-OPEN-SW-P1-KO__75628.1793922115.jpg?c=1",
+    "name": "Alessandro Power Recliner (reclined)",
+    "brand": "Signature Design by Ashley",
+    "item": "U2550213",
+    "store": "https://millyhomefurniture.com/alessandro-pwr-recliner-adj-headrest/",
+    "library": "/library/recliners/alessandro-power-recliner"
+  },
+  "recliner-wide": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2207/10123/93605-82-ANGLE-CLSD-SW-P1-KO__64077.1793922010.jpg?c=1",
+    "name": "Acklen Place Wide Seat Power Recliner",
+    "brand": "Signature Design by Ashley",
+    "item": "9360582",
+    "store": "https://millyhomefurniture.com/acklen-place-wide-seat-power-recliner/",
+    "library": "/library/recliners/acklen-place-wide-seat-power-recliner"
+  },
+  "recliner-rocker": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2218/10189/28105-25-ANGLE-CLSD-SW-P1-KO__46924.1793922039.jpg?c=1",
+    "name": "Allmaxx Rocker Recliner",
+    "brand": "Benchcraft",
+    "item": "2810525",
+    "store": "https://millyhomefurniture.com/allmaxx-rocker-recliner/",
+    "library": "/library/recliners/allmaxx-rocker-recliner"
+  },
+  "recliner-swivel-glider": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5518/26209/610433P_04x900__43655.1794431894.jpg?c=1",
+    "name": "Adler Power Swivel Glider Recliner",
+    "brand": null,
+    "item": "FS-610433PG",
+    "store": "https://millyhomefurniture.com/adler-upholstered-power-swivel-glider-recliner/",
+    "library": "/library/recliners/adler-power-swivel-glider-recliner"
+  },
+  "lift-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2186/10004/17902-12-ANGLE-CLSD-SW-P1-KO__54499.1793921952.jpg?c=1",
+    "name": "Aureta Power Lift Recliner (seated)",
+    "brand": "Signature Design by Ashley",
+    "item": "1790212",
+    "store": "https://millyhomefurniture.com/aureta-power-lift-recliner/",
+    "library": "/library/recliners/aureta-power-lift-recliner"
+  },
+  "lift-up": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2186/10008/17902-12-ANGLE-UP-SW-P1-KO__28478.1793921955.jpg?c=1",
+    "name": "Aureta Power Lift Recliner (lifted)",
+    "brand": "Signature Design by Ashley",
+    "item": "1790212",
+    "store": "https://millyhomefurniture.com/aureta-power-lift-recliner/",
+    "library": "/library/recliners/aureta-power-lift-recliner"
+  },
+  "lift-massage": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5647/27030/12103-12-ANGLE-CLSD-SW-P1-KO__12475.1795993187.jpg?c=1",
+    "name": "4Z Peaceful Pause Power Lift Recliner with Heat and Massage",
+    "brand": "Signature Design by Ashley",
+    "item": "PC1210312",
+    "store": "https://millyhomefurniture.com/4z-peaceful-pause-power-lift-recliner-with-heat-and-massage/",
+    "library": "/library/recliners/peaceful-pause-power-lift-recliner"
+  },
+  "massage-chair": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5642/26939/SmartChair_Black_Angle_sm_an7cut__22013.1795992116.jpg?c=1",
+    "name": "Infinity Smart Chair Pro Massage Chair",
+    "brand": "Infinity",
+    "item": "INF-SMART-CHAIR-PRO",
+    "store": "https://millyhomefurniture.com/infinity-smart-chair-pro-massage-chair/",
+    "library": "/library/recliners/infinity-smart-chair-pro"
+  },
+  "sect-two-chaise": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2444/11188/95302-16-03-SW-P1-KO__37589.1793925237.jpg?c=1",
+    "name": "Albar Place Sectional",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-95302",
+    "store": "https://millyhomefurniture.com/albar-place-sectional/",
+    "library": "/library/sectionals/albar-place-sectional"
+  },
+  "sect-chaise": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2327/10722/28620-16-34-67-SW-P1-KO__19985.1793924654.jpg?c=1",
+    "name": "Ambee Sectional",
+    "brand": "Benchcraft",
+    "item": "FS-28620",
+    "store": "https://millyhomefurniture.com/ambee-sectional/",
+    "library": "/library/sectionals/ambee-sectional"
+  },
+  "sect-deep": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2301/10614/19604-66-77-67-SW-P1-KO__90101.1793924537.jpg?c=1",
+    "name": "Rawcliffe Sectional",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-19604",
+    "store": "https://millyhomefurniture.com/rawcliffe-sectional/",
+    "library": "/library/sectionals/rawcliffe-sectional"
+  },
+  "sect-modular": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2302/10619/20305-64-65-SW-P1-KO__40055.1793924541.jpg?c=1",
+    "name": "Aslan Court Modular Sectional",
+    "brand": "Benchcraft",
+    "item": "FS-20305",
+    "store": "https://millyhomefurniture.com/aslan-court-sectional/",
+    "library": "/library/sectionals/aslan-court-sectional"
+  },
+  "sect-power": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2441/11174/93605-58-57-31-77-46-97-SW-P1-KO__43712.1793925218.jpg?c=1",
+    "name": "Acklen Place Power Reclining Sectional",
+    "brand": "Signature Design by Ashley",
+    "item": "FS-93605",
+    "store": "https://millyhomefurniture.com/acklen-place-sectional/",
+    "library": "/library/sectionals/acklen-place-power-reclining-sectional"
+  },
+  "sect-l-reclining": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2945/14025/U12000-58-31-77-46-62-SW-P1-KO__62479.1794168193.jpg?c=1",
+    "name": "Bleckley Power Reclining Sectional (Anchor)",
+    "brand": null,
+    "item": "FS-PCU12000",
+    "store": "https://millyhomefurniture.com/bleckley-power-reclining-sectional-in-anchor/",
+    "library": "/library/sectionals/bleckley-power-reclining-sectional"
+  },
+  "sect-sleeper": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2922/13932/U3822-BEIGE-BROWN-RSC-NEW-1__97163.1794164865.jpg?c=1",
+    "name": "Reclining Sectional with Pull-Out Sleeper and Storage Chaise",
+    "brand": null,
+    "item": "MH-77006",
+    "store": "https://millyhomefurniture.com/beige-and-brown-reclining-sectional-with-pull-out-sleeper-and-storage-chaise/",
+    "library": "/library/sectionals/reclining-sleeper-sectional-storage-chaise"
+  },
+  "chair-wood-frame": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2469/11294/A3000694-ANGLE-SW-P1-KO__42646.1793927465.jpg?c=1",
+    "name": "Adlanlock Accent Chair",
+    "brand": "Signature Design by Ashley",
+    "item": "A3000694",
+    "store": "https://millyhomefurniture.com/adlanlock-accent-chair/",
+    "library": "/library/accent-chairs/adlanlock-accent-chair"
+  },
+  "chair-oversized": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5236/23976/511236_02x900__42911.1794423997.jpg?c=1",
+    "name": "Amador Chenille Track Arm Accent Chair",
+    "brand": null,
+    "item": "FS-511236G",
+    "store": "https://millyhomefurniture.com/amador-chenille-upholstered-track-arm-accent-chair/",
+    "library": "/library/accent-chairs/amador-chenille-accent-chair"
+  },
+  "chair-swivel": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2541/11672/33003-21-SW-P1-KO__92069.1793927652.jpg?c=1",
+    "name": "Maxon Place Oversized Swivel Accent Chair",
+    "brand": "Benchcraft",
+    "item": "3300321",
+    "store": "https://millyhomefurniture.com/maxon-place-oversized-swivel-accent-chair/",
+    "library": "/library/accent-chairs/maxon-place-swivel-accent-chair"
+  },
+  "ottoman-oversized": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2668/12243/95302-08-ANGLE-SW-P1-KO__94331.1793927944.jpg?c=1",
+    "name": "Albar Place Oversized Accent Ottoman",
+    "brand": "Signature Design by Ashley",
+    "item": "9530208",
+    "store": "https://millyhomefurniture.com/albar-place-oversized-accent-ottoman/",
+    "library": "/library/accent-chairs/albar-place-oversized-accent-ottoman"
+  },
+  "ottoman-storage-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2612/12004/20502-11-ANGLE-CLSD-SW-P1-KO__80997.1793927821.jpg?c=1",
+    "name": "Calnita Storage Ottoman (closed)",
+    "brand": "Benchcraft",
+    "item": "2050211",
+    "store": "https://millyhomefurniture.com/calnita-ottoman-with-storage/",
+    "library": "/library/accent-chairs/calnita-storage-ottoman"
+  },
+  "ottoman-storage-open": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2612/12006/20502-11-ANGLE-OPEN-SW-P1-KO__52166.1793927821.jpg?c=1",
+    "name": "Calnita Storage Ottoman (open)",
+    "brand": "Benchcraft",
+    "item": "2050211",
+    "store": "https://millyhomefurniture.com/calnita-ottoman-with-storage/",
+    "library": "/library/accent-chairs/calnita-storage-ottoman"
+  },
+  "ottoman-tray": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6709/32575/857-ot1011_large__51162.1796427195.jpg?c=1",
+    "name": "Willow Crest Tray Table Upholstered Ottoman",
+    "brand": "Liberty Furniture",
+    "item": "857-OT1011",
+    "store": "https://millyhomefurniture.com/willow-crest-tray-table-upholstered-ottoman/",
+    "library": null
+  },
+  "coffee-oval": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6277/29996/674-ot1011_large__15971.1796427077.jpg?c=1",
+    "name": "Affinity Oval Cocktail Table",
+    "brand": "Liberty Furniture",
+    "item": "674-OT1011",
+    "store": "https://millyhomefurniture.com/affinity-oval-cocktail-table/",
+    "library": "/library/tables-tv/affinity-oval-cocktail-table"
+  },
+  "coffee-lift-closed": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/334/794/T444-9-SW-P1-KO__60834.1793557605.jpg?c=1",
+    "name": "Johurst Lift-Top Coffee Table (closed)",
+    "brand": "Signature Design by Ashley",
+    "item": "T444-9",
+    "store": "https://millyhomefurniture.com/johurst-coffee-table-with-lift-top/",
+    "library": "/library/tables-tv/johurst-lift-top-coffee-table"
+  },
+  "coffee-lift-open": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/334/798/T444-9-OPEN-SW-P1-KO__79495.1793557605.jpg?c=1",
+    "name": "Johurst Lift-Top Coffee Table (lifted)",
+    "brand": "Signature Design by Ashley",
+    "item": "T444-9",
+    "store": "https://millyhomefurniture.com/johurst-coffee-table-with-lift-top/",
+    "library": "/library/tables-tv/johurst-lift-top-coffee-table"
+  },
+  "table-set": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/194/455/4226SET__43820.1793383487.jpg?c=1",
+    "name": "Adea Coffee Table Set (Black)",
+    "brand": null,
+    "item": "FS-33147",
+    "store": "https://millyhomefurniture.com/adea-coffee-table-set-black-coffee-table-2-end-tables/",
+    "library": "/library/tables-tv/adea-coffee-table-set"
+  },
+  "bunching-together": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/386/1207/A4000711-NESTED-SW-P1-KO__51017.1793557739.jpg?c=1",
+    "name": "Abeford Accent Coffee Tables (grouped)",
+    "brand": "Signature Design by Ashley",
+    "item": "A4000711",
+    "store": "https://millyhomefurniture.com/abeford-accent-coffee-table-set-of-2/",
+    "library": "/library/tables-tv/abeford-accent-coffee-table-set"
+  },
+  "bunching-apart": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/386/1205/A4000711-OUT-SW-P1-KO__77339.1793557739.jpg?c=1",
+    "name": "Abeford Accent Coffee Tables (apart)",
+    "brand": "Signature Design by Ashley",
+    "item": "A4000711",
+    "store": "https://millyhomefurniture.com/abeford-accent-coffee-table-set-of-2/",
+    "library": "/library/tables-tv/abeford-accent-coffee-table-set"
+  },
+  "end-round": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6750/32825/796b-ot1021_large__32379.1796427227.jpg?c=1",
+    "name": "Ventura Boulevard Round End Table",
+    "brand": "Liberty Furniture",
+    "item": "796B-OT1021",
+    "store": "https://millyhomefurniture.com/ventura-boulevard-round-end-table/",
+    "library": null
+  },
+  "chairside-square": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6305/30165/674-ot1021_large__38618.1796427085.jpg?c=1",
+    "name": "Affinity Chairside Table",
+    "brand": "Liberty Furniture",
+    "item": "674-OT1021",
+    "store": "https://millyhomefurniture.com/affinity-chairside-table/",
+    "library": "/library/tables-tv/affinity-chairside-table"
+  },
+  "chairside-narrow": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6752/32829/762-ot1022_large__50816.1796427229.jpg?c=1",
+    "name": "Turnberry Park Chairside Table",
+    "brand": "Liberty Furniture",
+    "item": "762-OT1022",
+    "store": "https://millyhomefurniture.com/turnberry-park-chairside-table/",
+    "library": null
+  },
+  "sofa-table": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6755/32839/762-ot1030_large__47884.1796427234.jpg?c=1",
+    "name": "Turnberry Park Sofa Table",
+    "brand": "Liberty Furniture",
+    "item": "762-OT1030",
+    "store": "https://millyhomefurniture.com/turnberry-park-sofa-table/",
+    "library": null
+  },
+  "hall-console": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6206/29510/297-at7436_large__99547.1796426143.jpg?c=1",
+    "name": "Paradise Valley Hall Console Table",
+    "brand": "Liberty Furniture",
+    "item": "297-AT7436",
+    "store": "https://millyhomefurniture.com/paradise-valley-hall-console-table/",
+    "library": null
+  },
+  "accent-table": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6198/29449/2030-at2126_large__71397.1796426141.jpg?c=1",
+    "name": "East End 1 Shelf Accent Table",
+    "brand": "Liberty Furniture",
+    "item": "2030-AT2126",
+    "store": "https://millyhomefurniture.com/east-end-1-shelf-accent-table/",
+    "library": null
+  },
+  "tv-console": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5912/27874/417-tv66_large__97738.1796426078.jpg?c=1",
+    "name": "Allyson Park 66 Inch TV Console",
+    "brand": "Liberty Furniture",
+    "item": "417-TV66",
+    "store": "https://millyhomefurniture.com/allyson-park-66-inch-tv-console/",
+    "library": "/library/tables-tv/allyson-park-66-tv-console"
+  },
+  "tv-console-traditional": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5792/27591/512-tv74_large__86954.1796426062.jpg?c=1",
+    "name": "Arden Road 74 Inch TV Console",
+    "brand": "Liberty Furniture",
+    "item": "512-TV74",
+    "store": "https://millyhomefurniture.com/arden-road-74-inch-tv-console/",
+    "library": "/library/tables-tv/arden-road-74-tv-console"
+  },
+  "entertainment-wall": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5994/28178/417-ent-ecp_large__78771.1796426091.jpg?c=1",
+    "name": "Allyson Park Entertainment Center with Piers",
+    "brand": "Liberty Furniture",
+    "item": "417-ENT-ECP",
+    "store": "https://millyhomefurniture.com/allyson-park-entertainment-center-with-piers/",
+    "library": "/library/tables-tv/allyson-park-entertainment-center"
+  },
+  "fireplace-console": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/8371/40924/fire-box-791w-79-ftsd_large__79771.1796491172.jpg?c=1",
+    "name": "Fireplace TV Console 791W, 79 Inch",
+    "brand": null,
+    "item": "FIRE-BOX-791W-79-FTSD",
+    "store": "https://millyhomefurniture.com/fireplace-tv-consoles-791w-79-inch-console-with-driftwood-fire-ftsd/",
+    "library": null
+  },
+  "etagere": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6756/32848/762-ot201_large__24555.1796427239.jpg?c=1",
+    "name": "Turnberry Park Etagere",
+    "brand": "Liberty Furniture",
+    "item": "762-OT201",
+    "store": "https://millyhomefurniture.com/turnberry-park-etagere/",
+    "library": null
+  },
+  "bookcase": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/8500/41620/273-ho3072-rta_large__13532.1796491224.jpg?c=1",
+    "name": "Brayton Manor Jr Executive 72 Inch Bookcase (Ready to Assemble)",
+    "brand": "Liberty Furniture",
+    "item": "273-HO3072-RTA",
+    "store": "https://millyhomefurniture.com/brayton-manor-jr-executive-72-inch-bookcase-ready-to-assemble/",
+    "library": "/library/home-office/brayton-manor-72-inch-bookcase"
   }
 }

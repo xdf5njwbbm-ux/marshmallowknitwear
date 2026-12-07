@@ -86,8 +86,13 @@ select tests.ok('retired Ashley quizzes are out of the certification',
   and not exists (select 1 from public.cert_questions q join public.cert_assessments a on a.id = q.assessment_id
                    where a.key in ('bedroom.brands.check', 'bedroom.brand-exam') and q.active));
 select tests.ok('bedroom final exam can draw its 25 questions', public.cert_bank_size(:'b_fin') >= 25);
-select tests.ok('bedroom and Furniture Care Protection are published so far',
-  (select array_agg(id order by sort_order) from public.cert_categories where published and id <> 'testcat') = array['bedroom', 'furniture_care']);
+select tests.ok('bedroom, Furniture Care Protection and living room are published so far',
+  (select array_agg(id order by sort_order) from public.cert_categories where published and id <> 'testcat') = array['bedroom', 'furniture_care', 'living_room']);
+select tests.ok('living room content loaded: six lessons, each with a knowledge check',
+  (select count(*) from public.cert_lessons where category_id = 'living_room' and not retired and content_status = 'published') = 6
+  and (select count(*) from public.cert_assessments where category_id = 'living_room' and kind = 'lesson_check' and not retired) = 6);
+select tests.ok('living room final exam can draw its 25 questions',
+  public.cert_bank_size((select id from public.cert_assessments where key = 'living.final')) >= 25);
 select tests.throws('a question''s correct answer must be one of its options',
   $$insert into public.cert_questions (key, assessment_id, prompt, options, correct_option)
     values ('t.bad', (select id from public.cert_assessments where key = 't.id'), 'Bad question',
@@ -155,7 +160,7 @@ select tests.ok('a new employee is locked everywhere and authorized nowhere',
      from jsonb_array_elements(public.cert_my_overview()) x));
 select tests.ok('unpublished categories explain why they are locked',
   (select x -> 'blockers' ->> 0 from jsonb_array_elements(public.cert_my_overview()) x
-    where x -> 'category' ->> 'id' = 'living_room') like '%hasn''t been published%');
+    where x -> 'category' ->> 'id' = 'dining_room') like '%hasn''t been published%');
 
 -- Prerequisites
 select tests.throws('lesson two cannot be completed before lesson one', format($$select public.cert_complete_lesson(%L)$$, :'l2'), 'P0001');
