@@ -28,6 +28,7 @@ const Certifications = lazy(() => import("./pages/admin/Certifications"));
 const EmployeeCertifications = lazy(() => import("./pages/admin/EmployeeCertifications"));
 const AttemptReview = lazy(() => import("./pages/admin/AttemptReview"));
 const AdminOnboarding = lazy(() => import("./pages/admin/Onboarding"));
+const Translations = lazy(() => import("./pages/admin/Translations"));
 const OnboardingLayout = lazy(() => import("./pages/onboarding/OnboardingLayout"));
 const Welcome = lazy(() => import("./pages/onboarding/Welcome"));
 const AboutYou = lazy(() => import("./pages/onboarding/AboutYou"));
@@ -96,6 +97,7 @@ export default function App() {
                 <Route path="/admin/invitations" element={<Invitations />} />
                 <Route path="/admin/activity" element={<Activity />} />
                 <Route path="/admin/certifications" element={<Certifications />} />
+                <Route path="/admin/translations" element={<Translations />} />
                 <Route path="/admin/employees/:id/certifications" element={<EmployeeCertifications />} />
                 <Route path="/admin/attempts/:id" element={<AttemptReview />} />
                 <Route path="/admin/lessons/:lessonId" element={<Lesson />} />

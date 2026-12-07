@@ -3,7 +3,13 @@ import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../lib/supabase";
 import { apply, getLanguage, PENDING, useLanguage, type Language } from "./index";
 
-type LanguageControl = { language: Language; changing: boolean; setLanguage: (lang: Language) => Promise<void> };
+type LanguageControl = {
+  language: Language;
+  changing: boolean;
+  setLanguage: (lang: Language) => Promise<void>;
+  /** Goes up when the account's saved language catches up with the screen, so pages reload their data. */
+  revision: number;
+};
 const LanguageContext = createContext<LanguageControl | null>(null);
 
 /**
@@ -15,6 +21,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const { profile } = useAuth();
   const language = useLanguage();
   const [changing, setChanging] = useState(false);
+  const [revision, setRevision] = useState(0);
   const synced = useRef<string | null>(null);
 
   useEffect(() => {
@@ -33,8 +40,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       pending = false;
     }
     if (pending && saved !== getLanguage()) {
-      // Picked on the sign-in page: keep it and save it to the account.
-      void supabase.rpc("set_my_language", { p_language: getLanguage() });
+      // Picked on the sign-in page: keep it and save it to the account, then reload the pages so lessons and
+      // quizzes (translated by the server for the account's language) arrive in it.
+      const lang = getLanguage();
+      setChanging(true);
+      void (async () => {
+        await supabase.rpc("set_my_language", { p_language: lang });
+        setChanging(false);
+        setRevision((r) => r + 1);
+      })();
     } else if (saved !== getLanguage()) {
       apply(saved);
     }
@@ -60,7 +74,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     [profile],
   );
 
-  const value = useMemo(() => ({ language, changing, setLanguage }), [language, changing, setLanguage]);
+  const value = useMemo(() => ({ language, changing, setLanguage, revision }), [language, changing, setLanguage, revision]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
@@ -72,7 +86,7 @@ export function useLanguageControl(): LanguageControl {
 
 /** Re-mounts the pages when the language changes, so everything (including server content) reloads in it. */
 export function LanguageScope({ children }: { children: ReactNode }) {
-  const language = useLanguage();
-  return <Fragment key={language}>{children}</Fragment>;
+  const { language, revision } = useLanguageControl();
+  return <Fragment key={`${language}-${revision}`}>{children}</Fragment>;
 }
 

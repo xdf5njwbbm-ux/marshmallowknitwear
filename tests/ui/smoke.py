@@ -85,9 +85,24 @@ CATS = [("bedroom", "Bedroom Furniture", True), ("living_room", "Living Room Fur
         ("home_office", "Home Office and Occasional Furniture", False)]
 cert = {"done": {0}, "passed": {0}, "answers": {}, "attempts": []}
 
+# Spanish, as the database serves it to a reader whose profile says Español (see 20261207231136_bilingual.sql).
+ES = json.loads(subprocess.check_output(
+    ["node", "--input-type=module", "-e",
+     "import b from './content/translations/es/bedroom.mjs';"
+     "import c from './content/translations/es/categories.mjs';"
+     "console.log(JSON.stringify({...b, categories: c}))"], cwd=ROOT))
+LANG: dict[str, str] = {}  # each person's saved language (profiles.language)
+reader = {"lang": "en"}  # the language of whoever made the current request
+
+
+def es_markers(prompt):
+    return "".join(re.findall(r"\s*\[\[(?:photo|diagram):[a-z0-9-]+\]\]", prompt))
+
 
 def cat_info(cid):
     name, pub = next((n, p) for c, n, p in CATS if c == cid)
+    if reader["lang"] == "es":
+        name = ES["categories"][cid]["name"]
     return {"id": cid, "name": name, "description": f"{name} description.", "published": pub, "sort_order": 1,
             "cycle": 1, "cycle_started_at": iso(now - timedelta(days=5)), "cycle_reason": None}
 
@@ -166,10 +181,13 @@ def cert_rpc(name, body, route):
         items = lesson_items()
         item, l = items[i], B_LESSONS[i]
         admin = caller(route) == ADMIN["id"]
+        if reader["lang"] == "es":
+            l = {**l, **{k: ES["lessons"][l["key"]][k] for k in ("title", "summary", "topics", "body")}}
         return reply(route, {"lesson": {"id": item["id"], "title": l["title"], "summary": l["summary"], "minutes": l["minutes"],
                                         "topics": l["topics"], "content_status": l["content_status"], "awaiting_note": l["awaiting_note"],
-                                        "body": l["body"] if admin or item["state"] in ("available", "completed") else None},
-                             "category": {"id": "bedroom", "name": "Bedroom Furniture"},
+                                        "body": l["body"] if admin or item["state"] in ("available", "completed") else None,
+                                        "translation": "ok" if reader["lang"] == "es" else None},
+                             "category": {"id": "bedroom", "name": cat_info("bedroom")["name"]},
                              "state": "preview" if admin else item["state"], "completed_at": item["completed_at"],
                              "assigned_reason": item["assigned_reason"], "check": item["check"], "position": i + 1, "total": 14,
                              "prev_id": f"l-{i - 1}" if i else None, "next_id": f"l-{i + 1}" if i < 13 else None, "preview": admin})
@@ -181,10 +199,17 @@ def cert_rpc(name, body, route):
         qs = QUESTIONS[B_CHECKS[B_LESSONS[i]["key"]]["key"]][:10]
         cert["current"] = {"i": i, "qs": qs}
         return reply(route, {"attempt_id": f"att-{i}", "started_at": iso(now), "submitted_at": None,
-                             "assessment": {"id": f"c-{i}", "kind": "lesson_check", "title": B_CHECKS[B_LESSONS[i]["key"]]["title"],
+                             "assessment": {"id": f"c-{i}", "kind": "lesson_check",
+                                            "title": B_CHECKS[B_LESSONS[i]["key"]]["title"] if reader["lang"] == "en" else
+                                            ES["lessons"][B_LESSONS[i]["key"]]["title"] + ": evaluación de conocimientos",
                                             "description": "", "pass_percent": 80, "question_count": 10, "category_id": "bedroom",
                                             "lesson_id": f"l-{i}"},
-                             "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"]} for q in qs],
+                             "questions": [{"id": q["key"], "prompt": q["prompt"], "options": q["options"]} if reader["lang"] == "en" else
+                                           {"id": q["key"], "prompt": ES["questions"][q["key"]]["q"] + es_markers(q["prompt"]),
+                                            "options": [{"id": o["id"], "text": ES["questions"][q["key"]]["a"][ord(o["id"]) - 97]}
+                                                        for o in q["options"]]}
+                                           for q in qs],
+                             "translation": "ok" if reader["lang"] == "es" else None,
                              "answers": {}})
     if name == "cert_save_answer":
         cert["answers"][body["p_question"]] = body["p_option"]
@@ -383,6 +408,7 @@ def handle(route: Route):
     path = url.path
     if req.method == "OPTIONS":
         return reply(route, {})
+    reader["lang"] = LANG.get(caller(route) or "", "en")
     body = {}
     if req.post_data:
         try:
@@ -408,7 +434,14 @@ def handle(route: Route):
         person = next((p for p in PEOPLE.values() if p["id"] == sub), None)
         if req.method == "PATCH":
             return reply(route, [])
-        return reply(route, [person] if person else [])
+        return reply(route, [{**person, "language": LANG.get(sub, "en")}] if person else [])
+    if path == "/rest/v1/rpc/set_my_language":
+        LANG[caller(route)] = body["p_language"]
+        return reply(route, body["p_language"])
+    if path == "/rest/v1/rpc/admin_translation_gaps":
+        return reply(route, {"locale": "es", "checked": 24, "gaps": [
+            {"kind": "question", "key": "living.sofas.check.q2", "category_id": "living_room",
+             "label": "What arm style is straight and squared off, with a flat top?", "status": "out_of_date"}]})
     if path == "/rest/v1/rpc/admin_dashboard_stats":
         return reply(route, {"total_employees": 2, "active_employees": 1, "deactivated_employees": 1,
                              "signed_in_last_7_days": 1, "never_signed_in": 0, "pending_invitations": 1,
@@ -460,7 +493,27 @@ def handle(route: Route):
     return reply(route, {"message": "unmocked"}, 404)
 
 
+# A stand-in for the device voices (headless browsers have none): it "speaks" each sentence in a moment.
+SPEECH_STUB = """
+  window.__spoken = []; window.__utterances = [];
+  window.SpeechSynthesisUtterance = class { constructor(t) { Object.assign(this, { text: t, voice: null, lang: '',
+    rate: 1, volume: 1, pitch: 1, onend: null, onerror: null }); } };
+  const synth = { paused: false, speaking: false, timer: 0,
+    getVoices: () => [{ name: 'Ava (Premium)', lang: 'en-US', voiceURI: 'ava-premium', default: true, localService: true },
+                      { name: 'Paulina (Enhanced)', lang: 'es-MX', voiceURI: 'paulina', default: false, localService: true },
+                      { name: 'Monica', lang: 'es-ES', voiceURI: 'monica', default: false, localService: true }],
+    speak(u) { window.__spoken.push(u.text); window.__utterances.push({ text: u.text, lang: u.lang, voice: u.voice && u.voice.name });
+      window.__lastRate = u.rate; this.speaking = true;
+      this.timer = setTimeout(() => { this.speaking = false; u.onend && u.onend(); }, 150); },
+    cancel() { clearTimeout(this.timer); this.speaking = false; },
+    pause() { this.paused = true; }, resume() { this.paused = false; },
+    addEventListener() {}, removeEventListener() {} };
+  Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+"""
+
+
 def run(page: Page, tag: str):
+    LANG.clear()
     cert.update({"done": {0}, "passed": {0}, "answers": {}})
     onboard.update({"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_UPLOAD),
                     "furthest": 0.0, "progress_at": None, "video_done": None})
@@ -468,20 +521,7 @@ def run(page: Page, tag: str):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route(f"{API}/**", handle)
-    # A stand-in for the device voice (headless browsers have none): it "speaks" each sentence in a moment.
-    page.add_init_script("""
-      window.__spoken = [];
-      window.SpeechSynthesisUtterance = class { constructor(t) { Object.assign(this, { text: t, voice: null, lang: '',
-        rate: 1, volume: 1, pitch: 1, onend: null, onerror: null }); } };
-      const synth = { paused: false, speaking: false, timer: 0,
-        getVoices: () => [{ name: 'Ava (Premium)', lang: 'en-US', voiceURI: 'ava-premium', default: true, localService: true }],
-        speak(u) { window.__spoken.push(u.text); window.__lastRate = u.rate; this.speaking = true;
-          this.timer = setTimeout(() => { this.speaking = false; u.onend && u.onend(); }, 150); },
-        cancel() { clearTimeout(this.timer); this.speaking = false; },
-        pause() { this.paused = true; }, resume() { this.paused = false; },
-        addEventListener() {}, removeEventListener() {} };
-      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
-    """)
+    page.add_init_script(SPEECH_STUB)
     thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
     # The store website's product photos: a stand-in image, so the run doesn't depend on the store's image server.
     page.route("https://cdn11.bigcommerce.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
@@ -771,6 +811,120 @@ def run(page: Page, tag: str):
     print(f"[{tag}] all screens OK")
 
 
+def run_spanish(page: Page, tag: str):
+    """An employee switches to Español: every screen, lesson, quiz and the narrator change, and the choice is saved."""
+    cert.update({"done": {0}, "passed": {0}, "answers": {}})
+    onboard.update({"seen": True, "answers": dict.fromkeys(ANSWER_KEYS, "x"), "completed": iso(now),
+                    "video": dict(VIDEO_UPLOAD), "furthest": 0.0, "progress_at": None, "video_done": iso(now)})
+    LANG.clear()
+    errors: list[str] = []
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.route(f"{API}/**", handle)
+    page.add_init_script(SPEECH_STUB)
+    thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
+    page.route("https://cdn11.bigcommerce.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
+
+    def shot(name):
+        page.wait_for_timeout(350)
+        page.screenshot(path=str(SHOTS / f"{tag}-es-{name}.png"), full_page=True)
+
+    def no_missing():
+        missing = page.evaluate("[...(window.__i18nMissing || [])]")
+        assert not missing, f"interface text shown in English while in Español: {missing}"
+
+    # Signed out: the switch is on the sign-in page, works at once, and is kept until sign-in.
+    page.goto(f"{BASE}/sign-in")
+    page.get_by_role("heading", name="Sign in").wait_for()
+    page.get_by_role("button", name="Español").first.click()
+    page.get_by_role("heading", name="Iniciar sesión").wait_for()
+    assert page.evaluate("document.documentElement.lang") == "es"
+    shot("01-sign-in")
+    page.get_by_label("Correo del trabajo").fill(EMPLOYEE["email"])
+    page.get_by_label("Contraseña", exact=True).fill("Sofa-Sale-2026")
+    page.get_by_role("button", name="Iniciar sesión").click()
+    page.wait_for_url(re.compile(r".*/home$"))
+    page.get_by_role("heading", name="Mis certificaciones de ventas").wait_for()
+    page.wait_for_function("true")
+    for _ in range(20):
+        if LANG.get(EMPLOYEE["id"]) == "es":
+            break
+        page.wait_for_timeout(100)
+    assert LANG.get(EMPLOYEE["id"]) == "es", "the choice made before signing in is saved to the account"
+    page.get_by_text(ES["categories"]["bedroom"]["name"]).first.wait_for()
+    shot("02-home")
+    no_missing()
+
+    # A lesson: Spanish text, Spanish picture captions on the same photos, read aloud by a Spanish voice.
+    page.goto(f"{BASE}/certifications/bedroom/lessons/l-1")
+    page.get_by_role("heading", name=ES["lessons"][B_LESSONS[1]["key"]]["title"]).wait_for()
+    page.get_by_text("Lección 2 de 14").first.wait_for()
+    page.get_by_text("Paneles planos enmarcados en el cabecero", exact=False).first.wait_for()
+    assert page.get_by_text("not translated yet", exact=False).count() == 0
+    assert page.locator("img[src*='bed-platform'], img[alt]").count() > 0
+    page.get_by_role("button", name="Escuchar esta lección").click()
+    player = page.get_by_role("region", name="Reproductor de narración")
+    page.wait_for_function("window.__utterances.length >= 2")
+    said = page.evaluate("window.__utterances")
+    assert all(u["lang"].startswith("es") for u in said), f"Spanish lessons are read in Spanish: {said[:2]}"
+    assert said[0]["voice"] == "Paulina (Enhanced)", f"a Latin American voice is preferred: {said[0]}"
+    shot("03-lesson")
+    player.get_by_role("button", name="Dejar de escuchar").click()
+    player.wait_for(state="detached")
+    no_missing()
+
+    # Its knowledge check, in Spanish.
+    page.get_by_role("button", name="Marcar la lección como terminada").click()
+    page.get_by_role("link", name="Empezar").click()
+    page.get_by_role("button", name="Empezar").click()
+    page.get_by_text("Pregunta 1 de 10").wait_for()
+    first_q = QUESTIONS[B_CHECKS[B_LESSONS[1]["key"]]["key"]][0]["key"]
+    page.get_by_text(ES["questions"][first_q]["q"]).first.wait_for()
+    page.get_by_role("radio").first.check()
+    page.get_by_text("Respuesta guardada").wait_for()
+    shot("04-quiz")
+    no_missing()
+
+    # The Product Library and account settings.
+    page.goto(f"{BASE}/library")
+    page.get_by_role("heading", name="Biblioteca de productos", exact=True).wait_for()
+    shot("05-library")
+    page.goto(f"{BASE}/account")
+    assert page.get_by_role("button", name="Español").first.get_attribute("aria-pressed") == "true"
+    no_missing()
+
+    # Back to English from the header: immediate, and saved.
+    page.get_by_role("button", name="English").first.click()
+    page.get_by_role("heading", name="Account").wait_for()
+    for _ in range(20):
+        if LANG.get(EMPLOYEE["id"]) == "en":
+            break
+        page.wait_for_timeout(100)
+    assert LANG.get(EMPLOYEE["id"]) == "en"
+    assert page.evaluate("document.documentElement.lang") == "en"
+
+    # An administrator in Español: the dashboard and the translation report.
+    page.get_by_role("button", name="Sign out").first.click()
+    page.wait_for_url(re.compile(r".*/sign-in$"))
+    LANG[ADMIN["id"]] = "es"
+    page.get_by_label("Work email").fill(ADMIN["email"])
+    page.get_by_label("Password", exact=True).fill("Sofa-Sale-2026")
+    page.get_by_role("button", name="Sign in").click()
+    page.wait_for_url(re.compile(r".*/admin$"))
+    page.get_by_text("Así va tu equipo.").wait_for()
+    assert page.evaluate("document.documentElement.lang") == "es", "the account's saved language is used at sign-in"
+    page.goto(f"{BASE}/admin/translations")
+    page.get_by_role("heading", name="Traducciones al español").wait_for()
+    page.get_by_text("El inglés cambió después de traducirse").wait_for()
+    shot("06-translations")
+    no_missing()
+
+    bad = [e for e in errors if "favicon" not in e]
+    if bad:
+        raise AssertionError(f"[{tag} es] console errors:\n" + "\n".join(bad))
+    print(f"[{tag}] Español OK")
+
+
 def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     server = subprocess.Popen(["npx", "vite", "preview", "--port", "4319", "--strictPort"], cwd=ROOT,
@@ -788,6 +942,10 @@ def main():
                 page = context.new_page()
                 try:
                     run(page, tag)
+                    context.close()
+                    context = browser.new_context(**opts)
+                    page = context.new_page()
+                    run_spanish(page, tag)
                 except Exception:
                     page.screenshot(path=str(SHOTS / f"{tag}-FAILED.png"), full_page=True)
                     print(f"[{tag}] failed at {page.url}")

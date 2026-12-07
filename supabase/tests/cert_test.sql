@@ -193,6 +193,9 @@ select tests.ok('the administrator''s report lists what isn''t translated and wh
           and bool_or(g ->> 'key' = 't.c1.q1') is not true
           and bool_or(g ->> 'key' = 'testcat') is not true
      from jsonb_array_elements(public.admin_translation_gaps() -> 'gaps') g));
+select tests.ok('every published lesson, quiz and question in the real training has a current Spanish translation',
+  (select coalesce(bool_and(g ->> 'category_id' = 'testcat'), true)
+     from jsonb_array_elements(public.admin_translation_gaps() -> 'gaps') g));
 reset role;
 select tests.ok('choosing a language changes only your own account',
   (select language from public.profiles where id = :'emp') = 'es'

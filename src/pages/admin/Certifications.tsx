@@ -1,8 +1,8 @@
-import { Award, ChevronRight, Clock, RefreshCcw } from "lucide-react";
+import { Award, ChevronRight, Clock, Languages, RefreshCcw } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { StatusBadge } from "../../components/certs/CertBits";
-import { Alert, Badge, Button, Card, Chips, EmptyState, Modal, PageHeader, Spinner, cx } from "../../components/ui";
+import { Alert, Badge, Button, Card, Chips, EmptyState, LinkButton, Modal, PageHeader, Spinner, cx } from "../../components/ui";
 import {
   fetchCertMatrix,
   requireRetraining,
@@ -123,7 +123,15 @@ export default function Certifications() {
 
   return (
     <div className="fade-in space-y-6">
-      <PageHeader title={t("Certifications")} subtitle={t("Who's authorized to sell each furniture category on their own.")} />
+      <PageHeader
+        title={t("Certifications")}
+        subtitle={t("Who's authorized to sell each furniture category on their own.")}
+        actions={
+          <LinkButton to="/admin/translations" variant="outline" size="sm" icon={<Languages className="size-4" aria-hidden />}>
+            {t("Spanish translations")}
+          </LinkButton>
+        }
+      />
 
       {notice && <Alert tone="success">{notice}</Alert>}
 

@@ -323,6 +323,18 @@ export const reviewAttempt = (attempt: string) => rpc<ReviewResult>("cert_review
 
 // Administrator
 export const fetchCertMatrix = () => rpc<MatrixData>("admin_cert_matrix");
+
+/** Training content an employee reading in Español would see in English. */
+export type TranslationGap = {
+  kind: "category" | "lesson" | "assessment" | "question";
+  key: string;
+  category_id: string;
+  label: string;
+  /** missing: never translated. out_of_date: the English changed after it was translated. */
+  status: "missing" | "out_of_date";
+};
+export type TranslationReport = { locale: "es"; checked: number; gaps: TranslationGap[] };
+export const fetchTranslationGaps = () => rpc<TranslationReport>("admin_translation_gaps");
 export const fetchEmployeeCerts = (user: string) => rpc<AdminEmployeeCerts>("admin_cert_employee", { p_user: user });
 export const fetchAdminAttempt = (attempt: string) => rpc<AdminAttempt>("admin_cert_attempt", { p_attempt: attempt });
 export const assignTraining = (user: string, lessons: string[], reason: string) =>

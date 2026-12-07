@@ -33,6 +33,8 @@ function stored(): Language {
 let current: Language = stored();
 const listeners = new Set<() => void>();
 const missing = new Set<string>();
+// For the interface tests: interface text that had no Spanish when it was shown.
+if (typeof window !== "undefined") (window as unknown as { __i18nMissing?: Set<string> }).__i18nMissing = missing;
 
 /** Switches the interface language now (LanguageProvider saves it to the account). */
 export function apply(lang: Language) {

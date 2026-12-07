@@ -100,3 +100,16 @@ test("the newest content migration matches the content files", () => {
     "Content changed: run `node scripts/build-cert-content.mjs supabase/migrations/<new timestamp>_cert_content.sql`",
   );
 });
+
+test("every lesson, quiz and question has a current Spanish translation", async () => {
+  // @ts-expect-error: plain JavaScript module
+  const { report } = await import("../scripts/translations.mjs");
+  const { rows, problems } = await report("es");
+  assert.deepEqual(problems, [], "malformed translations in content/translations/es");
+  const gaps = rows.filter((r: { status: string }) => r.status !== "ok").map((r: { status: string; key: string }) => `${r.status} ${r.key}`);
+  assert.deepEqual(
+    gaps,
+    [],
+    "Translate these in content/translations/es, then run `node scripts/translations.mjs accept KEY` (see content/translations/translate.mjs)",
+  );
+});
