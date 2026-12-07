@@ -90,7 +90,7 @@ export default function SignIn() {
         <Link to="/forgot-password" className="font-semibold text-char-700 underline-offset-4 hover:underline">
           Forgot your password?
         </Link>
-        <span className="text-muted">New here? Use the link in your invitation email.</span>
+        <span className="font-semibold text-muted">New here? Use the link in your invitation email.</span>
       </div>
     </AuthLayout>
   );

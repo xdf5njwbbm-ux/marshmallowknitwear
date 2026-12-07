@@ -53,7 +53,7 @@ export function AuthLayout({
           <Wordmark size="lg" />
         </div>
         <div className={`max-w-md ${section ?? ""}`} style={entrance ? enter(null, entrance.tagline) : undefined}>
-          <p className="eyebrow text-gold-700">Employee training</p>
+          <p className="eyebrow font-bold text-gold-700">Employee training</p>
           <p className="mt-5 font-display text-[50px] leading-[1.04] text-char-900">
             Know the floor.
             <br />
@@ -61,12 +61,12 @@ export function AuthLayout({
             <br />
             <em className="text-teal-700">Close with confidence.</em>
           </p>
-          <p className="mt-7 max-w-sm text-base leading-relaxed text-muted">
+          <p className="mt-7 max-w-sm text-base leading-relaxed font-medium text-muted">
             Lessons, quizzes and product certifications for the Furniture Source sales team.
           </p>
         </div>
         <p
-          className={`text-xs tracking-wide text-muted ${section ?? ""}`}
+          className={`text-xs font-semibold tracking-wide text-muted ${section ?? ""}`}
           style={entrance ? enter(null, entrance.footer) : undefined}
         >
           Jacksonville &amp; Daytona Beach showrooms · For Furniture Source employees only
@@ -82,7 +82,7 @@ export function AuthLayout({
         <div className={`mx-auto w-full max-w-md ${animate ? "" : "fade-in"}`}>
           <div className={section} style={animate ? enter(2) : undefined}>
             <h1 className="title-rule font-display text-[34px] leading-tight text-char-900">{title}</h1>
-            {subtitle && <div className="mt-4 text-[15px] leading-relaxed text-muted">{subtitle}</div>}
+            {subtitle && <div className="mt-4 text-[15px] leading-relaxed font-semibold text-muted">{subtitle}</div>}
           </div>
           <div className="mt-7">{children}</div>
         </div>
