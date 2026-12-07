@@ -9,6 +9,8 @@ import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { normalize } from "../content/certifications/schema.mjs";
+import CATEGORY_ENGLISH from "../content/translations/categories-en.mjs";
+import { buildTranslations, loadLocale, loadSources, LOCALES } from "../content/translations/translate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = join(ROOT, "content", "certifications");
@@ -17,6 +19,14 @@ const out = process.argv[2];
 if (!out) {
   console.error("Usage: node scripts/build-cert-content.mjs supabase/migrations/<timestamp>_cert_content.sql");
   process.exit(1);
+}
+
+function translationSql(rows) {
+  if (!rows.length) return "-- (no translations)";
+  return `insert into public.content_translations (kind, key, locale, fields, sources)
+values
+${rows.map((r) => `  (${lit(r.kind)}, ${lit(r.key)}, ${lit(r.locale)}, ${jsonb(r.fields)}, ${jsonb(r.sources)})`).join(",\n")}
+on conflict (kind, key, locale) do update set fields = excluded.fields, sources = excluded.sources, updated_at = now();`;
 }
 
 const lit = (value) => (value === null || value === undefined ? "null" : `'${String(value).replace(/'/g, "''")}'`);
@@ -84,6 +94,27 @@ update public.cert_lessons set retired = true
 `,
   );
   console.log(`${category}: ${lessons.length} lessons, ${assessments.length} assessments, ${questions.length} questions`);
+
+  // Translations of this file's content (content/translations/<locale>/<file>).
+  for (const locale of LOCALES) {
+    const tr = await loadLocale(locale, file);
+    const built = buildTranslations(locale, { lessons, assessments, questions }, tr, loadSources(locale));
+    if (built.problems.length) throw new Error(`Translation problems (${locale}/${file}):\n- ${built.problems.join("\n- ")}`);
+    parts.push(translationSql(built.rows));
+    const gaps = built.status.filter((s) => s.status !== "ok").length;
+    console.log(`  ${locale}: ${built.rows.length} translated rows${gaps ? `, ${gaps} missing or out of date` : ""}`);
+  }
+}
+
+// Category names and descriptions (content/translations/<locale>/categories.mjs).
+for (const locale of LOCALES) {
+  const tr = await loadLocale(locale, "categories.mjs");
+  if (!tr) continue;
+  const english = Object.fromEntries(
+    Object.keys(tr).map((id) => [id, CATEGORY_ENGLISH[id]]).filter(([, v]) => v),
+  );
+  const built = buildTranslations(locale, { lessons: [], assessments: [], questions: [] }, tr, loadSources(locale), english);
+  parts.push(translationSql(built.rows));
 }
 
 writeFileSync(resolve(ROOT, out), parts.join("\n\n") + "\n");

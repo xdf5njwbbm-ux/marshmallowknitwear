@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import photos from "../../content/visuals/photos.json";
 import { cx } from "../components/ui";
 import { Diagram } from "./Diagrams";
+import { msg, t } from "../i18n";
 
 // Photos and diagrams inside lessons and quiz questions.
 //   Lessons:   ![Label | optional caption](photo:key)   or   ![Label](diagram:name)
@@ -21,6 +22,11 @@ export function parseRef(ref: string): VisualRef | null {
   return m ? { kind: m[1] as VisualRef["kind"], key: m[2] } : null;
 }
 
+// Photo names are the store's product names; a few add the state shown, which is translated.
+const STATES = [msg("closed"), msg("open"), msg("reclined"), msg("seated"), msg("lifted"), msg("grouped"), msg("apart")];
+const photoName = (name: string) =>
+  name.replace(/ \((\w+)\)$/, (m, state: string) => (STATES.includes(state) ? ` (${t(state)})` : m));
+
 const sized = (src: string, size: number) => src.replace(/\/images\/stencil\/[^/]+\//, `/images/stencil/${size}x${size}/`);
 
 function PhotoImage({ photo, size, alt, className }: { photo: Photo; size: number; alt: string; className?: string }) {
@@ -29,7 +35,7 @@ function PhotoImage({ photo, size, alt, className }: { photo: Photo; size: numbe
     return (
       <div className={cx("grid place-items-center bg-char-50 text-muted", className)}>
         <span className="flex flex-col items-center gap-1 text-xs font-semibold">
-          <ImageOff className="size-6" aria-hidden /> Photo unavailable
+          <ImageOff className="size-6" aria-hidden /> {t("Photo unavailable")}
         </span>
       </div>
     );
@@ -64,7 +70,7 @@ function Lightbox({ visual, label, onClose }: { visual: VisualRef; label: string
     <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-50 flex flex-col bg-char-950/92 p-3 sm:p-8" onClick={onClose}>
       <div className="flex items-center justify-between gap-3 pb-3 text-white">
         <p className="truncate text-sm font-semibold">{label}</p>
-        <button type="button" onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+        <button type="button" onClick={onClose} aria-label={t("Close")} className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20">
           <X className="size-5" aria-hidden />
         </button>
       </div>
@@ -98,7 +104,7 @@ function VisualFrame({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Enlarge: ${label}`}
+        aria-label={t("Enlarge: {label}", { label })}
         className={cx(
           "group relative block w-full overflow-hidden rounded-[3px] border border-line bg-white text-left transition-colors hover:border-teal-700",
           visual.kind === "photo" ? (compact ? "aspect-[4/3]" : "aspect-[4/3]") : "p-3 sm:p-4",
@@ -142,7 +148,7 @@ export function Figures({ items }: { items: FigureItem[] }) {
           <figure key={it.ref + it.label} className="min-w-0">
             <VisualFrame visual={it.visual} label={it.label} compact={parsed.length === 2}>
               {photo ? (
-                <PhotoImage photo={photo} size={parsed.length === 1 ? 1000 : 700} alt={`${it.label}: ${photo.name}`} className="size-full p-2" />
+                <PhotoImage photo={photo} size={parsed.length === 1 ? 1000 : 700} alt={`${it.label}: ${photoName(photo.name)}`} className="size-full p-2" />
               ) : (
                 <Diagram name={it.visual.key} />
               )}
@@ -153,15 +159,15 @@ export function Figures({ items }: { items: FigureItem[] }) {
               {photo && (
                 <span data-narrate="skip" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-muted">
                   <span>
-                    {photo.name} · {photo.item}
+                    {photoName(photo.name)} · {photo.item}
                   </span>
                   {photo.library ? (
                     <Link to={photo.library} className="text-teal-700 hover:underline">
-                      In the Product Library
+                      {t("In the Product Library")}
                     </Link>
                   ) : (
                     <a href={photo.store} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-teal-700 hover:underline">
-                      On our website <ExternalLink className="size-3" aria-hidden />
+                      {t("On our website")} <ExternalLink className="size-3" aria-hidden />
                     </a>
                   )}
                 </span>
@@ -196,7 +202,12 @@ export function QuestionPrompt({ prompt, as = "p", className }: { prompt: string
       {visuals.length > 0 && (
         <div className={cx("mt-4 grid gap-3", visuals.length === 2 && "grid-cols-2", visuals.length >= 3 && "grid-cols-2 sm:grid-cols-3")}>
           {visuals.map((v, i) => {
-            const label = visuals.length > 1 ? `Photo ${String.fromCharCode(65 + i)}` : v.kind === "photo" ? "Photo" : "Diagram";
+            const label =
+              visuals.length > 1
+                ? t("Photo {letter}", { letter: String.fromCharCode(65 + i) })
+                : v.kind === "photo"
+                  ? t("Photo")
+                  : t("Diagram");
             const photo = v.kind === "photo" ? PHOTOS[v.key] : null;
             return (
               <figure key={`${v.key}-${i}`} className="min-w-0">

@@ -1,6 +1,7 @@
 // Category certifications: types and calls. Every call is a database function that checks who's calling,
 // grades on the server and never returns answer keys to employees.
 import { supabase } from "./supabase";
+import { getLanguage, msg, t } from "../i18n";
 
 export type CertStatus = "locked" | "in_progress" | "exam_required" | "failed" | "certified" | "suspended";
 export type ItemState =
@@ -141,6 +142,8 @@ export type LessonPayload = {
     content_status: "published" | "awaiting_content";
     awaiting_note: string | null;
     body: string | null;
+    /** For a Spanish reader: "missing" when this lesson isn't translated yet (it's shown in English). */
+    translation?: "ok" | "missing" | null;
   };
   category: { id: string; name: string };
   state: ItemState;
@@ -157,6 +160,8 @@ export type LessonPayload = {
 export type AttemptQuestion = { id: string; prompt: string; options: { id: string; text: string }[] };
 
 export type AttemptPayload = {
+  /** For a Spanish reader: "missing" when some questions aren't translated yet (they're shown in English). */
+  translation?: "ok" | "missing" | null;
   attempt_id: string;
   started_at: string;
   submitted_at: string | null;
@@ -290,12 +295,12 @@ export type RetrainingKind =
   | "other";
 
 export const RETRAINING_KINDS: { value: RetrainingKind; label: string }[] = [
-  { value: "product_changes", label: "Product category changes" },
-  { value: "new_collections", label: "New manufacturer collections" },
-  { value: "financing_terms", label: "Financing terms changed" },
-  { value: "protection_plan_terms", label: "Protection plan terms changed" },
-  { value: "sales_policies", label: "New company sales policies" },
-  { value: "other", label: "Something else" },
+  { value: "product_changes", label: msg("Product category changes") },
+  { value: "new_collections", label: msg("New manufacturer collections") },
+  { value: "financing_terms", label: msg("Financing terms changed") },
+  { value: "protection_plan_terms", label: msg("Protection plan terms changed") },
+  { value: "sales_policies", label: msg("New company sales policies") },
+  { value: "other", label: msg("Something else") },
 ];
 
 async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> {
@@ -335,65 +340,78 @@ export const requireRetraining = (category: string, kind: RetrainingKind, reason
     p_reason: reason,
   });
 
+/** A category name short enough for a table column: "Bedroom", "Dormitorio". */
+export function shortCategoryName(name: string): string {
+  if (getLanguage() === "es") {
+    const s = name.replace(/^Muebles de /, "").replace(/ y ocasionales$/, "").replace(/ y ropa de cama$/, "");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  return name.replace(/ Furniture$| and Occasional Furniture$| and Bedding$/, "");
+}
+
 // Labels
 export const STATUS_LABEL: Record<CertStatus, string> = {
-  locked: "Locked",
-  in_progress: "In progress",
-  exam_required: "Exam required",
-  failed: "Failed",
-  certified: "Certified",
-  suspended: "Suspended",
+  locked: msg("Locked"),
+  in_progress: msg("In progress"),
+  exam_required: msg("Exam required"),
+  failed: msg("Failed"),
+  certified: msg("Certified"),
+  suspended: msg("Suspended"),
 };
 
 export const KIND_LABEL: Record<AssessmentKind, string> = {
-  lesson_check: "Knowledge check",
-  identification: "Identification",
-  configuration: "Configuration",
-  materials: "Materials",
-  brand: "Brand",
-  scenario: "Customer scenarios",
-  protection_plan: "Protection plan",
-  final: "Final exam",
+  lesson_check: msg("Knowledge check"),
+  identification: msg("Identification"),
+  configuration: msg("Configuration"),
+  materials: msg("Materials"),
+  brand: msg("Brand"),
+  scenario: msg("Customer scenarios"),
+  protection_plan: msg("Protection plan"),
+  final: msg("Final exam"),
 };
 
 export const EVENT_LABEL: Record<string, string> = {
-  lesson_completed: "Finished a lesson",
-  assessment_passed: "Passed",
-  assessment_failed: "Didn't pass",
-  certified: "Certified",
-  authorization_removed: "Authorization removed",
-  suspended: "Authorization suspended",
-  reinstated: "Authorization reinstated",
-  retake_required: "Retake required",
-  training_assigned: "Training assigned",
-  retraining_required: "Retraining required",
+  lesson_completed: msg("Finished a lesson"),
+  assessment_passed: msg("Passed"),
+  assessment_failed: msg("Didn't pass"),
+  certified: msg("Certified"),
+  authorization_removed: msg("Authorization removed"),
+  suspended: msg("Authorization suspended"),
+  reinstated: msg("Authorization reinstated"),
+  retake_required: msg("Retake required"),
+  training_assigned: msg("Training assigned"),
+  retraining_required: msg("Retraining required"),
 };
 
 /** One readable line for a history entry. */
 export function describeEvent(e: CertEvent): string {
   const d = e.detail as Record<string, unknown>;
   const title = typeof d.title === "string" ? d.title : "";
+  const reason = String(d.reason ?? "");
   switch (e.event) {
     case "lesson_completed":
-      return `Finished “${title}”`;
+      return t("Finished “{title}”", { title });
     case "assessment_passed":
-      return `Passed “${title}” with ${d.score}%`;
+      return t("Passed “{title}” with {score}%", { title, score: String(d.score) });
     case "assessment_failed":
-      return `Scored ${d.score}% on “${title}” (needed ${d.pass_percent}%)`;
+      return t("Scored {score}% on “{title}” (needed {pass}%)", { title, score: String(d.score), pass: String(d.pass_percent) });
     case "certified":
-      return "Certified: authorized to sell this category";
+      return t("Certified: authorized to sell this category");
     case "authorization_removed":
-      return `Authorization removed${d.note ? `: ${d.note}` : ""}`;
+      return d.note ? t("Authorization removed: {note}", { note: String(d.note) }) : t("Authorization removed");
     case "suspended":
-      return `Authorization suspended: ${d.reason}`;
+      return t("Authorization suspended: {reason}", { reason });
     case "reinstated":
-      return `Authorization reinstated: ${d.reason}`;
+      return t("Authorization reinstated: {reason}", { reason });
     case "retake_required":
-      return `Retake required for “${title}”: ${d.reason}`;
+      return t("Retake required for “{title}”: {reason}", { title, reason });
     case "training_assigned":
-      return `Training assigned (${Array.isArray(d.lessons) ? d.lessons.join(", ") : "lessons"}): ${d.reason}`;
+      return t("Training assigned ({lessons}): {reason}", {
+        lessons: Array.isArray(d.lessons) ? d.lessons.join(", ") : t("lessons"),
+        reason,
+      });
     case "retraining_required":
-      return `Retraining required: ${d.reason}`;
+      return t("Retraining required: {reason}", { reason });
     default:
       return e.event.replace(/_/g, " ");
   }

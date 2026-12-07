@@ -29,5 +29,5 @@ test("every diagram a lesson can use is drawn", () => {
 
 test("quiz pictures are labeled Photo A, B, C, never by product name", () => {
   const visuals = read("src/visuals/Visuals.tsx");
-  assert.match(visuals, /`Photo \$\{String\.fromCharCode\(65 \+ i\)\}`/);
+  assert.match(visuals, /t\("Photo \{letter\}", \{ letter: String\.fromCharCode\(65 \+ i\) \}\)/);
 });

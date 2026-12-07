@@ -17,6 +17,7 @@ import {
 import type { CertStatus, ItemState } from "../../lib/certs";
 import { STATUS_LABEL } from "../../lib/certs";
 import { Badge, cx } from "../ui";
+import { msg, t } from "../../i18n";
 
 const STATUS_TONE: Record<CertStatus, "green" | "amber" | "red" | "gray" | "sand"> = {
   locked: "gray",
@@ -28,18 +29,18 @@ const STATUS_TONE: Record<CertStatus, "green" | "amber" | "red" | "gray" | "sand
 };
 
 export function StatusBadge({ status }: { status: CertStatus }) {
-  return <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>;
+  return <Badge tone={STATUS_TONE[status]}>{t(STATUS_LABEL[status])}</Badge>;
 }
 
 /** "Authorized to sell" or "Not authorized". Only a certified status authorizes. */
 export function Authorization({ authorized, className }: { authorized: boolean; className?: string }) {
   return authorized ? (
     <span className={cx("inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800", className)}>
-      <ShieldCheck className="size-4.5" aria-hidden /> Authorized to sell
+      <ShieldCheck className="size-4.5" aria-hidden /> {t("Authorized to sell")}
     </span>
   ) : (
     <span className={cx("inline-flex items-center gap-1.5 text-sm font-semibold text-muted", className)}>
-      <ShieldOff className="size-4.5" aria-hidden /> Not authorized
+      <ShieldOff className="size-4.5" aria-hidden /> {t("Not authorized")}
     </span>
   );
 }
@@ -50,9 +51,7 @@ export function ProgressBar({ value, total, label }: { value: number; total: num
     <div>
       <div className="mb-1.5 flex justify-between text-xs font-semibold text-muted">
         <span>{label}</span>
-        <span>
-          {value} of {total}
-        </span>
+        <span>{t("{value} of {total}", { value, total })}</span>
       </div>
       <div
         className="h-1 overflow-hidden bg-char-100"
@@ -69,14 +68,14 @@ export function ProgressBar({ value, total, label }: { value: number; total: num
 }
 
 const ITEM: Record<ItemState, { label: string; tone: "green" | "amber" | "red" | "gray" | "sand" | "dark"; icon?: LucideIcon }> = {
-  locked: { label: "Locked", tone: "gray", icon: Lock },
-  available: { label: "Ready", tone: "sand" },
-  completed: { label: "Done", tone: "green", icon: CircleCheck },
-  passed: { label: "Passed", tone: "green", icon: CircleCheck },
-  review_required: { label: "Review misses", tone: "red", icon: TriangleAlert },
-  retake_available: { label: "Retake", tone: "amber", icon: RotateCcw },
-  awaiting_content: { label: "Coming soon", tone: "gray", icon: Clock },
-  preview: { label: "Preview", tone: "dark" },
+  locked: { label: msg("Locked"), tone: "gray", icon: Lock },
+  available: { label: msg("Ready"), tone: "sand" },
+  completed: { label: msg("Done"), tone: "green", icon: CircleCheck },
+  passed: { label: msg("Passed"), tone: "green", icon: CircleCheck },
+  review_required: { label: msg("Review misses"), tone: "red", icon: TriangleAlert },
+  retake_available: { label: msg("Retake"), tone: "amber", icon: RotateCcw },
+  awaiting_content: { label: msg("Coming soon"), tone: "gray", icon: Clock },
+  preview: { label: msg("Preview"), tone: "dark" },
 };
 
 export function ItemBadge({ state }: { state: ItemState }) {
@@ -84,7 +83,7 @@ export function ItemBadge({ state }: { state: ItemState }) {
   return (
     <Badge tone={tone}>
       {Icon && <Icon className="mr-1 size-3" aria-hidden />}
-      {label}
+      {t(label)}
     </Badge>
   );
 }

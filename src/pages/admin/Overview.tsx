@@ -6,6 +6,7 @@ import { Alert, Card, EmptyState, LinkButton, PageHeader, Spinner } from "../../
 import { describeActivity, fetchActivity, fetchStats } from "../../lib/admin";
 import { firstName, fromNow, greeting } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
+import { useT } from "../../i18n";
 
 function Stat({
   label,
@@ -48,6 +49,7 @@ function Stat({
 }
 
 export default function Overview() {
+  const t = useT();
   const profile = useProfile();
   const stats = useLoad(fetchStats);
   const activity = useLoad(() => fetchActivity());
@@ -57,10 +59,10 @@ export default function Overview() {
     <div className="fade-in">
       <PageHeader
         title={`${greeting()}, ${firstName(profile.full_name, "")}`.replace(/, $/, "")}
-        subtitle="Here's where your team stands."
+        subtitle={t("Here's where your team stands.")}
         actions={
           <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
-            Invite employee
+            {t("Invite employee")}
           </LinkButton>
         }
       />
@@ -71,31 +73,35 @@ export default function Overview() {
       ) : s ? (
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <Stat
-            label="Employees"
+            label={t("Employees")}
             value={s.active_employees}
-            detail={s.deactivated_employees ? `${s.deactivated_employees} deactivated` : "All active"}
+            detail={s.deactivated_employees ? t("{n} deactivated", { n: s.deactivated_employees }) : t("All active")}
             icon={<Users className="size-5" />}
             to="/admin/employees"
           />
           <Stat
-            label="Pending invitations"
+            label={t("Pending invitations")}
             value={s.pending_invitations}
-            detail="Waiting for the person to sign up"
+            detail={t("Waiting for the person to sign up")}
             icon={<Mail className="size-5" />}
             to="/admin/invitations?status=pending"
           />
           <Stat
-            label="Expired invitations"
+            label={t("Expired invitations")}
             value={s.expired_invitations}
-            detail={s.expired_invitations ? "Resend these" : "None waiting"}
+            detail={s.expired_invitations ? t("Resend these") : t("None waiting")}
             icon={<TriangleAlert className="size-5" />}
             to="/admin/invitations?status=expired"
             warn={s.expired_invitations > 0}
           />
           <Stat
-            label="Signed in this week"
+            label={t("Signed in this week")}
             value={s.signed_in_last_7_days}
-            detail={s.never_signed_in ? `${s.never_signed_in} never signed in` : `of ${s.active_employees} active`}
+            detail={
+              s.never_signed_in
+                ? t("{n} never signed in", { n: s.never_signed_in })
+                : t("of {n} active", { n: s.active_employees })
+            }
             icon={<Clock className="size-5" />}
           />
         </div>
@@ -104,9 +110,9 @@ export default function Overview() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card>
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
-            <h2 className="font-display text-2xl text-char-900">Recent activity</h2>
+            <h2 className="font-display text-2xl text-char-900">{t("Recent activity")}</h2>
             <Link to="/admin/activity" className="flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
-              See all <ArrowRight className="size-4" />
+              {t("See all")} <ArrowRight className="size-4" />
             </Link>
           </div>
           {activity.error && <Alert tone="error" className="m-4">{activity.error}</Alert>}
@@ -124,19 +130,18 @@ export default function Overview() {
               ))}
             </ul>
           ) : (
-            <EmptyState icon={<Clock className="size-7" />} title="Nothing yet">
-              Invitations, sign-ups and account changes will be listed here.
+            <EmptyState icon={<Clock className="size-7" />} title={t("Nothing yet")}>
+              {t("Invitations, sign-ups and account changes will be listed here.")}
             </EmptyState>
           )}
         </Card>
 
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-2xl text-char-900">Training results</h2>
+            <h2 className="font-display text-2xl text-char-900">{t("Training results")}</h2>
           </div>
-          <EmptyState icon={<BookOpen className="size-7" />} title="No training data yet">
-            Completion rates, average scores, certifications and the most-missed questions will appear here once
-            training modules are published and employees start them.
+          <EmptyState icon={<BookOpen className="size-7" />} title={t("No training data yet")}>
+            {t("Completion rates, average scores, certifications and the most-missed questions will appear here once training modules are published and employees start them.")}
           </EmptyState>
         </Card>
       </div>

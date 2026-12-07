@@ -15,6 +15,8 @@ import {
 import { formatDate } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
+import { t, useT } from "../../i18n";
+import { shortCategoryName } from "../../lib/certs";
 
 const CELL: Record<CertStatus, string> = {
   locked: "bg-char-50 text-char-600",
@@ -25,10 +27,10 @@ const CELL: Record<CertStatus, string> = {
   suspended: "bg-red-100 text-red-800",
 };
 
-export function ReasonField({ value, onChange, label = "Reason (saved in the activity log)" }: { value: string; onChange: (v: string) => void; label?: string }) {
+export function ReasonField({ value, onChange, label }: { value: string; onChange: (v: string) => void; label?: string }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-char-900">{label}</span>
+      <span className="mb-1.5 block text-sm font-semibold text-char-900">{label ?? t("Reason (saved in the activity log)")}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -42,6 +44,7 @@ export function ReasonField({ value, onChange, label = "Reason (saved in the act
 }
 
 function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData["categories"][number]; onClose: () => void; onDone: (n: number) => void }) {
+  const t = useT();
   const [kind, setKind] = useState<RetrainingKind>("product_changes");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,14 +62,13 @@ function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData[
     }
   };
   return (
-    <Modal open onClose={busy ? () => undefined : onClose} title={`Require retraining: ${category.name}`}>
+    <Modal open onClose={busy ? () => undefined : onClose} title={t("Require retraining: {category}", { category: category.name })}>
       <form onSubmit={submit} className="space-y-4">
         <Alert tone="warning">
-          Everyone starts this category's training over, and everyone certified in it loses authorization until they
-          finish again. Past certifications stay in each person's history.
+          {t("Everyone starts this category's training over, and everyone certified in it loses authorization until they finish again. Past certifications stay in each person's history.")}
         </Alert>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-char-900">Why</span>
+          <span className="mb-1.5 block text-sm font-semibold text-char-900">{t("Why")}</span>
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as RetrainingKind)}
@@ -74,19 +76,19 @@ function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData[
           >
             {RETRAINING_KINDS.map((k) => (
               <option key={k.value} value={k.value}>
-                {k.label}
+                {t(k.label)}
               </option>
             ))}
           </select>
         </label>
-        <ReasonField value={reason} onChange={setReason} label="Details (employees see this)" />
+        <ReasonField value={reason} onChange={setReason} label={t("Details (employees see this)")} />
         {error && <Alert tone="error">{error}</Alert>}
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" variant="dark" className="!bg-red-700 hover:!bg-red-800" loading={busy}>
-            Require retraining
+            {t("Require retraining")}
           </Button>
         </div>
       </form>
@@ -97,6 +99,7 @@ function RetrainingDialog({ category, onClose, onDone }: { category: MatrixData[
 type Show = "active" | "all";
 
 export default function Certifications() {
+  const t = useT();
   const { data, error, loading, reload } = useLoad(fetchCertMatrix);
   const navigate = useNavigate();
   const [show, setShow] = useState<Show>("active");
@@ -108,7 +111,7 @@ export default function Certifications() {
     [data, show],
   );
 
-  if (loading && !data) return <Spinner label="Loading certifications" />;
+  if (loading && !data) return <Spinner label={t("Loading certifications")} />;
   if (error) return <Alert tone="error">{error}</Alert>;
   if (!data) return null;
 
@@ -120,7 +123,7 @@ export default function Certifications() {
 
   return (
     <div className="fade-in space-y-6">
-      <PageHeader title="Certifications" subtitle="Who's authorized to sell each furniture category on their own." />
+      <PageHeader title={t("Certifications")} subtitle={t("Who's authorized to sell each furniture category on their own.")} />
 
       {notice && <Alert tone="success">{notice}</Alert>}
 
@@ -131,35 +134,38 @@ export default function Certifications() {
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-display text-[21px] leading-snug text-char-900">{c.name}</h2>
                 {c.published ? (
-                  <Badge tone="green">Published</Badge>
+                  <Badge tone="green">{t("Published")}</Badge>
                 ) : (
                   <Badge tone="gray">
-                    <Clock className="mr-1 size-3.5" aria-hidden /> Not published
+                    <Clock className="mr-1 size-3.5" aria-hidden /> {t("Not published")}
                   </Badge>
                 )}
               </div>
               <p className="flex items-center gap-1.5 text-sm text-ink">
                 <Award className="size-4 text-gold-600" aria-hidden />
-                {totals.find((t) => t.id === c.id)?.certified ?? 0} of {activeCount} active employees certified
+                {t("{n} of {total} active employees certified", {
+                  n: totals.find((x) => x.id === c.id)?.certified ?? 0,
+                  total: activeCount,
+                })}
               </p>
               {c.published && (
                 <p className="text-sm text-muted">
-                  {c.lessons} lessons
-                  {c.awaiting > 0 ? ` · ${c.awaiting} items waiting on store content` : ""}
+                  {t("{n} lessons", { n: c.lessons })}
+                  {c.awaiting > 0 ? t(" · {n} items waiting on store content", { n: c.awaiting }) : ""}
                 </p>
               )}
               {c.cycle > 1 && (
                 <p className="text-sm text-muted">
-                  Retraining required {formatDate(c.cycle_started_at)}: {c.cycle_reason}
+                  {t("Retraining required {date}: {reason}", { date: formatDate(c.cycle_started_at), reason: c.cycle_reason ?? "" })}
                 </p>
               )}
               {c.awaiting > 0 && c.published && (
-                <p className="text-xs text-amber-800">Nobody can be certified in this category until that content is added.</p>
+                <p className="text-xs text-amber-800">{t("Nobody can be certified in this category until that content is added.")}</p>
               )}
               {c.published && (
                 <div className="mt-auto pt-2">
                   <Button size="sm" variant="outline" icon={<RefreshCcw className="size-4" />} onClick={() => setRetraining(c)}>
-                    Require retraining
+                    {t("Require retraining")}
                   </Button>
                 </div>
               )}
@@ -170,20 +176,20 @@ export default function Certifications() {
 
       <Card>
         <div className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-display text-2xl text-char-900">Authorization by employee</h2>
+          <h2 className="font-display text-2xl text-char-900">{t("Authorization by employee")}</h2>
           <Chips<Show>
-            label="Which employees"
+            label={t("Which employees")}
             value={show}
             onChange={setShow}
             options={[
-              { value: "active", label: "Active", count: activeCount },
-              { value: "all", label: "All", count: data.employees.length },
+              { value: "active", label: t("Active"), count: activeCount },
+              { value: "all", label: t("All"), count: data.employees.length },
             ]}
           />
         </div>
         {people.length === 0 ? (
-          <EmptyState icon={<Award className="size-7" />} title="No employees yet">
-            Once employees accept their invitations, their certifications show up here.
+          <EmptyState icon={<Award className="size-7" />} title={t("No employees yet")}>
+            {t("Once employees accept their invitations, their certifications show up here.")}
           </EmptyState>
         ) : (
           <div className="overflow-x-auto">
@@ -191,14 +197,14 @@ export default function Certifications() {
               <thead>
                 <tr className="border-b border-line bg-canvas text-xs font-semibold tracking-wider text-muted uppercase">
                   <th scope="col" className="sticky left-0 z-10 bg-canvas px-5 py-3">
-                    Employee
+                    {t("Employee")}
                   </th>
                   {data.categories.map((c) => (
                     <th key={c.id} scope="col" className="px-3 py-3">
-                      {c.name.replace(/ Furniture$| and Occasional Furniture$| and Bedding$/, "")}
+                      {shortCategoryName(c.name)}
                     </th>
                   ))}
-                  <th className="w-8" aria-label="Open" />
+                  <th className="w-8" aria-label={t("Open")} />
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -216,7 +222,7 @@ export default function Certifications() {
                       >
                         {p.full_name || p.email}
                       </Link>
-                      {p.account_status === "deactivated" && <span className="ml-2 text-xs text-muted">(deactivated)</span>}
+                      {p.account_status === "deactivated" && <span className="ml-2 text-xs text-muted">{t("(deactivated)")}</span>}
                     </th>
                     {data.categories.map((c) => {
                       const cell = p.cells[c.id];
@@ -224,9 +230,9 @@ export default function Certifications() {
                         <td key={c.id} className="px-3 py-3">
                           <span
                             className={cx("inline-flex rounded-sm px-2 py-1 text-xs font-semibold whitespace-nowrap", CELL[cell.status])}
-                            title={cell.certified_at ? `Certified ${formatDate(cell.certified_at)}` : undefined}
+                            title={cell.certified_at ? t("Certified {date}", { date: formatDate(cell.certified_at) }) : undefined}
                           >
-                            {STATUS_LABEL[cell.status]}
+                            {t(STATUS_LABEL[cell.status])}
                           </span>
                         </td>
                       );
@@ -244,7 +250,7 @@ export default function Certifications() {
           {(Object.keys(STATUS_LABEL) as CertStatus[]).map((s) => (
             <StatusBadge key={s} status={s} />
           ))}
-          <span className="text-xs text-muted">Only Certified means authorized to sell.</span>
+          <span className="text-xs text-muted">{t("Only Certified means authorized to sell.")}</span>
         </div>
       </Card>
 
@@ -253,7 +259,11 @@ export default function Certifications() {
           category={retraining}
           onClose={() => setRetraining(null)}
           onDone={(n) => {
-            setNotice(`Retraining required for ${retraining.name}. ${n} ${n === 1 ? "employee was" : "employees were"} affected.`);
+            setNotice(
+              n === 1
+                ? t("Retraining required for {category}. 1 employee was affected.", { category: retraining.name })
+                : t("Retraining required for {category}. {n} employees were affected.", { category: retraining.name, n }),
+            );
             setRetraining(null);
             void reload();
           }}

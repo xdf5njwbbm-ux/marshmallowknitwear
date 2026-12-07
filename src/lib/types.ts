@@ -8,6 +8,8 @@ export type Profile = {
   role: Role;
   status: AccountStatus;
   created_at: string;
+  /** "en" or "es"; missing on accounts created before the language setting. */
+  language?: string;
 };
 
 export type DirectoryEntry = Profile & {

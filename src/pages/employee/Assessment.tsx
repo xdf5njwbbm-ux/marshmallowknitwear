@@ -18,24 +18,30 @@ import {
 import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
 import { QuestionPrompt } from "../../visuals/Visuals";
+import { T, useT } from "../../i18n";
+import { Narrated } from "../../narration/Narrated";
 
 function Review({ attemptId, categoryId }: { attemptId: string; categoryId: string }) {
+  const t = useT();
   const { data, error, loading } = useLoad(() => reviewAttempt(attemptId), attemptId);
   const navigate = useNavigate();
-  if (loading && !data) return <Spinner label="Loading your results" />;
+  if (loading && !data) return <Spinner label={t("Loading your results")} />;
   if (error) return <Alert tone="error">{error}</Alert>;
   if (!data) return null;
   return (
     <div className="space-y-5">
       <Card className="p-5 sm:p-6">
-        <p className="text-xs font-semibold tracking-wider text-muted uppercase">Review · {KIND_LABEL[data.assessment.kind]}</p>
+        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t("Review · {kind}", { kind: t(KIND_LABEL[data.assessment.kind]) })}</p>
         <h1 className="mt-1 font-display text-[30px] text-char-900">{data.assessment.title}</h1>
         <p className="mt-2 text-[15px] text-ink">
-          You scored <b>{data.score}%</b> ({data.correct} of {data.total}). The pass mark is {data.pass_percent}%.
+          <T
+            text="You scored {score} ({correct} of {total}). The pass mark is {pass}%."
+            vars={{ score: <b>{data.score}%</b>, correct: data.correct, total: data.total, pass: data.pass_percent }}
+          />
         </p>
         {!data.passed && (
           <p className="mt-2 text-sm text-muted">
-            Read why each answer was wrong below. Then you can retake it. Questions and their order change each time.
+            {t("Read why each answer was wrong below. Then you can retake it. Questions and their order change each time.")}
           </p>
         )}
       </Card>
@@ -43,11 +49,11 @@ function Review({ attemptId, categoryId }: { attemptId: string; categoryId: stri
       <div className="flex flex-col gap-2 sm:flex-row">
         {!data.passed && !data.invalidated && (
           <Button variant="primary" onClick={() => navigate(`/certifications/${categoryId}/assessments/${data.assessment.id}`)}>
-            Retake now
+            {t("Retake now")}
           </Button>
         )}
         <LinkButton to={`/certifications/${categoryId}`} variant="outline">
-          Back to the category
+          {t("Back to the category")}
         </LinkButton>
       </div>
     </div>
@@ -55,26 +61,30 @@ function Review({ attemptId, categoryId }: { attemptId: string; categoryId: stri
 }
 
 function MissedList({ missed }: { missed: ReviewResult["missed"] }) {
-  if (!missed.length) return <Alert tone="success">No missed questions. Nice work.</Alert>;
+  const t = useT();
+  if (!missed.length) return <Alert tone="success">{t("No missed questions. Nice work.")}</Alert>;
   return (
+    <Narrated title={t("Missed questions")} label="review">
     <Card>
       <ul className="divide-y divide-line">
         {missed.map((m, i) => (
           <li key={m.question_id} className="space-y-2 px-5 py-4">
-            <p className="text-xs font-semibold tracking-wider text-muted uppercase">Missed question {i + 1}</p>
+            <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t("Missed question {n}", { n: i + 1 })}</p>
             <QuestionPrompt prompt={m.prompt} className="font-semibold text-char-900" />
             <p className="flex items-start gap-1.5 text-sm text-red-700">
-              <CircleX className="mt-0.5 size-4 shrink-0" aria-hidden /> Your answer: {m.your_answer ?? "—"}
+              <CircleX className="mt-0.5 size-4 shrink-0" aria-hidden /> {t("Your answer: {answer}", { answer: m.your_answer ?? "—" })}
             </p>
             <p className="rounded-sm bg-char-50 p-3 text-sm leading-relaxed text-ink">{m.explanation}</p>
           </li>
         ))}
       </ul>
     </Card>
+    </Narrated>
   );
 }
 
 function Result({ result, categoryId, onReview }: { result: SubmitResult; categoryId: string; onReview: () => void }) {
+  const t = useT();
   return (
     <Card className="p-6 text-center sm:p-10">
       <div
@@ -87,26 +97,26 @@ function Result({ result, categoryId, onReview }: { result: SubmitResult; catego
       </div>
       <p className="mt-5 font-display text-[64px] leading-none text-char-900">{result.score}%</p>
       <p className="mt-2 text-muted">
-        {result.correct} of {result.total} correct · pass mark {result.pass_percent}%
+        {t("{correct} of {total} correct · pass mark {pass}%", { correct: result.correct, total: result.total, pass: result.pass_percent })}
       </p>
       <h1 className="mt-4 font-display text-[30px] text-char-900">
-        {result.newly_certified ? "You're certified!" : result.passed ? "Passed" : "Not passed yet"}
+        {result.newly_certified ? t("You're certified!") : result.passed ? t("Passed") : t("Not passed yet")}
       </h1>
       <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted">
         {result.newly_certified
-          ? "You've passed everything in this category. You're now authorized to sell it on your own."
+          ? t("You've passed everything in this category. You're now authorized to sell it on your own.")
           : result.passed
-            ? "Your score is saved. Keep going with the next step."
-            : "Review the questions you missed first, then you can retake it."}
+            ? t("Your score is saved. Keep going with the next step.")
+            : t("Review the questions you missed first, then you can retake it.")}
       </p>
       <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
         {result.missed > 0 && (
           <Button variant={result.passed ? "outline" : "primary"} onClick={onReview}>
-            Review missed questions
+            {t("Review missed questions")}
           </Button>
         )}
         <LinkButton to={`/certifications/${categoryId}`} variant={result.passed ? "primary" : "outline"}>
-          Back to the category
+          {t("Back to the category")}
         </LinkButton>
       </div>
     </Card>
@@ -114,6 +124,7 @@ function Result({ result, categoryId, onReview }: { result: SubmitResult; catego
 }
 
 function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: (r: SubmitResult) => void }) {
+  const t = useT();
   const questions = attempt.questions;
   const [answers, setAnswers] = useState<Record<string, string>>(attempt.answers);
   const firstOpen = Math.max(0, questions.findIndex((q) => !attempt.answers[q.id]));
@@ -163,10 +174,8 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
     <div className="space-y-5">
       <div>
         <div className="flex items-center justify-between text-sm font-semibold text-muted">
-          <span>
-            Question {index + 1} of {questions.length}
-          </span>
-          <span>{answered} answered</span>
+          <span>{t("Question {n} of {total}", { n: index + 1, total: questions.length })}</span>
+          <span>{t("{n} answered", { n: answered })}</span>
         </div>
         <div className="mt-2 flex gap-1" aria-hidden>
           {questions.map((x, i) => (
@@ -181,9 +190,14 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
         </div>
       </div>
 
+      {attempt.translation === "missing" && (
+        <Alert tone="info">{t("Some questions aren't translated yet, so they're shown in English.")}</Alert>
+      )}
+      {/* key: a fresh narrator bar for each question */}
+      <Narrated key={q.id} title={t("Question {n}", { n: index + 1 })} label="question">
       <Card className="p-5 sm:p-7">
         <QuestionPrompt as="h2" prompt={q.prompt} className="text-lg leading-snug font-semibold text-char-900 sm:text-xl" />
-        <fieldset className="mt-5 space-y-2.5" aria-label="Answers">
+        <fieldset className="mt-5 space-y-2.5" aria-label={t("Answers")}>
           {q.options.map((o) => {
             const selected = answers[q.id] === o.id;
             return (
@@ -210,38 +224,39 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
         <p className="mt-3 h-5 text-xs text-muted" aria-live="polite">
           {saving === q.id ? (
             <span className="inline-flex items-center gap-1">
-              <LoaderCircle className="size-3.5 animate-spin" /> Saving…
+              <LoaderCircle className="size-3.5 animate-spin" /> {t("Saving…")}
             </span>
           ) : answers[q.id] ? (
-            "Answer saved"
+            t("Answer saved")
           ) : null}
         </p>
         {error && <Alert tone="error">{error}</Alert>}
       </Card>
+      </Narrated>
 
       <div className="flex items-center justify-between gap-3">
         <Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)} icon={<ArrowLeft className="size-4" />}>
-          Back
+          {t("Back")}
         </Button>
         {index < questions.length - 1 ? (
           <Button variant="dark" onClick={() => setIndex((i) => i + 1)}>
-            Next <ArrowRight className="size-4" aria-hidden />
+            {t("Next")} <ArrowRight className="size-4" aria-hidden />
           </Button>
         ) : (
           <Button variant="primary" disabled={!allAnswered || saving !== null} onClick={() => setConfirm(true)} icon={<Send className="size-4" />}>
-            Submit
+            {t("Submit")}
           </Button>
         )}
       </div>
       {index === questions.length - 1 && !allAnswered && (
-        <p className="text-right text-sm text-muted">Answer every question to submit ({questions.length - answered} left).</p>
+        <p className="text-right text-sm text-muted">{t("Answer every question to submit ({n} left).", { n: questions.length - answered })}</p>
       )}
 
       <ConfirmDialog
         open={confirm}
-        title="Submit your answers?"
-        body={<p>You can't change your answers after submitting. Your score is saved either way.</p>}
-        confirmLabel="Submit"
+        title={t("Submit your answers?")}
+        body={<p>{t("You can't change your answers after submitting. Your score is saved either way.")}</p>}
+        confirmLabel={t("Submit")}
         busy={submitting}
         error={submitError}
         onConfirm={submit}
@@ -254,6 +269,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
 type Mode = { kind: "intro" } | { kind: "quiz"; attempt: AttemptPayload } | { kind: "result"; result: SubmitResult } | { kind: "review"; attemptId: string };
 
 export default function Assessment() {
+  const t = useT();
   const { category = "", assessmentId = "" } = useParams();
   const [params] = useSearchParams();
   const reviewId = params.get("review");
@@ -302,15 +318,15 @@ export default function Assessment() {
     );
   }
 
-  if (detail.loading && !detail.data) return <Spinner label="Loading" />;
+  if (detail.loading && !detail.data) return <Spinner label={t("Loading")} />;
   if (detail.error) return <Alert tone="error">{detail.error}</Alert>;
-  if (!item) return <Alert tone="error">That assessment isn't part of this category.</Alert>;
+  if (!item) return <Alert tone="error">{t("That assessment isn't part of this category.")}</Alert>;
 
   if (mode.kind === "quiz") {
     return (
       <div className="fade-in mx-auto max-w-3xl space-y-4">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[item.kind]}</p>
+          <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t(KIND_LABEL[item.kind])}</p>
           <h1 className="font-display text-[30px] text-char-900">{item.title}</h1>
         </div>
         <Quiz attempt={mode.attempt} onSubmitted={(result) => setMode({ kind: "result", result })} />
@@ -324,22 +340,22 @@ export default function Assessment() {
   return (
     <div className="fade-in mx-auto max-w-2xl space-y-5">
       <Link to={back} className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
-        <ArrowLeft className="size-4" aria-hidden /> Back
+        <ArrowLeft className="size-4" aria-hidden /> {t("Back")}
       </Link>
       <Card className="p-6 sm:p-8">
         <div className="mb-4 grid size-12 place-items-center rounded-sm bg-char-50 text-char-700">
           <ClipboardCheck className="size-6" aria-hidden />
         </div>
-        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[item.kind]}</p>
+        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t(KIND_LABEL[item.kind])}</p>
         <h1 className="mt-1 font-display text-[30px] leading-tight text-char-900">{item.title}</h1>
         {description && <p className="mt-2 text-[15px] text-muted">{description}</p>}
         <ul className="mt-5 space-y-2 text-[15px] text-ink">
-          <li>• {item.question_count} multiple-choice questions</li>
-          <li>• Pass mark: {item.pass_percent}%</li>
-          <li>• Each answer saves as you go, so you can leave and come back</li>
-          <li>• If you don't pass, review what you missed, then retake it</li>
+          <li>• {t("{n} multiple-choice questions", { n: item.question_count })}</li>
+          <li>• {t("Pass mark: {n}%", { n: item.pass_percent })}</li>
+          <li>• {t("Each answer saves as you go, so you can leave and come back")}</li>
+          <li>• {t("If you don't pass, review what you missed, then retake it")}</li>
         </ul>
-        {item.best_score !== null && <p className="mt-4 text-sm text-muted">Your best score so far: {item.best_score}%</p>}
+        {item.best_score !== null && <p className="mt-4 text-sm text-muted">{t("Your best score so far: {n}%", { n: item.best_score })}</p>}
 
         {startError && (
           <Alert tone="error" className="mt-5">
@@ -350,18 +366,18 @@ export default function Assessment() {
         <div className="mt-6">
           {canStart ? (
             <Button variant="primary" size="lg" loading={starting} onClick={start}>
-              {item.open_attempt_id ? "Resume" : item.state === "retake_available" ? "Start retake" : "Start"}
+              {item.open_attempt_id ? t("Resume") : item.state === "retake_available" ? t("Start retake") : t("Start")}
             </Button>
           ) : item.state === "passed" ? (
-            <Alert tone="success">You've passed this.</Alert>
+            <Alert tone="success">{t("You've passed this.")}</Alert>
           ) : item.state === "review_required" && item.last_attempt_id ? (
             <LinkButton to={`?review=${item.last_attempt_id}`} variant="dark">
-              Review missed questions first
+              {t("Review missed questions first")}
             </LinkButton>
           ) : item.state === "awaiting_content" ? (
-            <Alert tone="info">Your manager is adding this assessment.</Alert>
+            <Alert tone="info">{t("Your manager is adding this assessment.")}</Alert>
           ) : (
-            <Alert tone="info">{item.locked_reason ?? "This isn't unlocked yet."}</Alert>
+            <Alert tone="info">{item.locked_reason ?? t("This isn't unlocked yet.")}</Alert>
           )}
         </div>
       </Card>

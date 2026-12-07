@@ -5,10 +5,12 @@ import { Alert, Avatar, Badge, Card, Chips, EmptyState, LinkButton, PageHeader, 
 import { fetchDirectory } from "../../lib/admin";
 import { fromNow } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
+import { useT } from "../../i18n";
 
 type Filter = "all" | "active" | "deactivated";
 
 export default function Employees() {
+  const t = useT();
   const { data, error, loading } = useLoad(fetchDirectory);
   const [filter, setFilter] = useState<Filter>("active");
   const [query, setQuery] = useState("");
@@ -34,34 +36,34 @@ export default function Employees() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Employees"
-        subtitle="Everyone with a Sales Academy account."
+        title={t("Employees")}
+        subtitle={t("Everyone with a Sales Academy account.")}
         actions={
           <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
-            Invite employee
+            {t("Invite employee")}
           </LinkButton>
         }
       />
 
       <div className="space-y-3">
         <Chips<Filter>
-          label="Filter employees"
+          label={t("Filter employees")}
           value={filter}
           onChange={setFilter}
           options={[
-            { value: "active", label: "Active", count: counts.active },
-            { value: "deactivated", label: "Deactivated", count: counts.deactivated },
-            { value: "all", label: "All", count: counts.all },
+            { value: "active", label: t("Active"), count: counts.active },
+            { value: "deactivated", label: t("Deactivated"), count: counts.deactivated },
+            { value: "all", label: t("All"), count: counts.all },
           ]}
         />
         <label className="relative block">
-          <span className="sr-only">Search employees</span>
+          <span className="sr-only">{t("Search employees")}</span>
           <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name or email"
+            placeholder={t("Search by name or email")}
             className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none"
           />
         </label>
@@ -75,18 +77,18 @@ export default function Employees() {
         ) : rows.length === 0 ? (
           <EmptyState
             icon={<Users className="size-7" />}
-            title={employees.length === 0 ? "No employees yet" : "Nothing matches"}
+            title={employees.length === 0 ? t("No employees yet") : t("Nothing matches")}
             action={
               employees.length === 0 ? (
                 <LinkButton to="/admin/invitations?new=1" variant="primary" icon={<UserPlus className="size-4.5" />}>
-                  Invite your first employee
+                  {t("Invite your first employee")}
                 </LinkButton>
               ) : undefined
             }
           >
             {employees.length === 0
-              ? "People show up here once they accept their invitation."
-              : "Try a different filter or search."}
+              ? t("People show up here once they accept their invitation.")
+              : t("Try a different filter or search.")}
           </EmptyState>
         ) : (
           <ul className="divide-y divide-line">
@@ -100,12 +102,12 @@ export default function Employees() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate font-semibold text-char-900">{p.full_name || p.email}</p>
-                      {p.status === "deactivated" && <Badge tone="gray">Deactivated</Badge>}
+                      {p.status === "deactivated" && <Badge tone="gray">{t("deactivated")}</Badge>}
                     </div>
                     <p className="truncate text-sm text-muted">{p.email}</p>
                   </div>
                   <div className="hidden text-right text-sm sm:block">
-                    <p className="text-muted">Last sign-in</p>
+                    <p className="text-muted">{t("Last sign-in")}</p>
                     <p className="font-semibold text-char-800">{fromNow(p.last_sign_in_at)}</p>
                   </div>
                   <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />

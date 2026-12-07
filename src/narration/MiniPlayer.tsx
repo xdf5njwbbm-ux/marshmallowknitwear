@@ -3,12 +3,15 @@ import { useState } from "react";
 import { cx } from "../components/ui";
 import { useNarration } from "./NarrationProvider";
 import { RATES } from "./speech";
+import { useLanguage, useT } from "../i18n";
 
 const btn =
   "grid size-10 shrink-0 place-items-center rounded-full text-char-800 transition-colors hover:bg-char-50 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
 
 /** The narrator's controls, docked at the bottom of the screen while a page is being read. */
 export function MiniPlayer() {
+  const t = useT();
+  const language = useLanguage();
   const n = useNarration();
   const [openSettings, setOpenSettings] = useState(false);
   if (n.status === "idle") return null;
@@ -19,7 +22,7 @@ export function MiniPlayer() {
   return (
     <div
       role="region"
-      aria-label="Narration player"
+      aria-label={t("Narration player")}
       className="narration-player fixed inset-x-3 bottom-[5.75rem] z-40 mx-auto max-w-2xl lg:bottom-6"
     >
       <div className="overflow-hidden rounded-[6px] border border-line bg-white/97 shadow-[0_18px_44px_-14px_rgb(0_0_0/0.35)] backdrop-blur">
@@ -30,7 +33,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={playing ? n.pause : n.resume}
-            aria-label={playing ? "Pause" : n.status === "done" ? "Play again" : "Resume"}
+            aria-label={playing ? t("Pause") : n.status === "done" ? t("Play again") : t("Resume")}
             className="grid size-11 shrink-0 place-items-center rounded-full bg-teal-700 text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
           >
             {playing ? (
@@ -45,14 +48,16 @@ export function MiniPlayer() {
               {n.error
                 ? n.error
                 : n.status === "done"
-                  ? "Finished. Press play to hear it again."
-                  : `${playing ? "Reading" : "Paused"} · part ${n.block + 1} of ${n.blocks}`}
+                  ? t("Finished. Press play to hear it again.")
+                  : playing
+                    ? t("Reading · part {n} of {total}", { n: n.block + 1, total: n.blocks })
+                    : t("Paused · part {n} of {total}", { n: n.block + 1, total: n.blocks })}
             </p>
           </div>
           <button
             type="button"
             onClick={() => n.skip(-1)}
-            aria-label="Previous paragraph"
+            aria-label={t("Previous paragraph")}
             className={cx(btn, "hidden sm:grid")}
           >
             <SkipBack className="size-[18px]" aria-hidden />
@@ -60,24 +65,24 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={() => n.skip(1)}
-            aria-label="Next paragraph"
+            aria-label={t("Next paragraph")}
             className={cx(btn, "hidden sm:grid")}
           >
             <SkipForward className="size-[18px]" aria-hidden />
           </button>
-          <button type="button" onClick={n.replay} aria-label="Replay from the beginning" className={btn}>
+          <button type="button" onClick={n.replay} aria-label={t("Replay from the beginning")} className={btn}>
             <RotateCcw className="size-[18px]" aria-hidden />
           </button>
           <button
             type="button"
             onClick={() => setOpenSettings((o) => !o)}
-            aria-label="Speed, volume and voice"
+            aria-label={t("Speed, volume and voice")}
             aria-expanded={openSettings}
             className={cx(btn, openSettings && "bg-teal-50 text-teal-800")}
           >
             <Settings2 className="size-[18px]" aria-hidden />
           </button>
-          <button type="button" onClick={n.stop} aria-label="Stop listening" className={btn}>
+          <button type="button" onClick={n.stop} aria-label={t("Stop listening")} className={btn}>
             <X className="size-[18px]" aria-hidden />
           </button>
         </div>
@@ -85,7 +90,7 @@ export function MiniPlayer() {
         {openSettings && (
           <div className="grid gap-4 border-t border-line px-4 py-4 sm:grid-cols-2">
             <fieldset>
-              <legend className="text-xs font-bold tracking-[0.12em] text-muted uppercase">Speed</legend>
+              <legend className="text-xs font-bold tracking-[0.12em] text-muted uppercase">{t("Speed")}</legend>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {RATES.map((r) => (
                   <button
@@ -106,12 +111,12 @@ export function MiniPlayer() {
               </div>
             </fieldset>
             <label className="block">
-              <span className="text-xs font-bold tracking-[0.12em] text-muted uppercase">Volume</span>
+              <span className="text-xs font-bold tracking-[0.12em] text-muted uppercase">{t("Volume")}</span>
               <span className="mt-2 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => n.setVolume(n.settings.volume > 0 ? 0 : 1)}
-                  aria-label={n.settings.volume > 0 ? "Mute" : "Unmute"}
+                  aria-label={n.settings.volume > 0 ? t("Mute") : t("Unmute")}
                   className="text-char-700 hover:text-teal-800"
                 >
                   {n.settings.volume > 0 ? (
@@ -127,19 +132,19 @@ export function MiniPlayer() {
                   step={0.1}
                   value={n.settings.volume}
                   onChange={(e) => n.setVolume(Number(e.target.value))}
-                  aria-label="Narration volume"
+                  aria-label={t("Narration volume")}
                   className="w-full accent-teal-700"
                 />
               </span>
             </label>
             <label className="block sm:col-span-2">
-              <span className="text-xs font-bold tracking-[0.12em] text-muted uppercase">Voice</span>
+              <span className="text-xs font-bold tracking-[0.12em] text-muted uppercase">{t("Voice")}</span>
               <select
-                value={n.settings.voice ?? ""}
+                value={n.settings.voices[language] ?? ""}
                 onChange={(e) => n.setVoice(e.target.value || null)}
                 className="mt-2 h-10 w-full rounded-[3px] border border-line bg-white px-2.5 text-sm text-ink focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none"
               >
-                <option value="">Most natural voice on this device (recommended)</option>
+                <option value="">{t("Most natural voice on this device (recommended)")}</option>
                 {n.voices.map((v) => (
                   <option key={v.uri} value={v.uri}>
                     {v.name}
@@ -147,8 +152,7 @@ export function MiniPlayer() {
                 ))}
               </select>
               <span className="mt-1.5 block text-xs leading-relaxed text-muted">
-                Your choice is remembered on this device. Voices marked Natural, Premium or Enhanced sound the most
-                lifelike. On a phone, the volume buttons also control the narrator.
+                {t("Your choice is remembered on this device. Voices marked Natural, Premium or Enhanced sound the most lifelike. On a phone, the volume buttons also control the narrator.")}
               </span>
             </label>
           </div>

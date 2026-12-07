@@ -5,6 +5,8 @@ import { BrandBand, Wordmark } from "../../components/Brand";
 import { Alert, Button, FullScreenSpinner, cx } from "../../components/ui";
 import { fetchOnboarding, type OnboardingStatus } from "../../lib/onboarding";
 import { useLoad } from "../../lib/useLoad";
+import { msg, useT } from "../../i18n";
+import { LanguageSwitch } from "../../components/LanguageSwitch";
 
 export type OnboardingContext = {
   status: OnboardingStatus;
@@ -14,8 +16,8 @@ export type OnboardingContext = {
 export const useOnboarding = () => useOutletContext<OnboardingContext>();
 
 const STEPS = [
-  { path: "/introduction", label: "Welcome" },
-  { path: "/introduction/about-you", label: "About you" },
+  { path: "/introduction", label: msg("Welcome") },
+  { path: "/introduction/about-you", label: msg("About you") },
 ];
 
 /**
@@ -23,6 +25,7 @@ const STEPS = [
  * to sign out. Employees who've finished can reopen it to watch the video again or read what they wrote.
  */
 export default function OnboardingLayout() {
+  const t = useT();
   const { signOut } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -34,7 +37,7 @@ export default function OnboardingLayout() {
       <div className="mx-auto max-w-md px-5 py-16">
         <Alert tone="error">{error}</Alert>
         <Button className="mt-6 w-full" onClick={() => void reload()}>
-          Try again
+          {t("Try again")}
         </Button>
       </div>
     );
@@ -54,12 +57,13 @@ export default function OnboardingLayout() {
               className="inline-flex items-center gap-1.5 rounded-[3px] px-2 py-2 text-sm font-semibold whitespace-nowrap text-char-700 hover:bg-char-50 hover:text-teal-800"
             >
               <ArrowLeft className="size-4" aria-hidden />
-              <span className="hidden md:inline">My Sales Certifications</span>
-              <span className="md:hidden">Back</span>
+              <span className="hidden md:inline">{t("My Sales Certifications")}</span>
+              <span className="md:hidden">{t("Back")}</span>
             </Link>
           </div>
-          <div className="flex items-center gap-4">
-            <ol className="hidden items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase lg:flex" aria-label="Introduction steps">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <LanguageSwitch compact />
+            <ol className="hidden items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase lg:flex" aria-label={t("Introduction steps")}>
               {STEPS.map((s, i) => (
                 <li key={s.path} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden className="h-px w-6 bg-line" />}
@@ -72,7 +76,7 @@ export default function OnboardingLayout() {
                     {i + 1}
                   </span>
                   <span className={i === current ? "text-teal-800" : "text-muted"} aria-current={i === current ? "step" : undefined}>
-                    {s.label}
+                    {t(s.label)}
                   </span>
                 </li>
               ))}
@@ -85,8 +89,8 @@ export default function OnboardingLayout() {
               className="inline-flex items-center gap-1.5 rounded-[3px] px-2 py-2 text-sm font-semibold text-muted hover:bg-char-50 hover:text-char-900"
             >
               <LogOut className="size-4" aria-hidden />
-              <span className="hidden sm:inline">Sign out</span>
-              <span className="sr-only sm:hidden">Sign out</span>
+              <span className="hidden sm:inline">{t("Sign out")}</span>
+              <span className="sr-only sm:hidden">{t("Sign out")}</span>
             </button>
           </div>
         </div>

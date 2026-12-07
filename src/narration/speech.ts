@@ -1,6 +1,9 @@
 // Narration: turns the text on a learning page into spoken sentences, and speaks them with the most natural voice the
 // device offers. Everything a voice needs goes through the Engine below, so a studio voice (pre-generated audio) can
-// replace the device voice later without touching the pages.
+// replace the device voice later without touching the pages. Pages are read in the language they're shown in: English
+// pages with an English voice, Spanish pages with a Latin American Spanish voice (see i18n/).
+// (No imports: the tests run this file directly in Node.)
+export type Language = "en" | "es";
 
 export type NarrationMode = "read" | "listen" | "both";
 
@@ -8,8 +11,8 @@ export type NarrationSettings = {
   mode: NarrationMode;
   rate: number;
   volume: number;
-  /** The chosen device voice (its voiceURI), or null for the best one available. */
-  voice: string | null;
+  /** The chosen device voice for each language (its voiceURI), or null for the best one available. */
+  voices: Record<Language, string | null>;
 };
 
 export const RATES = [0.75, 0.9, 1, 1.15, 1.3, 1.5];
@@ -19,18 +22,21 @@ const DEFAULTS: NarrationSettings = {
   mode: "read",
   rate: 1,
   volume: 1,
-  voice: null,
+  voices: { en: null, es: null },
 };
 
 export function loadSettings(): NarrationSettings {
   try {
     const raw = window.localStorage.getItem(STORE_KEY);
-    const saved = raw ? (JSON.parse(raw) as Partial<NarrationSettings>) : {};
+    const saved = raw ? (JSON.parse(raw) as Partial<NarrationSettings> & { voice?: unknown }) : {};
+    const voices = (saved.voices ?? {}) as Partial<Record<Language, unknown>>;
+    const pick = (v: unknown) => (typeof v === "string" ? v : null);
     return {
       mode: saved.mode === "listen" || saved.mode === "both" ? saved.mode : "read",
       rate: typeof saved.rate === "number" && saved.rate >= 0.5 && saved.rate <= 2 ? saved.rate : 1,
       volume: typeof saved.volume === "number" && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 1,
-      voice: typeof saved.voice === "string" ? saved.voice : null,
+      // Settings saved before Spanish narration had one English voice.
+      voices: { en: pick(voices.en ?? saved.voice), es: pick(voices.es) },
     };
   } catch {
     return { ...DEFAULTS };
@@ -52,13 +58,23 @@ export function saveSettings(s: NarrationSettings) {
 export const speechSupported = () =>
   typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
 
-/** Higher is more natural-sounding. Neural ("Natural", "Online", "Premium", "Enhanced") voices first. */
-function voiceScore(v: SpeechSynthesisVoice) {
+/**
+ * Higher is more natural-sounding. Neural ("Natural", "Online", "Premium", "Enhanced") voices first. For Spanish,
+ * Latin American voices (US Spanish, Mexico, then the rest of Latin America) come before Spain's.
+ */
+function voiceScore(v: SpeechSynthesisVoice, language: Language) {
   const name = v.name.toLowerCase();
   const lang = v.lang.toLowerCase().replace("_", "-");
-  if (!lang.startsWith("en")) return -1;
+  if (!lang.startsWith(language)) return -1;
   let score = 0;
-  if (lang === "en-us") score += 30;
+  if (language === "es") {
+    if (lang === "es-us") score += 30;
+    else if (lang === "es-mx" || lang === "es-419") score += 28;
+    else if (lang !== "es-es") score += 20;
+    else score += 8;
+    if (/^google español de estados unidos$/.test(name)) score += 35;
+    if (/\b(paulina|paloma|dalia|alonso|jorge|juan|marisol|sabina|camila|renata|ximena|gonzalo|elena)\b/.test(name)) score += 18;
+  } else if (lang === "en-us") score += 30;
   else if (lang === "en-gb" || lang === "en-ca" || lang === "en-au") score += 15;
   if (/natural|neural/.test(name)) score += 60;
   if (/premium/.test(name)) score += 55;
@@ -80,16 +96,17 @@ function voiceScore(v: SpeechSynthesisVoice) {
   return score;
 }
 
-export function rankedVoices(): SpeechSynthesisVoice[] {
+/** The device's voices for a language, most natural first. */
+export function rankedVoices(language: Language): SpeechSynthesisVoice[] {
   if (!speechSupported()) return [];
   return window.speechSynthesis
     .getVoices()
-    .filter((v) => voiceScore(v) >= 0)
-    .sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
+    .filter((v) => voiceScore(v, language) >= 0)
+    .sort((a, b) => voiceScore(b, language) - voiceScore(a, language) || a.name.localeCompare(b.name));
 }
 
-export function pickVoice(preferred: string | null): SpeechSynthesisVoice | null {
-  const voices = rankedVoices();
+export function pickVoice(preferred: string | null, language: Language): SpeechSynthesisVoice | null {
+  const voices = rankedVoices(language);
   return voices.find((v) => v.voiceURI === preferred) ?? voices[0] ?? null;
 }
 
@@ -114,12 +131,17 @@ export type SpeakOptions = {
   rate: number;
   volume: number;
   voice: string | null;
+  /** The language of the text: picks the voice and how it's pronounced. */
+  language: Language;
 };
 
 export type Engine = {
   available: () => boolean;
-  /** Speaks one sentence. onEnd fires when it finishes on its own (not when cancelled). */
-  speak: (text: string, opts: SpeakOptions, onEnd: () => void, onError: (message: string) => void) => void;
+  /**
+   * Speaks one sentence. onEnd fires when it finishes on its own (not when cancelled). onError gets "blocked" when the
+   * browser needs a tap before it will speak, otherwise "failed".
+   */
+  speak: (text: string, opts: SpeakOptions, onEnd: () => void, onError: (problem: "blocked" | "failed") => void) => void;
   cancel: () => void;
 };
 
@@ -131,12 +153,12 @@ export const deviceVoice: Engine = {
     const synth = window.speechSynthesis;
     const mine = ++generation;
     const u = new SpeechSynthesisUtterance(text);
-    const voice = pickVoice(opts.voice);
+    const voice = pickVoice(opts.voice, opts.language);
     if (voice) {
       u.voice = voice;
       u.lang = voice.lang;
     } else {
-      u.lang = "en-US";
+      u.lang = opts.language === "es" ? "es-US" : "en-US";
     }
     u.rate = opts.rate;
     u.volume = opts.volume;
@@ -146,11 +168,7 @@ export const deviceVoice: Engine = {
     };
     u.onerror = (e) => {
       if (mine !== generation || e.error === "interrupted" || e.error === "canceled") return;
-      onError(
-        e.error === "not-allowed"
-          ? "Tap play to start listening."
-          : "The voice stopped unexpectedly. Press play to continue.",
-      );
+      onError(e.error === "not-allowed" ? "blocked" : "failed");
     };
     // Some browsers stay paused after an earlier pause; make sure speech can start.
     if (synth.paused) synth.resume();
@@ -192,7 +210,7 @@ const visible = (el: Element) => {
 };
 
 /** Everything a reader sees in `root`, as blocks (paragraphs, headings, list items, table rows) in reading order. */
-export function readBlocks(root: HTMLElement): Block[] {
+export function readBlocks(root: HTMLElement, language: Language = "en"): Block[] {
   const blocks = new Map<HTMLElement, Block>();
   const order: Block[] = [];
   const lastCell = new Map<HTMLElement, Element | null>();
@@ -239,16 +257,17 @@ export function readBlocks(root: HTMLElement): Block[] {
     });
     b.text += value;
   }
-  return order.map((b) => ({ ...b, sentences: splitSentences(b.text) })).filter((b) => b.sentences.length > 0);
+  return order.map((b) => ({ ...b, sentences: splitSentences(b.text, language) })).filter((b) => b.sentences.length > 0);
 }
 
 const MAX_SENTENCE = 240;
 
-function splitSentences(text: string): Sentence[] {
+function splitSentences(text: string, language: Language): Sentence[] {
+  const speak = language === "es" ? toSpeechEs : toSpeech;
   const spans: { start: number; end: number }[] = [];
   const Segmenter = (Intl as unknown as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
   if (Segmenter) {
-    for (const s of new Segmenter("en", { granularity: "sentence" }).segment(text)) {
+    for (const s of new Segmenter(language, { granularity: "sentence" }).segment(text)) {
       spans.push({ start: s.index, end: s.index + s.segment.length });
     }
   } else {
@@ -270,16 +289,16 @@ function splitSentences(text: string): Sentence[] {
       );
       const at = cut > 60 ? start + cut + 1 : start + chunk.lastIndexOf(" ");
       if (at <= start) break;
-      out.push({ start, end: at, speech: toSpeech(text.slice(start, at)) });
+      out.push({ start, end: at, speech: speak(text.slice(start, at)) });
       start = at;
     }
     out.push({
       start,
       end: span.end,
-      speech: toSpeech(text.slice(start, span.end)),
+      speech: speak(text.slice(start, span.end)),
     });
   }
-  return out.filter((s) => /[a-z0-9]/i.test(s.speech));
+  return out.filter((s) => /[a-z0-9áéíóúñü]/i.test(s.speech));
 }
 
 const DIRECTIONS: Record<string, string> = {
@@ -309,6 +328,36 @@ export function toSpeech(raw: string): string {
     .replace(/\s&\s/g, " and ")
     .replace(/[·•|]/g, ",")
     .replace(/\s*[→⟶]\s*/g, " to ")
+    .replace(/[*_#`>]+/g, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/,\s*,/g, ",")
+    .trim();
+}
+
+const DIRECTIONS_ES: Record<string, string> = {
+  W: "de ancho",
+  D: "de profundidad",
+  H: "de alto",
+  L: "de largo",
+};
+
+/** toSpeech for Spanish pages: "60\" x 80\"" is read "60 pulgadas por 80 pulgadas". */
+export function toSpeechEs(raw: string): string {
+  return raw
+    .replace(/\s+/g, " ")
+    .replace(/(\d+(?:[.,]\d+)?)\s*["”″]\s*([WDHL])\b/g, (_, n, d) => `${n} pulgadas ${DIRECTIONS_ES[d]}`)
+    .replace(/(\d+(?:[.,]\d+)?)\s*["”″]\s*[x×]\s*/g, "$1 pulgadas por ")
+    .replace(/(\d+(?:[.,]\d+)?)\s*["”″]/g, "$1 pulgadas")
+    .replace(/(\d+(?:[.,]\d+)?)\s*['’′](?=[\s,.;)]|$)/g, "$1 pies")
+    .replace(/(\d)\s*[x×]\s*(\d)/g, "$1 por $2")
+    .replace(/(pulgadas(?: de (?:ancho|profundidad|alto|largo))?)\s+[x×]\s+/g, "$1 por ")
+    .replace(/(\d+(?:[.,]\d+)?)\s*lbs?\b/gi, "$1 libras")
+    .replace(/(\d+(?:[.,]\d+)?)\s*°/g, "$1 grados")
+    .replace(/\bp\.\s?ej\.,?/gi, "por ejemplo,")
+    .replace(/\bvs\.?(?=\s)/gi, "frente a")
+    .replace(/\s&\s/g, " y ")
+    .replace(/[·•|]/g, ",")
+    .replace(/\s*[→⟶]\s*/g, " a ")
     .replace(/[*_#`>]+/g, "")
     .replace(/\s+([,.;:!?])/g, "$1")
     .replace(/,\s*,/g, ",")

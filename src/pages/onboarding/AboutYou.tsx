@@ -15,26 +15,28 @@ import {
 } from "../../lib/onboarding";
 import { friendly } from "../../lib/supabase";
 import { useOnboarding } from "./OnboardingLayout";
+import { useT } from "../../i18n";
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
 function SaveIndicator({ state }: { state: SaveState }) {
-  if (state === "idle") return <span className="text-muted">Your answers save as you type.</span>;
+  const t = useT();
+  if (state === "idle") return <span className="text-muted">{t("Your answers save as you type.")}</span>;
   if (state === "saving")
     return (
       <span className="inline-flex items-center gap-1.5 text-muted">
-        <Loader2 className="size-4 animate-spin" aria-hidden /> Saving…
+        <Loader2 className="size-4 animate-spin" aria-hidden /> {t("Saving…")}
       </span>
     );
   if (state === "error")
     return (
       <span className="inline-flex items-center gap-1.5 text-red-700">
-        <CloudOff className="size-4" aria-hidden /> Not saved yet. Check your connection.
+        <CloudOff className="size-4" aria-hidden /> {t("Not saved yet. Check your connection.")}
       </span>
     );
   return (
     <span className="inline-flex items-center gap-1.5 text-teal-800">
-      <Check className="size-4" aria-hidden /> Saved. You can come back and finish later.
+      <Check className="size-4" aria-hidden /> {t("Saved. You can come back and finish later.")}
     </span>
   );
 }
@@ -44,6 +46,7 @@ function SaveIndicator({ state }: { state: SaveState }) {
  * (lib/onboarding.ts). After it's submitted, the page shows what they wrote.
  */
 export default function AboutYou() {
+  const t = useT();
   const { status } = useOnboarding();
   const done = status.step === "complete";
   const navigate = useNavigate();
@@ -125,33 +128,30 @@ export default function AboutYou() {
         viewTransition
         className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:text-teal-800 hover:underline"
       >
-        <ArrowLeft className="size-4" aria-hidden /> Watch the welcome video again
+        <ArrowLeft className="size-4" aria-hidden /> {t("Watch the welcome video again")}
       </Link>
 
       <section className="mt-6 text-center">
-        <p className="intro-rise eyebrow font-bold text-gold-700">Step 2 of 2</p>
+        <p className="intro-rise eyebrow font-bold text-gold-700">{t("Step 2 of 2")}</p>
         <h1
           className="intro-headline title-rule title-rule-center mt-5 font-display text-[44px] leading-[1] font-semibold tracking-[0.02em] text-teal-800 uppercase sm:text-[68px] lg:text-[80px]"
           style={{ animationDelay: "120ms" }}
         >
-          Now tell me about yourself
+          {t("Now tell me about yourself")}
         </h1>
         <div
           className="intro-rise mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed text-char-700 sm:text-lg"
           style={{ animationDelay: "420ms" }}
         >
           <Narrated
-            title="Now tell me about yourself"
+            title={t("Now tell me about yourself")}
             label="page"
             barClassName="mx-auto w-fit justify-center text-left"
           >
             <div className="space-y-4">
+              <p>{t("Every great team is made up of individuals with different personalities, interests, and experiences.")}</p>
               <p>
-                Every great team is made up of individuals with different personalities, interests, and experiences.
-              </p>
-              <p>
-                We'd love to learn a little more about you outside of work. This isn't a job interview or a test. It's
-                simply an opportunity for us to get to know you as a person and help make you feel welcome.
+                {t("We'd love to learn a little more about you outside of work. This isn't a job interview or a test. It's simply an opportunity for us to get to know you as a person and help make you feel welcome.")}
               </p>
             </div>
           </Narrated>
@@ -182,10 +182,10 @@ export default function AboutYou() {
                     htmlFor={`q-${q.key}`}
                     className="block font-display text-[22px] leading-snug text-char-900 sm:text-2xl"
                   >
-                    {q.title}
+                    {t(q.title)}
                   </label>
                   <p id={`q-${q.key}-hint`} className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                    {q.description}
+                    {t(q.description)}
                   </p>
                 </div>
               </div>
@@ -194,7 +194,7 @@ export default function AboutYou() {
                 value={answers[q.key]}
                 onChange={(e) => update(q.key, e.target.value)}
                 readOnly={done}
-                placeholder={q.placeholder}
+                placeholder={t(q.placeholder)}
                 rows={5}
                 maxLength={MAX_ANSWER}
                 aria-describedby={`q-${q.key}-hint${invalid ? ` q-${q.key}-error` : ""}`}
@@ -208,12 +208,12 @@ export default function AboutYou() {
               <div className="mt-2 flex justify-between gap-3 text-xs">
                 {invalid ? (
                   <p id={`q-${q.key}-error`} className="font-semibold text-red-700">
-                    Add a few words here before you finish.
+                    {t("Add a few words here before you finish.")}
                   </p>
                 ) : (
                   <span />
                 )}
-                {left < 300 && <span className="text-muted">{left} characters left</span>}
+                {left < 300 && <span className="text-muted">{t("{n} characters left", { n: left })}</span>}
               </div>
             </div>
           );
@@ -221,8 +221,7 @@ export default function AboutYou() {
 
         <div className="rounded-[3px] bg-sand-100 px-6 py-8 text-center sm:px-10">
           <p className="mx-auto max-w-xl font-display text-[22px] leading-snug text-char-900 italic sm:text-2xl">
-            Thank you for taking the time to introduce yourself! We're excited to have you here and look forward to
-            getting to know you better. Welcome aboard!
+            {t("Thank you for taking the time to introduce yourself! We're excited to have you here and look forward to getting to know you better. Welcome aboard!")}
           </p>
         </div>
 
@@ -230,8 +229,8 @@ export default function AboutYou() {
           {showErrors && missing.length > 0 && (
             <Alert tone="warning" className="w-full max-w-lg">
               {missing.length === 1
-                ? "One question still needs an answer."
-                : `${missing.length} questions still need an answer.`}
+                ? t("One question still needs an answer.")
+                : t("{n} questions still need an answer.", { n: missing.length })}
             </Alert>
           )}
           {error && (
@@ -242,7 +241,9 @@ export default function AboutYou() {
           {done ? (
             <>
               <p className="text-sm font-semibold text-muted">
-                You finished your introduction{status.completed_at ? ` on ${formatDate(status.completed_at)}` : ""}.
+                {status.completed_at
+                  ? t("You finished your introduction on {date}.", { date: formatDate(status.completed_at) })
+                  : t("You finished your introduction.")}
               </p>
               <LinkButton
                 to="/home"
@@ -251,7 +252,7 @@ export default function AboutYou() {
                 size="lg"
                 className="h-auto min-h-14 w-full max-w-lg px-6 py-3.5 text-[14px] leading-snug tracking-[0.14em] uppercase"
               >
-                Back to My Sales Certifications <ArrowRight className="size-5" aria-hidden />
+                {t("Back to My Sales Certifications")} <ArrowRight className="size-5" aria-hidden />
               </LinkButton>
             </>
           ) : (
@@ -262,7 +263,7 @@ export default function AboutYou() {
               loading={busy}
               className="h-auto min-h-14 w-full max-w-lg px-6 py-3.5 text-[14px] leading-snug tracking-[0.14em] uppercase"
             >
-              Complete introduction &amp; start training
+              {t("Complete introduction & start training")}
             </Button>
           )}
           {!done && (

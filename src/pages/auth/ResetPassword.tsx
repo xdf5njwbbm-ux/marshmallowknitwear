@@ -6,10 +6,13 @@ import { PasswordField } from "../../components/PasswordField";
 import { Alert, Button, Field, Spinner } from "../../components/ui";
 import { callFunction, friendly, supabase } from "../../lib/supabase";
 import { useHashToken } from "../../lib/useHashToken";
+import { useT } from "../../i18n";
+import { serverMessage } from "../../i18n/server";
 
 type Check = { valid: true; email: string } | { valid: false; reason: string; message: string };
 
 export default function ResetPassword() {
+  const t = useT();
   const token = useHashToken();
   const navigate = useNavigate();
   const [check, setCheck] = useState<Check | null>(null);
@@ -22,7 +25,7 @@ export default function ResetPassword() {
 
   useEffect(() => {
     if (!token) {
-      setCheck({ valid: false, reason: "invalid", message: "This page needs the link from your reset email." });
+      setCheck({ valid: false, reason: "invalid", message: t("This page needs the link from your reset email.") });
       return;
     }
     callFunction<Check>("password-reset", { action: "check", token })
@@ -32,31 +35,31 @@ export default function ResetPassword() {
 
   if (loadError) {
     return (
-      <AuthLayout title="Couldn't open your reset link">
+      <AuthLayout title={t("Couldn't open your reset link")}>
         <Alert tone="error">{loadError}</Alert>
         <Button className="mt-6 w-full" onClick={() => window.location.reload()}>
-          Try again
+          {t("Try again")}
         </Button>
       </AuthLayout>
     );
   }
   if (!check) {
     return (
-      <AuthLayout title="Checking your link">
-        <Spinner label="Checking your link" />
+      <AuthLayout title={t("Checking your link")}>
+        <Spinner label={t("Checking your link")} />
       </AuthLayout>
     );
   }
   if (!check.valid) {
     return (
-      <AuthLayout title="This link can't be used">
-        <Alert tone="warning">{check.message}</Alert>
+      <AuthLayout title={t("This link can't be used")}>
+        <Alert tone="warning">{serverMessage(check.message)}</Alert>
         <div className="mt-6 flex gap-5 text-sm font-semibold">
           <Link to="/forgot-password" className="text-char-700 underline-offset-4 hover:underline">
-            Request a new link
+            {t("Request a new link")}
           </Link>
           <Link to="/sign-in" className="text-char-700 underline-offset-4 hover:underline">
-            Sign in
+            {t("Sign in")}
           </Link>
         </div>
       </AuthLayout>
@@ -80,7 +83,7 @@ export default function ResetPassword() {
       await supabase.auth.signOut();
       const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
       if (signInError) {
-        navigate("/sign-in", { replace: true, state: { notice: "Password updated. Sign in with your new password." } });
+        navigate("/sign-in", { replace: true, state: { notice: t("Password updated. Sign in with your new password.") } });
         return;
       }
       navigate("/", { replace: true });
@@ -91,27 +94,27 @@ export default function ResetPassword() {
   };
 
   return (
-    <AuthLayout title="Set a new password" subtitle="Choose a password you don't use anywhere else.">
+    <AuthLayout title={t("Set a new password")} subtitle={t("Choose a password you don't use anywhere else.")}>
       <form onSubmit={submit} className="space-y-5" noValidate>
-        <Field label="Email" value={check.email} readOnly autoComplete="username" />
+        <Field label={t("Email")} value={check.email} readOnly autoComplete="username" />
         <PasswordField
-          label="New password"
+          label={t("New password")}
           value={password}
           onChange={setPassword}
           autoComplete="new-password"
           showRules
-          error={touched && weak ? weak : null}
+          error={touched && weak ? serverMessage(weak) : null}
         />
         <PasswordField
-          label="Confirm new password"
+          label={t("Confirm new password")}
           value={confirm}
           onChange={setConfirm}
           autoComplete="new-password"
-          error={(confirm && confirm !== password) || (touched && confirm !== password) ? "The passwords don't match." : null}
+          error={(confirm && confirm !== password) || (touched && confirm !== password) ? t("The passwords don't match.") : null}
         />
         {error && <Alert tone="error">{error}</Alert>}
         <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy}>
-          Save password and sign in
+          {t("Save password and sign in")}
         </Button>
       </form>
     </AuthLayout>

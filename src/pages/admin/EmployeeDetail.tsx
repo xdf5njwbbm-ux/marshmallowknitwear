@@ -9,14 +9,16 @@ import { formatDate, formatDateTime, fromNow } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
 import type { DirectoryEntry, IssuedLink } from "../../lib/types";
 import { useLoad } from "../../lib/useLoad";
+import { T, useT } from "../../i18n";
 
 function RenameDialog({ person, onClose, onSaved }: { person: DirectoryEntry; onClose: () => void; onSaved: () => void }) {
+  const t = useT();
   const [name, setName] = useState(person.full_name);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const save = async (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return setError("Enter a name.");
+    if (!name.trim()) return setError(t("Enter a name."));
     setBusy(true);
     try {
       await renameEmployee(person.id, name.trim());
@@ -27,16 +29,16 @@ function RenameDialog({ person, onClose, onSaved }: { person: DirectoryEntry; on
     }
   };
   return (
-    <Modal open onClose={onClose} title="Edit name">
+    <Modal open onClose={onClose} title={t("Edit name")}>
       <form onSubmit={save} className="space-y-4">
-        <Field label="Name" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />
+        <Field label={t("Name")} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />
         {error && <Alert tone="error">{error}</Alert>}
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" loading={busy}>
-            Save
+            {t("Save")}
           </Button>
         </div>
       </form>
@@ -45,6 +47,7 @@ function RenameDialog({ person, onClose, onSaved }: { person: DirectoryEntry; on
 }
 
 export default function EmployeeDetail() {
+  const t = useT();
   const { id = "" } = useParams();
   const directory = useLoad(fetchDirectory);
   const person = directory.data?.find((p) => p.id === id && p.role === "employee");
@@ -66,9 +69,9 @@ export default function EmployeeDetail() {
   if (!person) {
     return (
       <Card>
-        <EmptyState icon={<UserX className="size-7" />} title="Employee not found">
+        <EmptyState icon={<UserX className="size-7" />} title={t("Employee not found")}>
           <Link to="/admin/employees" className="font-semibold text-char-700 underline">
-            Back to employees
+            {t("Back to employees")}
           </Link>
         </EmptyState>
       </Card>
@@ -109,7 +112,7 @@ export default function EmployeeDetail() {
   return (
     <div className="fade-in space-y-6">
       <Link to="/admin/employees" className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
-        <ChevronLeft className="size-4" /> Employees
+        <ChevronLeft className="size-4" /> {t("Employees")}
       </Link>
 
       <Card className="p-5 sm:p-6">
@@ -118,11 +121,11 @@ export default function EmployeeDetail() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-display text-[32px] leading-tight text-char-900 sm:text-[38px]">{person.full_name || person.email}</h1>
-              <Badge tone={active ? "green" : "gray"}>{active ? "Active" : "Deactivated"}</Badge>
+              <Badge tone={active ? "green" : "gray"}>{active ? t("active") : t("deactivated")}</Badge>
               <button
                 onClick={() => setRenaming(true)}
                 className="rounded-sm p-1.5 text-muted hover:bg-char-50 hover:text-char-900"
-                aria-label="Edit name"
+                aria-label={t("Edit name")}
               >
                 <Pencil className="size-4" />
               </button>
@@ -130,18 +133,18 @@ export default function EmployeeDetail() {
             <p className="mt-0.5 break-all text-muted">{person.email}</p>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
               <div>
-                <dt className="text-muted">Joined</dt>
+                <dt className="text-muted">{t("Joined")}</dt>
                 <dd className="font-semibold text-char-900">{formatDate(person.created_at)}</dd>
               </div>
               <div>
-                <dt className="text-muted">Last sign-in</dt>
+                <dt className="text-muted">{t("Last sign-in")}</dt>
                 <dd className="font-semibold text-char-900" title={formatDateTime(person.last_sign_in_at)}>
                   {fromNow(person.last_sign_in_at)}
                 </dd>
               </div>
               {!active && (
                 <div>
-                  <dt className="text-muted">Deactivated</dt>
+                  <dt className="text-muted">{t("Deactivated")}</dt>
                   <dd className="font-semibold text-char-900">{formatDate(person.deactivated_at)}</dd>
                 </div>
               )}
@@ -151,7 +154,7 @@ export default function EmployeeDetail() {
         <div className="mt-6 flex flex-col gap-2 border-t border-line pt-5 sm:flex-row">
           {active && (
             <Button variant="outline" icon={<KeyRound className="size-4" />} loading={resetBusy} onClick={reset}>
-              Send password reset link
+              {t("Send password reset link")}
             </Button>
           )}
           <Button
@@ -162,7 +165,7 @@ export default function EmployeeDetail() {
               setConfirming(true);
             }}
           >
-            {active ? "Deactivate account" : "Reactivate account"}
+            {active ? t("Deactivate account") : t("Reactivate account")}
           </Button>
         </div>
         {actionError && <Alert tone="error" className="mt-4">{actionError}</Alert>}
@@ -185,24 +188,24 @@ export default function EmployeeDetail() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-2xl text-char-900">Certifications and training</h2>
+            <h2 className="font-display text-2xl text-char-900">{t("Certifications and training")}</h2>
           </div>
           <EmptyState
             icon={<BookOpen className="size-7" />}
-            title="Category certifications"
+            title={t("Category certifications")}
             action={
               <LinkButton to={`/admin/employees/${person.id}/certifications`} variant="primary">
-                Open certifications
+                {t("Open certifications")}
               </LinkButton>
             }
           >
-            Status in every category, each exam with their answers, overrides and their complete training history.
+            {t("Status in every category, each exam with their answers, overrides and their complete training history.")}
           </EmptyState>
         </Card>
 
         <Card>
           <div className="border-b border-line px-5 py-4">
-            <h2 className="font-display text-2xl text-char-900">Account history</h2>
+            <h2 className="font-display text-2xl text-char-900">{t("Account history")}</h2>
           </div>
           {!activity.data && activity.loading ? (
             <Spinner />
@@ -216,28 +219,32 @@ export default function EmployeeDetail() {
               ))}
             </ul>
           ) : (
-            <EmptyState icon={<Clock className="size-7" />} title="No account events" />
+            <EmptyState icon={<Clock className="size-7" />} title={t("No account events")} />
           )}
         </Card>
       </div>
 
       <ConfirmDialog
         open={confirming}
-        title={active ? "Deactivate this account?" : "Reactivate this account?"}
+        title={active ? t("Deactivate this account?") : t("Reactivate this account?")}
         body={
           active ? (
             <p>
-              <b className="text-char-900">{person.full_name || person.email}</b> will lose access right away and won't be
-              able to sign in. Their training history is kept, and you can reactivate them any time.
+              <T
+                text="{name} will lose access right away and won't be able to sign in. Their training history is kept, and you can reactivate them any time."
+                vars={{ name: <b className="text-char-900">{person.full_name || person.email}</b> }}
+              />
             </p>
           ) : (
             <p>
-              <b className="text-char-900">{person.full_name || person.email}</b> will be able to sign in again with their
-              existing password and pick up where they left off.
+              <T
+                text="{name} will be able to sign in again with their existing password and pick up where they left off."
+                vars={{ name: <b className="text-char-900">{person.full_name || person.email}</b> }}
+              />
             </p>
           )
         }
-        confirmLabel={active ? "Deactivate" : "Reactivate"}
+        confirmLabel={active ? t("Deactivate") : t("Reactivate")}
         danger={active}
         busy={toggleBusy}
         error={toggleError}

@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { overallSize, storeImage, type LibraryProduct } from "../../library/data";
 import { cx } from "../ui";
+import { t } from "../../i18n";
 
 /** A photo from the store website's image server, with a plain fallback if it can't load. */
 export function LibraryImage({
@@ -23,7 +24,7 @@ export function LibraryImage({
     return (
       <div className={cx("flex flex-col items-center justify-center gap-2 bg-char-50 text-center text-xs text-muted", className)}>
         <ImageOff className="size-6" aria-hidden />
-        <span>Photo unavailable</span>
+        <span>{t("Photo unavailable")}</span>
       </div>
     );
   }
@@ -42,7 +43,7 @@ export function LibraryImage({
 
 export function Breadcrumbs({ items }: { items: { to?: string; label: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-5">
+    <nav aria-label={t("Breadcrumb")} className="mb-5">
       <ol className="flex flex-wrap items-center gap-1 text-sm text-muted">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">
@@ -75,7 +76,7 @@ export function ProductCard({ product }: { product: LibraryProduct }) {
           <p className="eyebrow text-gold-700">{product.type}</p>
           <h3 className="font-display text-[21px] leading-snug text-char-900 group-hover:text-teal-800">{product.name}</h3>
           <p className="text-sm text-muted">
-            Item <span className="font-semibold text-char-700">{product.itemNumber}</span>
+            {t("Item")} <span className="font-semibold text-char-700">{product.itemNumber}</span>
             {product.brand && <> · {product.brand}</>}
           </p>
           {overallSize(product) && <p className="text-sm text-muted">{overallSize(product)}</p>}
@@ -150,10 +151,10 @@ export function LibraryNotFound() {
       <div className="mb-4 grid size-14 place-items-center rounded-full border border-line bg-sand-100 text-char-700">
         <SearchX className="size-6" aria-hidden />
       </div>
-      <h1 className="font-display text-2xl text-char-900">That page isn't in the library</h1>
-      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">It may have been renamed or removed.</p>
+      <h1 className="font-display text-2xl text-char-900">{t("That page isn't in the library")}</h1>
+      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">{t("It may have been renamed or removed.")}</p>
       <Link to="/library" className="caps-link mt-5">
-        Back to the Product Library
+        {t("Back to the Product Library")}
       </Link>
     </div>
   );
@@ -171,5 +172,14 @@ export function SourceLink({ href, children }: { href: string; children: string 
       <ExternalLink className="size-3.5" aria-hidden />
       <span className="sr-only">(opens the store website)</span>
     </a>
+  );
+}
+
+/** Shown on Spanish pages whose text isn't translated yet (it's shown in English). */
+export function UntranslatedNote() {
+  return (
+    <p className="mb-5 rounded-[3px] border border-gold-500/40 bg-gold-50 px-4 py-2.5 text-sm text-char-800">
+      {t("This page isn't translated yet, so it's shown in English.")}
+    </p>
   );
 }

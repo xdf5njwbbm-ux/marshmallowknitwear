@@ -8,31 +8,33 @@ import { fetchMyCertifications, type CertSummary } from "../../lib/certs";
 import { fetchOnboarding, type OnboardingStatus } from "../../lib/onboarding";
 import { firstName, formatDate, greeting } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
+import { useT } from "../../i18n";
 
 /**
  * The Introduction: the first step in My Sales Certifications. It opens the welcome page and required video, then the
  * personal introduction. Training unlocks when it's finished; afterwards it stays here to rewatch.
  */
 function IntroductionCard({ status }: { status: OnboardingStatus }) {
+  const t = useT();
   const done = status.step === "complete";
   const onQuestions = status.step === "introduction";
   const progress = status.video_progress;
   const length = status.video.duration ?? progress?.duration ?? null;
   const watched = progress && length ? Math.min(100, Math.floor((progress.furthest / length) * 100)) : 0;
   const state = done
-    ? "Completed"
+    ? t("Completed")
     : onQuestions
-      ? "Step 2 of 2: about you"
+      ? t("Step 2 of 2: about you")
       : watched > 0
-        ? `Video ${watched}% watched`
-        : "Start here";
+        ? t("Video {n}% watched", { n: watched })
+        : t("Start here");
   const to = onQuestions ? "/introduction/about-you" : "/introduction";
 
   return (
     <Link
       to={to}
       viewTransition
-      aria-label={`Introduction. ${state}.`}
+      aria-label={t("Introduction. {state}.", { state })}
       className={cx(
         "group relative block overflow-hidden rounded-[3px] border transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5",
         done
@@ -59,7 +61,7 @@ function IntroductionCard({ status }: { status: OnboardingStatus }) {
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2.5">
             <span className={cx("eyebrow font-bold", done ? "text-teal-700" : "text-gold-300")}>
-              {done ? "Step 1 · Done" : "Step 1 · Required"}
+              {done ? t("Step 1 · Done") : t("Step 1 · Required")}
             </span>
             <Badge tone={done ? "green" : "gold"}>{state}</Badge>
           </span>
@@ -69,12 +71,12 @@ function IntroductionCard({ status }: { status: OnboardingStatus }) {
               done ? "text-char-900 group-hover:text-teal-800" : "text-white",
             )}
           >
-            Introduction
+            {t("Introduction")}
           </span>
           <span className={cx("mt-3 block max-w-xl text-[15px] leading-relaxed", done ? "text-char-700" : "text-teal-50")}>
             {done
-              ? "Welcome to the team! Watch the welcome video again or read what you shared about yourself."
-              : "Welcome to the team. Watch the welcome video from our owner, then tell us about yourself. Your certifications unlock when you finish."}
+              ? t("Welcome to the team! Watch the welcome video again or read what you shared about yourself.")
+              : t("Welcome to the team. Watch the welcome video from our owner, then tell us about yourself. Your certifications unlock when you finish.")}
           </span>
           {!done && progress?.required && watched > 0 && !onQuestions && (
             <span className="mt-4 block h-1.5 max-w-sm overflow-hidden rounded-full bg-white/20" aria-hidden>
@@ -90,11 +92,11 @@ function IntroductionCard({ status }: { status: OnboardingStatus }) {
         >
           {done ? (
             <>
-              <CheckCircle2 className="size-4" aria-hidden /> Revisit
+              <CheckCircle2 className="size-4" aria-hidden /> {t("Revisit")}
             </>
           ) : (
             <>
-              <PlayCircle className="size-4" aria-hidden /> {watched > 0 || onQuestions ? "Continue" : "Begin"}
+              <PlayCircle className="size-4" aria-hidden /> {watched > 0 || onQuestions ? t("Continue") : t("Begin")}
             </>
           )}
         </span>
@@ -104,22 +106,23 @@ function IntroductionCard({ status }: { status: OnboardingStatus }) {
 }
 
 function CategoryCard({ cert, introFirst }: { cert: CertSummary; introFirst: boolean }) {
+  const t = useT();
   const { category, counts } = cert;
   const comingSoon = !category.published;
   const reason = cert.authorized
-    ? `Certified ${formatDate(cert.certified_at)}`
-    : cert.blockers[0] ?? "Open to see what's left.";
+    ? t("Certified {date}", { date: formatDate(cert.certified_at) })
+    : cert.blockers[0] ?? t("Open to see what's left.");
 
   const content = (
     <div className="flex h-full flex-col gap-3.5 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <CategoryIcon id={category.id} className={cx(comingSoon && "text-char-600")} />
         {comingSoon ? (
-          <Badge tone="gray">Coming soon</Badge>
+          <Badge tone="gray">{t("Coming soon")}</Badge>
         ) : introFirst ? (
-          <Badge tone="gray">Locked</Badge>
+          <Badge tone="gray">{t("Locked")}</Badge>
         ) : cert.preview_access && cert.status === "locked" ? (
-          <Badge tone="dark">Preview</Badge>
+          <Badge tone="dark">{t("Preview")}</Badge>
         ) : (
           <StatusBadge status={cert.status} />
         )}
@@ -129,14 +132,14 @@ function CategoryCard({ cert, introFirst }: { cert: CertSummary; introFirst: boo
       </h3>
       <Authorization authorized={cert.authorized} />
       {!comingSoon && counts.lessons_total > 0 && (
-        <ProgressBar value={counts.lessons_done} total={counts.lessons_total} label="Lessons" />
+        <ProgressBar value={counts.lessons_done} total={counts.lessons_total} label={t("Lessons")} />
       )}
       <p className="text-sm leading-relaxed text-muted">
-        {comingSoon ? category.description : introFirst ? "Unlocks when you finish the Introduction." : reason}
+        {comingSoon ? category.description : introFirst ? t("Unlocks when you finish the Introduction.") : reason}
       </p>
       {!comingSoon && !introFirst && (
         <span className="caps-link mt-auto pt-1">
-          {cert.status === "locked" ? "Start training" : "Continue"} <ArrowRight className="size-3.5" aria-hidden />
+          {cert.status === "locked" ? t("Start training") : t("Continue")} <ArrowRight className="size-3.5" aria-hidden />
         </span>
       )}
     </div>
@@ -161,6 +164,7 @@ function CategoryCard({ cert, introFirst }: { cert: CertSummary; introFirst: boo
 }
 
 export default function EmployeeHome() {
+  const t = useT();
   const profile = useProfile();
   const sentHere = Boolean((useLocation().state as { introFirst?: boolean } | null)?.introFirst);
   const { data, error, loading } = useLoad(fetchMyCertifications);
@@ -175,25 +179,23 @@ export default function EmployeeHome() {
           <div className="max-w-xl">
             <p className="eyebrow text-gold-700">{greeting()}</p>
             <h1 className="title-rule mt-2 font-display text-[36px] leading-tight text-char-900 sm:text-[44px]">
-              Welcome, {firstName(profile.full_name, "team member")}
+              {t("Welcome, {name}", { name: firstName(profile.full_name, t("team member")) })}
             </h1>
             <p className="mt-5 leading-relaxed text-char-700">
-              Each furniture category, and the Furniture Care Protection plan, has its own certification. You're
-              authorized to sell on your own once you've finished its lessons and passed its exams. Your progress saves
-              automatically.
+              {t("Each furniture category, and the Furniture Care Protection plan, has its own certification. You're authorized to sell on your own once you've finished its lessons and passed its exams. Your progress saves automatically.")}
             </p>
           </div>
           {data && (
             <dl className="flex shrink-0 gap-8 border-t border-sand-300 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
               <div>
-                <dt className="eyebrow text-sand-700">Authorized</dt>
+                <dt className="eyebrow text-sand-700">{t("Authorized")}</dt>
                 <dd className="mt-1 font-display text-[40px] leading-none text-teal-700">
                   {certified}
                   <span className="text-2xl text-sand-600"> / {data.length}</span>
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow text-sand-700">Member since</dt>
+                <dt className="eyebrow text-sand-700">{t("Member since")}</dt>
                 <dd className="mt-2.5 text-[15px] font-semibold text-char-900">{formatDate(profile.created_at)}</dd>
               </div>
             </dl>
@@ -203,11 +205,11 @@ export default function EmployeeHome() {
 
       <section aria-labelledby="my-certs">
         <h2 id="my-certs" className="title-rule mb-6 font-display text-[28px] text-char-900">
-          My Sales Certifications
+          {t("My Sales Certifications")}
         </h2>
         {sentHere && introFirst && (
           <Alert tone="info" className="mb-5">
-            Start with the Introduction. Your training opens as soon as you finish it.
+            {t("Start with the Introduction. Your training opens as soon as you finish it.")}
           </Alert>
         )}
         {intro.data && intro.data.step !== "not_needed" && (
@@ -217,7 +219,7 @@ export default function EmployeeHome() {
         )}
         {intro.error && !intro.data && <Alert tone="error" className="mb-5">{intro.error}</Alert>}
         {loading && !data ? (
-          <Spinner label="Loading your certifications" />
+          <Spinner label={t("Loading your certifications")} />
         ) : error ? (
           <Alert tone="error">{error}</Alert>
         ) : (
@@ -231,7 +233,7 @@ export default function EmployeeHome() {
 
       <section aria-labelledby="product-knowledge">
         <h2 id="product-knowledge" className="title-rule mb-6 font-display text-[28px] text-char-900">
-          Product knowledge
+          {t("Product knowledge")}
         </h2>
         <Link
           to="/library"
@@ -242,14 +244,14 @@ export default function EmployeeHome() {
           </span>
           <span className="flex-1">
             <span className="block font-display text-[23px] leading-snug text-char-900 group-hover:text-teal-800">
-              Product Library
+              {t("Product Library")}
             </span>
             <span className="mt-1 block text-sm leading-relaxed text-char-700">
-              The furniture on our website, by category: photos, item numbers, specifications, materials and what to show each guest.
+              {t("The furniture on our website, by category: photos, item numbers, specifications, materials and what to show each guest.")}
             </span>
           </span>
           <span className="caps-link">
-            Open the library <ArrowRight className="size-3.5" aria-hidden />
+            {t("Open the library")} <ArrowRight className="size-3.5" aria-hidden />
           </span>
         </Link>
       </section>

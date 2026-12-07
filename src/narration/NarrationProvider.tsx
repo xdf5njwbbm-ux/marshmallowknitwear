@@ -14,6 +14,7 @@ import {
   type NarrationMode,
   type NarrationSettings,
 } from "./speech";
+import { t, useLanguage } from "../i18n";
 
 export type NarrationStatus = "idle" | "playing" | "paused" | "done";
 
@@ -74,6 +75,9 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
   const [error, setError] = useState<string | null>(null);
   const [voices, setVoices] = useState<{ uri: string; name: string }[]>([]);
   const supported = engine.available();
+  const language = useLanguage();
+  const languageRef = useRef(language);
+  languageRef.current = language;
 
   const blocks = useRef<Block[]>([]);
   const root = useRef<HTMLElement | null>(null);
@@ -89,7 +93,7 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
     if (!supported) return;
     const refresh = () =>
       setVoices(
-        rankedVoices()
+        rankedVoices(language)
           .slice(0, 14)
           .map((v) => ({ uri: v.voiceURI, name: `${v.name} (${v.lang})` })),
       );
@@ -97,7 +101,7 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
     void voicesReady().then(refresh);
     window.speechSynthesis.addEventListener("voiceschanged", refresh);
     return () => window.speechSynthesis.removeEventListener("voiceschanged", refresh);
-  }, [supported]);
+  }, [supported, language]);
 
   const updateSettings = useCallback((patch: Partial<NarrationSettings>) => {
     setSettings((s) => {
@@ -156,15 +160,20 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
       setStatus("playing");
       setError(null);
       mark(b, s);
-      const { rate, volume, voice } = settingsRef.current;
+      const { rate, volume, voices: chosen } = settingsRef.current;
+      const lang = languageRef.current;
       engine.speak(
         block.sentences[s].speech,
-        { rate, volume, voice },
+        { rate, volume, voice: chosen[lang], language: lang },
         () => {
           if (statusRef.current === "playing") speakFrom(b, s + 1);
         },
-        (message) => {
-          setError(message);
+        (problem) => {
+          setError(
+            problem === "blocked"
+              ? t("Tap play to start listening.")
+              : t("The voice stopped unexpectedly. Press play to continue."),
+          );
           setStatus("paused");
         },
       );
@@ -175,23 +184,32 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
   const start: Controls["start"] = useCallback(
     (id, el, pageTitle, mode) => {
       if (!supported) {
-        setError("Listening isn't available in this browser. Try Chrome, Edge or Safari.");
+        setError(t("Listening isn't available in this browser. Try Chrome, Edge or Safari."));
         return;
       }
       engine.cancel();
       if (root.current && root.current !== el) clearMarks();
       root.current = el;
-      blocks.current = readBlocks(el);
+      blocks.current = readBlocks(el, languageRef.current);
       setActiveId(id);
       setTitle(pageTitle);
       if (mode) updateSettings({ mode });
       else if (settingsRef.current.mode === "read") updateSettings({ mode: "both" });
       if (!blocks.current.length) {
-        setError("There's nothing to read on this page yet.");
+        setError(t("There's nothing to read on this page yet."));
         setStatus("idle");
         return;
       }
-      void voicesReady().then(() => speakFrom(0, 0));
+      void voicesReady().then(() => {
+        // A Spanish page needs a Spanish voice: without one the device would read it with an English accent.
+        if (languageRef.current === "es" && !rankedVoices("es").length) {
+          setTitle(pageTitle);
+          setError(t("This device doesn't have a Spanish voice. Add one in your device's settings (Language or Speech), or switch to English."));
+          setStatus("paused");
+          return;
+        }
+        speakFrom(0, 0);
+      });
     },
     [clearMarks, engine, speakFrom, supported, updateSettings],
   );
@@ -206,7 +224,7 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
   const resume = useCallback(() => {
     if (!root.current) return;
     // The page may have changed (a section opened or closed): read it again, keeping the place.
-    const fresh = readBlocks(root.current);
+    const fresh = readBlocks(root.current, languageRef.current);
     if (fresh.length) blocks.current = fresh;
     const { block, sentence } = statusRef.current === "done" ? { block: 0, sentence: 0 } : at.current;
     speakFrom(Math.min(block, blocks.current.length - 1), sentence);
@@ -308,7 +326,8 @@ export function NarrationProvider({ children, engine = deviceVoice }: { children
         restartSentence();
       },
       setVoice: (voice: string | null) => {
-        updateSettings({ voice });
+        // Each language remembers its own voice.
+        updateSettings({ voices: { ...settingsRef.current.voices, [languageRef.current]: voice } });
         restartSentence();
       },
       release,

@@ -20,32 +20,35 @@ import { formatDate, fromNow } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
 import type { Delivery, Invitation, InvitationState } from "../../lib/types";
 import { useLoad } from "../../lib/useLoad";
+import { msg, t, T, useT } from "../../i18n";
 
 type Filter = "all" | InvitationState;
 type Issued = { email: string; link: string; delivery: Delivery; expiresAt: string };
 
 const STATUS_BADGE: Record<InvitationState, { tone: "sand" | "amber" | "green" | "gray"; label: string }> = {
-  pending: { tone: "sand", label: "Pending" },
-  expired: { tone: "amber", label: "Expired" },
-  accepted: { tone: "green", label: "Accepted" },
-  revoked: { tone: "gray", label: "Revoked" },
+  // Lower-case keys: one invitation's status (the filter chips above count several).
+  pending: { tone: "sand", label: msg("pending") },
+  expired: { tone: "amber", label: msg("expired") },
+  accepted: { tone: "green", label: msg("accepted") },
+  revoked: { tone: "gray", label: msg("revoked") },
 };
 
 function statusLine(i: Invitation): string {
-  const sent = i.send_count > 1 ? ` · sent ${i.send_count} times` : "";
+  const sent = i.send_count > 1 ? t(" · sent {n} times", { n: i.send_count }) : "";
   switch (i.effective_status) {
     case "pending":
-      return `Expires ${fromNow(i.expires_at)}${sent}`;
+      return t("Expires {when}", { when: fromNow(i.expires_at) }) + sent;
     case "expired":
-      return `Expired ${fromNow(i.expires_at)}${sent}`;
+      return t("Expired {when}", { when: fromNow(i.expires_at) }) + sent;
     case "accepted":
-      return `Joined ${formatDate(i.accepted_at)}`;
+      return t("Joined {date}", { date: formatDate(i.accepted_at) });
     case "revoked":
-      return `Revoked ${formatDate(i.revoked_at)}`;
+      return t("Revoked {date}", { date: formatDate(i.revoked_at) });
   }
 }
 
 function InviteForm({ onIssued, onCancel }: { onIssued: (issued: Issued) => void; onCancel: () => void }) {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [touched, setTouched] = useState(false);
@@ -74,37 +77,37 @@ function InviteForm({ onIssued, onCancel }: { onIssued: (issued: Issued) => void
 
   return (
     <Card className="fade-in p-5 sm:p-6">
-      <h2 className="font-display text-2xl text-char-900">Invite an employee</h2>
+      <h2 className="font-display text-2xl text-char-900">{t("Invite an employee")}</h2>
       <p className="mt-1 text-sm text-muted">
-        They'll get a one-time link to create their password. It expires in 48 hours.
+        {t("They'll get a one-time link to create their password. It expires in 48 hours.")}
       </p>
       <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-2" noValidate>
         <Field
-          label="Email"
+          label={t("Email")}
           type="email"
           inputMode="email"
           autoCapitalize="none"
           autoComplete="off"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          error={touched && invalid ? "Enter a valid email address." : null}
+          error={touched && invalid ? t("Enter a valid email address.") : null}
           required
         />
         <Field
-          label="Name (optional)"
+          label={t("Name (optional)")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={120}
           autoComplete="off"
-          hint="Used in the email greeting. They can change it."
+          hint={t("Used in the email greeting. They can change it.")}
         />
         {error && <Alert tone="error" className="sm:col-span-2">{error}</Alert>}
         <div className="flex flex-col-reverse gap-2 sm:col-span-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={onCancel} disabled={busy}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button type="submit" variant="primary" loading={busy} icon={<Send className="size-4" />}>
-            Send invitation
+            {t("Send invitation")}
           </Button>
         </div>
       </form>
@@ -113,6 +116,7 @@ function InviteForm({ onIssued, onCancel }: { onIssued: (issued: Issued) => void
 }
 
 export default function Invitations() {
+  const t = useT();
   const [params, setParams] = useSearchParams();
   const showForm = params.get("new") === "1";
   const filter = (params.get("status") as Filter | null) ?? "all";
@@ -187,12 +191,12 @@ export default function Invitations() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Invitations"
-        subtitle="Only people you invite can create an account."
+        title={t("Invitations")}
+        subtitle={t("Only people you invite can create an account.")}
         actions={
           !showForm && (
             <Button variant="primary" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
-              Invite employee
+              {t("Invite employee")}
             </Button>
           )
         }
@@ -214,25 +218,25 @@ export default function Invitations() {
 
       <div className="mt-6 space-y-3">
         <Chips<Filter>
-          label="Filter invitations"
+          label={t("Filter invitations")}
           value={filter}
           onChange={(v) => setParam("status", v === "all" ? null : v)}
           options={[
-            { value: "all", label: "All", count: counts.all },
-            { value: "pending", label: "Pending", count: counts.pending },
-            { value: "expired", label: "Expired", count: counts.expired },
-            { value: "accepted", label: "Accepted", count: counts.accepted },
-            { value: "revoked", label: "Revoked", count: counts.revoked },
+            { value: "all", label: t("All"), count: counts.all },
+            { value: "pending", label: t("Pending"), count: counts.pending },
+            { value: "expired", label: t("Expired"), count: counts.expired },
+            { value: "accepted", label: t("Accepted"), count: counts.accepted },
+            { value: "revoked", label: t("Revoked"), count: counts.revoked },
           ]}
         />
         <label className="relative block">
-          <span className="sr-only">Search invitations</span>
+          <span className="sr-only">{t("Search invitations")}</span>
           <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by email or name"
+            placeholder={t("Search by email or name")}
             className="h-11 w-full rounded-sm border border-line bg-white pr-3 pl-10 text-[16px] focus:border-teal-700 focus:ring-1 focus:ring-teal-700 focus:outline-none"
           />
         </label>
@@ -246,16 +250,16 @@ export default function Invitations() {
         ) : rows.length === 0 ? (
           <EmptyState
             icon={<Mail className="size-7" />}
-            title={counts.all === 0 ? "No invitations yet" : "Nothing matches"}
+            title={counts.all === 0 ? t("No invitations yet") : t("Nothing matches")}
             action={
               counts.all === 0 && !showForm ? (
                 <Button variant="primary" icon={<UserPlus className="size-4.5" />} onClick={() => setParam("new", "1")}>
-                  Invite your first employee
+                  {t("Invite your first employee")}
                 </Button>
               ) : undefined
             }
           >
-            {counts.all === 0 ? "Invite your team and track who has joined." : "Try a different filter or search."}
+            {counts.all === 0 ? t("Invite your team and track who has joined.") : t("Try a different filter or search.")}
           </EmptyState>
         ) : (
           <ul className="divide-y divide-line">
@@ -267,12 +271,12 @@ export default function Invitations() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate font-semibold text-char-900">{i.email}</p>
-                      <Badge tone={badge.tone}>{badge.label}</Badge>
+                      <Badge tone={badge.tone}>{t(badge.label)}</Badge>
                     </div>
                     <p className="mt-0.5 text-sm text-muted">
                       {i.full_name && <span className="text-char-800">{i.full_name} · </span>}
                       {statusLine(i)}
-                      {open && i.email_delivered === false && " · link shared by hand"}
+                      {open && i.email_delivered === false && t(" · link shared by hand")}
                     </p>
                   </div>
                   {open && (
@@ -284,7 +288,7 @@ export default function Invitations() {
                         loading={busyId === i.id}
                         onClick={() => resend(i)}
                       >
-                        Resend
+                        {t("Resend")}
                       </Button>
                       <Button
                         size="sm"
@@ -296,7 +300,7 @@ export default function Invitations() {
                           setRevoking(i);
                         }}
                       >
-                        Revoke
+                        {t("Revoke")}
                       </Button>
                     </div>
                   )}
@@ -309,14 +313,16 @@ export default function Invitations() {
 
       <ConfirmDialog
         open={revoking !== null}
-        title="Revoke invitation?"
+        title={t("Revoke invitation?")}
         body={
           <p>
-            The link sent to <b className="text-char-900">{revoking?.email}</b> will stop working immediately. You can invite
-            them again later.
+            <T
+              text="The link sent to {email} will stop working immediately. You can invite them again later."
+              vars={{ email: <b className="text-char-900">{revoking?.email}</b> }}
+            />
           </p>
         }
-        confirmLabel="Revoke invitation"
+        confirmLabel={t("Revoke invitation")}
         danger
         busy={revokeBusy}
         error={revokeError}

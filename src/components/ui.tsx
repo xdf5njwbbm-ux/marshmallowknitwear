@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { initials } from "../lib/format";
+import { t } from "../i18n";
 
 export function cx(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
@@ -158,11 +159,11 @@ export function Badge({ tone = "gray", children }: { tone?: keyof typeof badgeTo
   );
 }
 
-export function Spinner({ label = "Loading" }: { label?: string }) {
+export function Spinner({ label }: { label?: string }) {
   return (
     <div role="status" className="flex items-center justify-center gap-2 py-10 text-muted">
       <LoaderCircle className="size-5 animate-spin" aria-hidden />
-      <span className="text-sm">{label}…</span>
+      <span className="text-sm">{label ?? t("Loading")}…</span>
     </div>
   );
 }
@@ -329,7 +330,7 @@ export function Modal({
       >
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="font-display text-[30px] text-char-900">{title}</h2>
-          <button onClick={onClose} className="-m-2 rounded-sm p-2 text-muted hover:bg-char-50" aria-label="Close">
+          <button onClick={onClose} className="-m-2 rounded-sm p-2 text-muted hover:bg-char-50" aria-label={t("Close")}>
             <X className="size-5" />
           </button>
         </div>
@@ -370,7 +371,7 @@ export function ConfirmDialog({
       )}
       <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button variant="outline" onClick={onCancel} disabled={busy}>
-          Cancel
+          {t("Cancel")}
         </Button>
         <Button
           variant={danger ? "dark" : "primary"}
@@ -385,7 +386,7 @@ export function ConfirmDialog({
   );
 }
 
-export function CopyButton({ text, label = "Copy link" }: { text: string; label?: string }) {
+export function CopyButton({ text, label }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -403,7 +404,7 @@ export function CopyButton({ text, label = "Copy link" }: { text: string; label?
   };
   return (
     <Button variant="outline" size="sm" onClick={copy} icon={copied ? <Check className="size-4" /> : <Copy className="size-4" />}>
-      {copied ? "Copied" : label}
+      {copied ? t("Copied") : (label ?? t("Copy link"))}
     </Button>
   );
 }
@@ -417,7 +418,7 @@ export function ShareButton({ title, text, url }: { title: string; text: string;
       icon={<Share2 className="size-4" />}
       onClick={() => navigator.share({ title, text, url }).catch(() => undefined)}
     >
-      Share
+      {t("Share")}
     </Button>
   );
 }

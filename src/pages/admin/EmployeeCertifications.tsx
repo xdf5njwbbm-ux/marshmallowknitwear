@@ -17,6 +17,7 @@ import { formatDate, formatDateTime } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
 import { ReasonField } from "./Certifications";
+import { useT } from "../../i18n";
 
 type Action =
   | { kind: "suspend" | "reinstate"; category: AdminCategoryDetail }
@@ -36,9 +37,10 @@ function ActionDialog({
   onClose: () => void;
   onDone: (message: string) => void;
 }) {
+  const t = useT();
   const cat = action.category;
   const passedItems = [
-    ...cat.lessons.filter((l) => l.check?.state === "passed").map((l) => ({ id: l.check!.id, title: `${l.title}: knowledge check` })),
+    ...cat.lessons.filter((l) => l.check?.state === "passed").map((l) => ({ id: l.check!.id, title: t("{title}: knowledge check", { title: l.title }) })),
     ...cat.assessments.filter((a) => a.state === "passed").map((a) => ({ id: a.id, title: a.title })),
   ];
   const lessons = cat.lessons.filter((l) => l.content_status === "published");
@@ -49,10 +51,10 @@ function ActionDialog({
   const [error, setError] = useState<string | null>(null);
 
   const titles = {
-    suspend: `Suspend ${cat.category.name}`,
-    reinstate: `Reinstate ${cat.category.name}`,
-    retake: "Require a retake",
-    assign: "Assign training",
+    suspend: t("Suspend {category}", { category: cat.category.name }),
+    reinstate: t("Reinstate {category}", { category: cat.category.name }),
+    retake: t("Require a retake"),
+    assign: t("Assign training"),
   };
 
   const submit = async (e: FormEvent) => {
@@ -66,10 +68,10 @@ function ActionDialog({
       if (action.kind === "assign") await assignTraining(employeeId, picked, reason);
       onDone(
         {
-          suspend: `Suspended ${employeeName}'s authorization for ${cat.category.name}.`,
-          reinstate: `Reinstated ${employeeName} for ${cat.category.name}.`,
-          retake: `Retake required. ${employeeName} has been notified on their training page.`,
-          assign: `Training assigned. ${employeeName} will see it on their training page.`,
+          suspend: t("Suspended {name}'s authorization for {category}.", { name: employeeName, category: cat.category.name }),
+          reinstate: t("Reinstated {name} for {category}.", { name: employeeName, category: cat.category.name }),
+          retake: t("Retake required. {name} has been notified on their training page.", { name: employeeName }),
+          assign: t("Training assigned. {name} will see it on their training page.", { name: employeeName }),
         }[action.kind],
       );
     } catch (err) {
@@ -83,19 +85,21 @@ function ActionDialog({
       <form onSubmit={submit} className="space-y-4">
         {action.kind === "suspend" && (
           <p className="text-[15px] text-muted">
-            {employeeName} won't be authorized to sell {cat.category.name.toLowerCase()} until you reinstate them. Their
-            training and scores stay as they are.
+            {t("{name} won't be authorized to sell {category} until you reinstate them. Their training and scores stay as they are.", {
+              name: employeeName,
+              category: cat.category.name.toLowerCase(),
+            })}
           </p>
         )}
         {action.kind === "reinstate" && (
           <p className="text-[15px] text-muted">
-            Authorization comes back only if they've still passed every requirement.
+            {t("Authorization comes back only if they've still passed every requirement.")}
           </p>
         )}
         {action.kind === "retake" &&
           (passedItems.length ? (
             <label className="block">
-              <span className="mb-1.5 block text-sm font-semibold text-char-900">Which passed exam or check</span>
+              <span className="mb-1.5 block text-sm font-semibold text-char-900">{t("Which passed exam or check")}</span>
               <select
                 value={assessment}
                 onChange={(e) => setAssessment(e.target.value)}
@@ -108,15 +112,15 @@ function ActionDialog({
                 ))}
               </select>
               <span className="mt-1.5 block text-sm text-muted">
-                Their pass no longer counts, so any certification pauses until they pass it again.
+                {t("Their pass no longer counts, so any certification pauses until they pass it again.")}
               </span>
             </label>
           ) : (
-            <Alert tone="info">They haven't passed anything in this category yet.</Alert>
+            <Alert tone="info">{t("They haven't passed anything in this category yet.")}</Alert>
           ))}
         {action.kind === "assign" && (
           <fieldset className="space-y-2">
-            <legend className="mb-1.5 text-sm font-semibold text-char-900">Lessons to redo</legend>
+            <legend className="mb-1.5 text-sm font-semibold text-char-900">{t("Lessons to redo")}</legend>
             <div className="max-h-56 space-y-1 overflow-y-auto rounded-sm border border-line p-2">
               {lessons.map((l) => (
                 <label key={l.id} className="flex items-center gap-3 rounded-sm px-2 py-2 hover:bg-char-50">
@@ -131,15 +135,15 @@ function ActionDialog({
               ))}
             </div>
             <span className="block text-sm text-muted">
-              They'll redo each lesson and its knowledge check. Any certification in this category pauses until they do.
+              {t("They'll redo each lesson and its knowledge check. Any certification in this category pauses until they do.")}
             </span>
           </fieldset>
         )}
-        <ReasonField value={reason} onChange={setReason} label="Reason (the employee sees it, and it's saved in the activity log)" />
+        <ReasonField value={reason} onChange={setReason} label={t("Reason (the employee sees it, and it's saved in the activity log)")} />
         {error && <Alert tone="error">{error}</Alert>}
         <div className="flex justify-end gap-2">
           <Button variant="outline" onClick={onClose} disabled={busy}>
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
@@ -156,6 +160,7 @@ function ActionDialog({
 }
 
 function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction: (a: Action) => void }) {
+  const t = useT();
   const [open, setOpen] = useState(cat.status !== "locked" || cat.attempts.length > 0);
   const published = cat.category.published;
   return (
@@ -171,26 +176,26 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <StatusBadge status={cat.status} />
             <Authorization authorized={cat.authorized} />
-            {cat.certified_at && <span className="text-sm text-muted">Certified {formatDate(cat.certified_at)}</span>}
+            {cat.certified_at && <span className="text-sm text-muted">{t("Certified {date}", { date: formatDate(cat.certified_at) })}</span>}
           </div>
         </div>
-        <span className="text-sm font-semibold text-char-700">{open ? "Hide" : "Details"}</span>
+        <span className="text-sm font-semibold text-char-700">{open ? t("Hide") : t("Details")}</span>
       </button>
 
       {open && (
         <div className="space-y-5 border-t border-line px-5 py-5">
-          {!published && <Alert tone="info">This category isn't published yet.</Alert>}
+          {!published && <Alert tone="info">{t("This category isn't published yet.")}</Alert>}
           {cat.suspension && (
-            <Alert tone="error" title={`Suspended ${formatDate(cat.suspension.suspended_at)}`}>
+            <Alert tone="error" title={t("Suspended {date}", { date: formatDate(cat.suspension.suspended_at) })}>
               {cat.suspension.reason}
             </Alert>
           )}
           {published && (
             <>
               <div className="grid gap-4 sm:grid-cols-3">
-                <ProgressBar value={cat.counts.lessons_done} total={cat.counts.lessons_total} label="Lessons" />
-                <ProgressBar value={cat.counts.checks_passed} total={cat.counts.checks_total} label="Knowledge checks" />
-                <ProgressBar value={cat.counts.exams_passed} total={cat.counts.exams_total} label="Exams" />
+                <ProgressBar value={cat.counts.lessons_done} total={cat.counts.lessons_total} label={t("Lessons")} />
+                <ProgressBar value={cat.counts.checks_passed} total={cat.counts.checks_total} label={t("Knowledge checks")} />
+                <ProgressBar value={cat.counts.exams_passed} total={cat.counts.exams_total} label={t("Exams")} />
               </div>
               {!cat.authorized && cat.blockers.length > 0 && (
                 <ul className="space-y-1 rounded-sm bg-canvas p-4 text-sm text-ink">
@@ -202,23 +207,23 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
               <div className="flex flex-wrap gap-2">
                 {cat.suspension ? (
                   <Button size="sm" variant="primary" icon={<PlayCircle className="size-4" />} onClick={() => onAction({ kind: "reinstate", category: cat })}>
-                    Reinstate
+                    {t("Reinstate")}
                   </Button>
                 ) : (
                   <Button size="sm" variant="danger" icon={<PauseCircle className="size-4" />} onClick={() => onAction({ kind: "suspend", category: cat })}>
-                    Suspend authorization
+                    {t("Suspend authorization")}
                   </Button>
                 )}
                 <Button size="sm" variant="outline" icon={<RotateCcw className="size-4" />} onClick={() => onAction({ kind: "retake", category: cat })}>
-                  Require a retake
+                  {t("Require a retake")}
                 </Button>
                 <Button size="sm" variant="outline" icon={<BookOpen className="size-4" />} onClick={() => onAction({ kind: "assign", category: cat })}>
-                  Assign training
+                  {t("Assign training")}
                 </Button>
               </div>
 
               <div>
-                <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Requirements</h3>
+                <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">{t("Requirements")}</h3>
                 <ul className="divide-y divide-line rounded-sm border border-line">
                   {cat.lessons.map((l) => (
                     <li key={l.id} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm">
@@ -228,7 +233,7 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
                       <ItemBadge state={l.state} />
                       {l.check && (
                         <span className="inline-flex items-center gap-1 text-xs text-muted">
-                          check <ItemBadge state={l.check.state} />
+                          {t("check")} <ItemBadge state={l.check.state} />
                           {l.check.best_score !== null && ` ${l.check.best_score}%`}
                         </span>
                       )}
@@ -237,11 +242,11 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
                   {cat.assessments.map((a) => (
                     <li key={a.id} className="flex flex-wrap items-center gap-2 bg-canvas/60 px-4 py-2.5 text-sm">
                       <span className="min-w-0 flex-1">
-                        <span className="text-xs text-muted">{KIND_LABEL[a.kind]} · </span>
+                        <span className="text-xs text-muted">{t(KIND_LABEL[a.kind])} · </span>
                         <span className="font-semibold text-char-900">{a.title}</span>
                       </span>
                       <ItemBadge state={a.state} />
-                      {a.best_score !== null && <span className="text-xs text-muted">best {a.best_score}%</span>}
+                      {a.best_score !== null && <span className="text-xs text-muted">{t("best {n}%", { n: a.best_score })}</span>}
                     </li>
                   ))}
                 </ul>
@@ -251,25 +256,27 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
 
           {cat.attempts.length > 0 && (
             <div>
-              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Exam answers and scores</h3>
+              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">{t("Exam answers and scores")}</h3>
               <ul className="divide-y divide-line rounded-sm border border-line">
-                {cat.attempts.map((t) => (
-                  <li key={t.id}>
-                    <Link to={`/admin/attempts/${t.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm hover:bg-char-50/60">
+                {cat.attempts.map((at) => (
+                  <li key={at.id}>
+                    <Link to={`/admin/attempts/${at.id}`} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm hover:bg-char-50/60">
                       <span className="min-w-0 flex-1">
-                        <span className="font-semibold text-char-900">{t.title}</span>
+                        <span className="font-semibold text-char-900">{at.title}</span>
                         <span className="block text-xs text-muted">
-                          {t.submitted_at ? formatDateTime(t.submitted_at) : `Started ${formatDateTime(t.started_at)} · not submitted`}
-                          {t.cycle !== cat.category.cycle && ` · earlier training cycle`}
-                          {t.invalidated_reason && ` · ${t.invalidated_reason}`}
+                          {at.submitted_at
+                            ? formatDateTime(at.submitted_at)
+                            : t("Started {date} · not submitted", { date: formatDateTime(at.started_at) })}
+                          {at.cycle !== cat.category.cycle && t(" · earlier training cycle")}
+                          {at.invalidated_reason && ` · ${at.invalidated_reason}`}
                         </span>
                       </span>
-                      {t.score !== null && (
-                        <span className={cx("font-semibold", t.passed ? "text-emerald-800" : "text-red-700")}>{t.score}%</span>
+                      {at.score !== null && (
+                        <span className={cx("font-semibold", at.passed ? "text-emerald-800" : "text-red-700")}>{at.score}%</span>
                       )}
-                      {t.passed === true && !t.invalidated_at && <Badge tone="green">Passed</Badge>}
-                      {t.passed === false && !t.invalidated_at && <Badge tone="red">Failed</Badge>}
-                      {t.invalidated_at && <Badge tone="gray">Superseded</Badge>}
+                      {at.passed === true && !at.invalidated_at && <Badge tone="green">{t("Passed")}</Badge>}
+                      {at.passed === false && !at.invalidated_at && <Badge tone="red">{t("Failed")}</Badge>}
+                      {at.invalidated_at && <Badge tone="gray">{t("Superseded")}</Badge>}
                     </Link>
                   </li>
                 ))}
@@ -279,19 +286,28 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
 
           {(cat.assignments.length > 0 || cat.suspensions.length > 0) && (
             <div>
-              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">Overrides</h3>
+              <h3 className="mb-2 text-sm font-semibold tracking-wider text-muted uppercase">{t("Overrides")}</h3>
               <ul className="space-y-1.5 text-sm">
                 {cat.assignments.map((g, i) => (
                   <li key={`g${i}`}>
-                    {formatDate(g.assigned_at)}: {g.kind === "retake" ? "Retake required" : "Training assigned"} for “{g.title}”, {g.reason}{" "}
-                    <span className="text-muted">({g.completed_at ? `done ${formatDate(g.completed_at)}` : "open"})</span>
+                    {formatDate(g.assigned_at)}:{" "}
+                    {g.kind === "retake"
+                      ? t("Retake required for “{title}”, {reason}", { title: g.title, reason: g.reason })
+                      : t("Training assigned for “{title}”, {reason}", { title: g.title, reason: g.reason })}{" "}
+                    <span className="text-muted">
+                      ({g.completed_at ? t("done {date}", { date: formatDate(g.completed_at) }) : t("not done yet")})
+                    </span>
                   </li>
                 ))}
                 {cat.suspensions.map((s, i) => (
                   <li key={`s${i}`}>
-                    {formatDate(s.suspended_at)}: Suspended, {s.reason}{" "}
+                    {formatDate(s.suspended_at)}: {t("Suspended, {reason}", { reason: s.reason })}{" "}
                     <span className="text-muted">
-                      ({s.lifted_at ? `reinstated ${formatDate(s.lifted_at)}: ${s.lift_reason}` : "still suspended"})
+                      (
+                      {s.lifted_at
+                        ? t("reinstated {date}: {reason}", { date: formatDate(s.lifted_at), reason: s.lift_reason ?? "" })
+                        : t("still suspended")}
+                      )
                     </span>
                   </li>
                 ))}
@@ -305,12 +321,13 @@ function CategorySection({ cat, onAction }: { cat: AdminCategoryDetail; onAction
 }
 
 export default function EmployeeCertifications() {
+  const t = useT();
   const { id = "" } = useParams();
   const { data, error, loading, reload } = useLoad(() => fetchEmployeeCerts(id), id);
   const [action, setAction] = useState<Action | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  if (loading && !data) return <Spinner label="Loading certifications" />;
+  if (loading && !data) return <Spinner label={t("Loading certifications")} />;
   if (error) return <Alert tone="error">{error}</Alert>;
   if (!data) return null;
   const emp = data.employee;
@@ -320,7 +337,7 @@ export default function EmployeeCertifications() {
   return (
     <div className="fade-in space-y-5">
       <Link to="/admin/certifications" className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:underline">
-        <ChevronLeft className="size-4" aria-hidden /> Certifications
+        <ChevronLeft className="size-4" aria-hidden /> {t("Certifications")}
       </Link>
       <div className="flex items-center gap-4">
         <Avatar name={emp.full_name} email={emp.email} size="lg" />
@@ -328,10 +345,10 @@ export default function EmployeeCertifications() {
           <h1 className="truncate font-display text-[30px] leading-tight text-char-900">{name}</h1>
           <p className="truncate text-sm text-muted">
             {emp.email}
-            {emp.status === "deactivated" && " · account deactivated"}
+            {emp.status === "deactivated" && t(" · account deactivated")}
           </p>
           <Link to={`/admin/employees/${emp.id}`} className="text-sm font-semibold text-char-700 hover:underline">
-            Account details
+            {t("Account details")}
           </Link>
         </div>
       </div>
@@ -347,11 +364,11 @@ export default function EmployeeCertifications() {
       <Card>
         <div className="flex items-center gap-2 border-b border-line px-5 py-4">
           <History className="size-5 text-char-700" aria-hidden />
-          <h2 className="font-display text-2xl text-char-900">Complete training history</h2>
+          <h2 className="font-display text-2xl text-char-900">{t("Complete training history")}</h2>
         </div>
         {data.history.length === 0 ? (
           <p className="flex items-center gap-2 px-5 py-6 text-sm text-muted">
-            <ClipboardList className="size-4" aria-hidden /> No training activity yet.
+            <ClipboardList className="size-4" aria-hidden /> {t("No training activity yet.")}
           </p>
         ) : (
           <ul className="max-h-[32rem] divide-y divide-line overflow-y-auto">
@@ -364,7 +381,7 @@ export default function EmployeeCertifications() {
                       {categories.find((c) => c.category.id === e.category_id)?.category.name ?? e.category_id}:
                     </span>{" "}
                     {describeEvent(e)}
-                    {e.by_admin && <span className="text-muted"> (by you)</span>}
+                    {e.by_admin && <span className="text-muted">{t(" (by you)")}</span>}
                   </p>
                   <p className="text-xs text-muted">{formatDateTime(e.created_at)}</p>
                 </div>

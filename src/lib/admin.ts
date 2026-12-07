@@ -1,5 +1,6 @@
 import { callFunction, supabase } from "./supabase";
 import type { ActivityEntry, DashboardStats, DirectoryEntry, Invitation, IssuedLink } from "./types";
+import { msg, t } from "../i18n";
 
 export async function fetchStats(): Promise<DashboardStats> {
   const { data, error } = await supabase.rpc("admin_dashboard_stats");
@@ -59,46 +60,58 @@ export async function renameEmployee(id: string, full_name: string) {
   if (error) throw error;
 }
 
+// Category names as the activity log stores them (in English); translated when shown.
+msg("Bedroom Furniture");
+msg("Furniture Care Protection");
+msg("Living Room Furniture");
+msg("Dining Room Furniture");
+msg("Mattresses and Bedding");
+msg("Home Office and Occasional Furniture");
+
 /** One readable line per activity-log entry. */
 export function describeActivity(e: ActivityEntry): string {
-  const who = e.target_label ?? "someone";
+  const who = e.target_label ?? t("someone");
+  // Category names are stored in English in the log; the Spanish names are in the dictionary too.
+  const category = t(String(e.details?.category ?? ""));
+  const reason = String(e.details?.reason ?? "");
+  const assessment = String(e.details?.assessment ?? "");
   switch (e.action) {
     case "admin.provisioned":
-      return `Administrator account set up for ${who}`;
+      return t("Administrator account set up for {who}", { who });
     case "admin.transferred":
-      return `Administrator role moved to ${who}`;
+      return t("Administrator role moved to {who}", { who });
     case "invitation.created":
-      return e.details?.reissued ? `Re-invited ${who} (old link had expired)` : `Invited ${who}`;
+      return e.details?.reissued ? t("Re-invited {who} (old link had expired)", { who }) : t("Invited {who}", { who });
     case "invitation.resent":
-      return `Resent the invitation to ${who}`;
+      return t("Resent the invitation to {who}", { who });
     case "invitation.revoked":
-      return `Revoked the invitation for ${who}`;
+      return t("Revoked the invitation for {who}", { who });
     case "invitation.accepted":
-      return `${who} accepted their invitation and created an account`;
+      return t("{who} accepted their invitation and created an account", { who });
     case "employee.test_account_created":
-      return `Created a test employee account for ${who}`;
+      return t("Created a test employee account for {who}", { who });
     case "employee.deactivated":
-      return `Deactivated ${who}`;
+      return t("Deactivated {who}", { who });
     case "employee.reactivated":
-      return `Reactivated ${who}`;
+      return t("Reactivated {who}", { who });
     case "password.reset_link_sent":
-      return `Sent a password reset link to ${who}`;
+      return t("Sent a password reset link to {who}", { who });
     case "password.reset_completed":
-      return `${who} set a new password`;
+      return t("{who} set a new password", { who });
     case "cert.suspended":
-      return `Suspended ${who}'s ${e.details?.category ?? ""} authorization: ${e.details?.reason ?? ""}`;
+      return t("Suspended {who}'s {category} authorization: {reason}", { who, category, reason });
     case "cert.reinstated":
-      return `Reinstated ${who} for ${e.details?.category ?? ""}: ${e.details?.reason ?? ""}`;
+      return t("Reinstated {who} for {category}: {reason}", { who, category, reason });
     case "cert.retake_required":
-      return `Required ${who} to retake “${e.details?.assessment ?? ""}”: ${e.details?.reason ?? ""}`;
+      return t("Required {who} to retake “{assessment}”: {reason}", { who, assessment, reason });
     case "cert.training_assigned":
-      return `Assigned ${e.details?.category ?? ""} training to ${who}: ${e.details?.reason ?? ""}`;
+      return t("Assigned {category} training to {who}: {reason}", { who, category, reason });
     case "onboarding.completed":
-      return `${who} finished onboarding and introduced themselves`;
+      return t("{who} finished onboarding and introduced themselves", { who });
     case "onboarding.video_updated":
-      return e.details?.kind === "none" ? "Removed the Introduction video" : "Updated the Introduction video";
+      return e.details?.kind === "none" ? t("Removed the Introduction video") : t("Updated the Introduction video");
     case "cert.retraining_required":
-      return `Required retraining in ${who}: ${e.details?.reason ?? ""}`;
+      return t("Required retraining in {who}: {reason}", { who, reason });
     default:
       return `${e.action.replace(/[._]/g, " ")}${e.target_label ? ` · ${e.target_label}` : ""}`;
   }

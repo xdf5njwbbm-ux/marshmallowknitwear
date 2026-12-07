@@ -1,6 +1,7 @@
 // New-employee onboarding (the Introduction): the welcome video, which must be watched in full, and the personal
 // introduction. The database decides who still has to onboard, tracks how far each employee has watched the video,
 // and keeps training locked until they finish.
+import { msg, t } from "../i18n";
 import { supabase } from "./supabase";
 
 export type AnswerKey = "about_me" | "hobbies" | "days_off" | "passions" | "fun_fact" | "looking_forward";
@@ -61,43 +62,44 @@ export type OnboardingOverview = {
 
 export const MAX_ANSWER = 2000;
 
+// English text; shown with t(). (Answers are kept in the language the employee wrote them in.)
 export const QUESTIONS: { key: AnswerKey; title: string; description: string; placeholder: string }[] = [
   {
     key: "about_me",
-    title: "Tell us a little about yourself.",
-    description: "Where are you from? How would you describe yourself? Feel free to share anything you'd like us to know.",
-    placeholder: "I grew up in…",
+    title: msg("Tell us a little about yourself."),
+    description: msg("Where are you from? How would you describe yourself? Feel free to share anything you'd like us to know."),
+    placeholder: msg("I grew up in…"),
   },
   {
     key: "hobbies",
-    title: "What are two of your favorite hobbies?",
-    description: "What do you enjoy doing in your free time?",
-    placeholder: "My two favorites are…",
+    title: msg("What are two of your favorite hobbies?"),
+    description: msg("What do you enjoy doing in your free time?"),
+    placeholder: msg("My two favorites are…"),
   },
   {
     key: "days_off",
-    title: "What do you usually enjoy doing on your days off?",
+    title: msg("What do you usually enjoy doing on your days off?"),
     description:
-      "Do you enjoy going out, spending time with family, traveling, relaxing at home, going to the gym, or something else?",
-    placeholder: "On a day off you'll usually find me…",
+      msg("Do you enjoy going out, spending time with family, traveling, relaxing at home, going to the gym, or something else?"),
+    placeholder: msg("On a day off you'll usually find me…"),
   },
   {
     key: "passions",
-    title: "What are some things you're passionate about?",
-    description: "Tell us about something you genuinely enjoy or something you're working toward in life.",
-    placeholder: "I really care about…",
+    title: msg("What are some things you're passionate about?"),
+    description: msg("Tell us about something you genuinely enjoy or something you're working toward in life."),
+    placeholder: msg("I really care about…"),
   },
   {
     key: "fun_fact",
-    title: "What's one interesting or fun fact about yourself?",
-    description: "Share something your coworkers might not know about you!",
-    placeholder: "Most people don't know that…",
+    title: msg("What's one interesting or fun fact about yourself?"),
+    description: msg("Share something your coworkers might not know about you!"),
+    placeholder: msg("Most people don't know that…"),
   },
   {
     key: "looking_forward",
-    title: "What are you most looking forward to about joining our team?",
-    description: "We'd love to hear what you're excited about and what you hope to accomplish here.",
-    placeholder: "I'm excited to…",
+    title: msg("What are you most looking forward to about joining our team?"),
+    description: msg("We'd love to hear what you're excited about and what you hope to accomplish here."),
+    placeholder: msg("I'm excited to…"),
   },
 ];
 
@@ -203,13 +205,13 @@ export async function uploadWelcomeFile(file: File, kind: "video" | "thumbnail")
   const types = kind === "video" ? VIDEO_TYPES : IMAGE_TYPES;
   const limit = kind === "video" ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
   if (!types.includes(file.type)) {
-    throw new Error(kind === "video" ? "Choose an MP4, MOV or WebM video." : "Choose a JPG, PNG or WebP image.");
+    throw new Error(kind === "video" ? t("Choose an MP4, MOV or WebM video.") : t("Choose a JPG, PNG or WebP image."));
   }
   if (file.size > limit) {
     throw new Error(
       kind === "video"
-        ? "That video is over 50 MB. Export it smaller (for example 720p) and upload it again."
-        : "That image is over 5 MB. Choose a smaller one.",
+        ? t("That video is over 50 MB. Export it smaller (for example 720p) and upload it again.")
+        : t("That image is over 5 MB. Choose a smaller one."),
     );
   }
   const path = `welcome/${Date.now()}-${kind === "video" ? "welcome" : "thumbnail"}.${EXT[file.type]}`;

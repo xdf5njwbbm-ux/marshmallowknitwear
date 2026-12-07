@@ -5,6 +5,7 @@ import { PublicOnly, RequireAuth, RootRedirect } from "./auth/guards";
 import { LibraryGate, OnboardingGate } from "./auth/OnboardingGate";
 import { AppShell } from "./components/AppShell";
 import { FullScreenSpinner } from "./components/ui";
+import { LanguageProvider, LanguageScope } from "./i18n/LanguageProvider";
 import { isConfigured } from "./lib/supabase";
 import { NarrationProvider } from "./narration/NarrationProvider";
 import { NotFound, SetupNeeded } from "./pages/Misc";
@@ -49,9 +50,12 @@ export default function App() {
   return (
     <BrowserRouter basename={basename}>
       <AuthProvider>
+        {/* English / Español, saved per person (see i18n/). */}
+        <LanguageProvider>
         {/* Reads lessons and other learning pages aloud (see narration/). */}
         <NarrationProvider>
           <Suspense fallback={<FullScreenSpinner />}>
+            <LanguageScope>
             <Routes>
               <Route path="/" element={<RootRedirect />} />
               <Route path="/sign-in" element={<PublicOnly><SignIn /></PublicOnly>} />
@@ -100,8 +104,10 @@ export default function App() {
 
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </LanguageScope>
           </Suspense>
         </NarrationProvider>
+        </LanguageProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -6,10 +6,12 @@ import { formatDateTime } from "../../lib/format";
 import { friendly } from "../../lib/supabase";
 import type { ActivityEntry } from "../../lib/types";
 import { useLoad } from "../../lib/useLoad";
+import { useT } from "../../i18n";
 
 type Filter = "all" | "invitation" | "employee" | "onboarding" | "cert" | "password" | "admin";
 
 export default function Activity() {
+  const t = useT();
   const [filter, setFilter] = useState<Filter>("all");
   const prefix = filter === "all" ? undefined : filter;
   const { data, error, loading, setData } = useLoad(() => fetchActivity({ prefix }), filter);
@@ -36,22 +38,22 @@ export default function Activity() {
 
   return (
     <div className="fade-in">
-      <PageHeader title="Activity" subtitle="A permanent record of account, invitation and certification events. Entries can't be edited or deleted." />
+      <PageHeader title={t("Activity")} subtitle={t("A permanent record of account, invitation and certification events. Entries can't be edited or deleted.")} />
       <Chips<Filter>
-        label="Filter activity"
+        label={t("Filter activity")}
         value={filter}
         onChange={(v) => {
           setFilter(v);
           setMore(true);
         }}
         options={[
-          { value: "all", label: "Everything" },
-          { value: "invitation", label: "Invitations" },
-          { value: "employee", label: "Accounts" },
-          { value: "onboarding", label: "Onboarding" },
-          { value: "cert", label: "Certifications" },
-          { value: "password", label: "Passwords" },
-          { value: "admin", label: "Administrator" },
+          { value: "all", label: t("Everything") },
+          { value: "invitation", label: t("Invitations") },
+          { value: "employee", label: t("Accounts") },
+          { value: "onboarding", label: t("Onboarding") },
+          { value: "cert", label: t("Certifications") },
+          { value: "password", label: t("Passwords") },
+          { value: "admin", label: t("Administrator") },
         ]}
       />
 
@@ -61,7 +63,7 @@ export default function Activity() {
         {!data && loading ? (
           <Spinner />
         ) : rows.length === 0 ? (
-          <EmptyState icon={<History className="size-7" />} title="No activity yet" />
+          <EmptyState icon={<History className="size-7" />} title={t("No activity yet")} />
         ) : (
           <ul className="divide-y divide-line">
             {rows.map((e) => (
@@ -69,7 +71,7 @@ export default function Activity() {
                 <div className="min-w-0">
                   <p className="text-[15px] text-char-900">{describeActivity(e)}</p>
                   {e.actor_email && e.actor_email !== e.target_label && (
-                    <p className="text-xs text-muted">by {e.actor_email}</p>
+                    <p className="text-xs text-muted">{t("by {email}", { email: e.actor_email })}</p>
                   )}
                 </div>
                 <time className="shrink-0 text-xs text-muted" dateTime={e.created_at}>
@@ -85,7 +87,7 @@ export default function Activity() {
       {canLoadMore && (
         <div className="mt-4 flex justify-center">
           <Button variant="outline" loading={loadingMore} onClick={loadMore}>
-            Load older entries
+            {t("Load older entries")}
           </Button>
         </div>
       )}

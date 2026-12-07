@@ -1,5 +1,6 @@
 import logoUrl from "../assets/furniture-source-logo.png";
 import { cx } from "./ui";
+import { useT } from "../i18n";
 
 /**
  * The store's logo (teal and gold roofline over "Furniture Source") with a small
@@ -14,6 +15,7 @@ export function Wordmark({
   layout?: "stacked" | "inline";
   align?: "left" | "center";
 }) {
+  const t = useT();
   const logo = { sm: "h-11", md: "h-[70px]", lg: "h-[124px]" }[size];
   const label = cx(
     "font-semibold uppercase text-teal-800",
@@ -26,9 +28,9 @@ export function Wordmark({
         <img src={logoUrl} alt="Furniture Source" className={cx(logo, "w-auto")} />
         <span aria-hidden className="h-7 w-px bg-line" />
         <span className={cx(label, "leading-tight")}>
-          Sales
+          {t("Sales")}
           <br />
-          Academy
+          {t("Academy")}
         </span>
       </div>
     );
@@ -39,7 +41,7 @@ export function Wordmark({
       <img src={logoUrl} alt="Furniture Source" className={cx(logo, "w-auto")} />
       <span className={cx(label, "mt-2.5 flex items-center gap-2")}>
         <span aria-hidden className="h-px w-4 bg-gold-500" />
-        Sales Academy
+        {t("Sales Academy")}
         <span aria-hidden className="h-px w-4 bg-gold-500" />
       </span>
     </div>

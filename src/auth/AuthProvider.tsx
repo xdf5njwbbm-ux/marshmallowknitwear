@@ -45,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loadProfile = useCallback(async (id: string) => {
     const { data, error } = await supabase
       .from("profiles")
-      .select("id, email, full_name, role, status, created_at")
+      .select("id, email, full_name, role, status, created_at, language")
       .eq("id", id)
       .maybeSingle();
     setProfileError(error ? error.message : null);

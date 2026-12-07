@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import logoUrl from "../../assets/furniture-source-logo.png";
 import { saveVideoProgress, signedMediaUrl, type VideoProgress, type VideoSettings } from "../../lib/onboarding";
 import { cx } from "../ui";
+import { t } from "../../i18n";
 
 const REPORT_EVERY_MS = 5000;
 
@@ -85,14 +86,14 @@ export function IntroVideo({
   if (video.kind === "none") {
     return (
       <div className={frameClass(className)}>
-        <Placeholder message="The welcome video is on its way. You'll be able to watch it here once it's added." />
+        <Placeholder message={t("The welcome video is on its way. You'll be able to watch it here once it's added.")} />
       </div>
     );
   }
   if (urls.error) {
     return (
       <div className={frameClass(className)}>
-        <Placeholder message="The video couldn't load right now. Check your connection and refresh the page." />
+        <Placeholder message={t("The video couldn't load right now. Check your connection and refresh the page.")} />
       </div>
     );
   }
@@ -114,7 +115,7 @@ export function IntroVideo({
           preload="metadata"
           className="absolute inset-0 size-full bg-char-950 object-contain"
         >
-          Your browser can't play this video.
+          {t("Your browser can't play this video.")}
         </video>
       </div>
     );
@@ -213,7 +214,7 @@ function RequiredPlayer({
     const v = player.current;
     if (!v) return;
     setStarted(true);
-    void v.play().catch(() => setNotice("Tap play to start the video."));
+    void v.play().catch(() => setNotice(t("Tap play to start the video.")));
   };
 
   const toggle = () => {
@@ -266,7 +267,7 @@ function RequiredPlayer({
           // Pick up where they left off.
           if (furthest.current > 1 && furthest.current < v.duration - 1) {
             v.currentTime = furthest.current;
-            setNotice(`Picking up where you left off at ${clock(furthest.current)}.`);
+            setNotice(t("Picking up where you left off at {time}.", { time: clock(furthest.current) }));
           }
         }}
         onPlay={() => {
@@ -292,7 +293,7 @@ function RequiredPlayer({
           const v = e.currentTarget;
           if (v.currentTime > furthest.current + 1) {
             v.currentTime = furthest.current;
-            setNotice("Skipping ahead isn't available. Please watch the entire video to continue.");
+            setNotice(t("Skipping ahead isn't available. Please watch the entire video to continue."));
           }
         }}
         onRateChange={(e) => {
@@ -314,21 +315,21 @@ function RequiredPlayer({
           });
         }}
       >
-        Your browser can't play this video.
+        {t("Your browser can't play this video.")}
       </video>
 
       {!started && (
         <button
           type="button"
           onClick={play}
-          aria-label="Play the welcome video"
+          aria-label={t("Play the welcome video")}
           className="group absolute inset-0 grid place-items-center bg-char-950/30 transition-colors hover:bg-char-950/40"
         >
           <span className="grid size-[76px] place-items-center rounded-full bg-white/95 shadow-lg ring-4 ring-white/30 transition-transform group-hover:scale-105 sm:size-24">
             <Play className="ml-1.5 size-8 fill-teal-700 text-teal-700 sm:size-10" aria-hidden />
           </span>
           <span className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-[2px] bg-char-950/65 px-3 py-1.5 text-xs font-semibold tracking-[0.14em] whitespace-nowrap text-white uppercase">
-            {furthest.current > 1 ? `Resume at ${clock(furthest.current)}` : "Play welcome video"}
+            {furthest.current > 1 ? t("Resume at {time}", { time: clock(furthest.current) }) : t("Play welcome video")}
           </span>
         </button>
       )}
@@ -352,7 +353,7 @@ function RequiredPlayer({
           {/* Watched so far (gold) and the current spot (white). Not a scrubber: you can't jump ahead. */}
           <div
             role="progressbar"
-            aria-label="Video progress"
+            aria-label={t("Video progress")}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pct)}
@@ -365,7 +366,7 @@ function RequiredPlayer({
             <button
               type="button"
               onClick={toggle}
-              aria-label={playing ? "Pause" : "Play"}
+              aria-label={playing ? t("Pause") : t("Play")}
               className="grid size-10 place-items-center rounded-[3px] hover:bg-white/15"
             >
               {playing ? <Pause className="size-5 fill-white" aria-hidden /> : <Play className="size-5 fill-white" aria-hidden />}
@@ -373,7 +374,7 @@ function RequiredPlayer({
             <button
               type="button"
               onClick={restart}
-              aria-label="Watch from the beginning"
+              aria-label={t("Watch from the beginning")}
               className="grid size-10 place-items-center rounded-[3px] hover:bg-white/15"
             >
               <RotateCcw className="size-5" aria-hidden />
@@ -387,7 +388,7 @@ function RequiredPlayer({
               onClick={() => {
                 if (player.current) player.current.muted = !player.current.muted;
               }}
-              aria-label={muted || volume === 0 ? "Unmute" : "Mute"}
+              aria-label={muted || volume === 0 ? t("Unmute") : t("Mute")}
               className="grid size-10 place-items-center rounded-[3px] hover:bg-white/15"
             >
               {muted || volume === 0 ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
@@ -398,7 +399,7 @@ function RequiredPlayer({
               max={1}
               step={0.05}
               value={muted ? 0 : volume}
-              aria-label="Volume"
+              aria-label={t("Volume")}
               onChange={(e) => {
                 const v = player.current;
                 if (!v) return;
@@ -410,7 +411,7 @@ function RequiredPlayer({
             <button
               type="button"
               onClick={() => void toggleFullscreen()}
-              aria-label={fullscreen ? "Exit full screen" : "Full screen"}
+              aria-label={fullscreen ? t("Exit full screen") : t("Full screen")}
               className="grid size-10 place-items-center rounded-[3px] hover:bg-white/15"
             >
               {fullscreen ? <Minimize className="size-5" aria-hidden /> : <Maximize className="size-5" aria-hidden />}
@@ -421,7 +422,7 @@ function RequiredPlayer({
 
       {connection && (
         <p className="absolute top-3 right-3 flex items-center gap-1.5 rounded-[3px] bg-red-700/90 px-2.5 py-1 text-xs font-semibold text-white">
-          <Lock className="size-3.5" aria-hidden /> Progress not saved. Check your connection.
+          <Lock className="size-3.5" aria-hidden /> {t("Progress not saved. Check your connection.")}
         </p>
       )}
     </div>

@@ -5,12 +5,14 @@ import { fetchAdminAttempt, KIND_LABEL } from "../../lib/certs";
 import { formatDateTime } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
 import { QuestionPrompt } from "../../visuals/Visuals";
+import { useT } from "../../i18n";
 
 export default function AttemptReview() {
+  const t = useT();
   const { id = "" } = useParams();
   const { data, error, loading } = useLoad(() => fetchAdminAttempt(id), id);
 
-  if (loading && !data) return <Spinner label="Loading the answers" />;
+  if (loading && !data) return <Spinner label={t("Loading the answers")} />;
   if (error) return <Alert tone="error">{error}</Alert>;
   if (!data) return null;
   const { attempt, assessment, employee, questions } = data;
@@ -25,29 +27,35 @@ export default function AttemptReview() {
       </Link>
 
       <Card className="p-5 sm:p-6">
-        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{KIND_LABEL[assessment.kind]}</p>
+        <p className="text-xs font-semibold tracking-wider text-muted uppercase">{t(KIND_LABEL[assessment.kind])}</p>
         <h1 className="mt-1 font-display text-[30px] text-char-900">{assessment.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
           {attempt.score !== null ? (
             <span className="text-lg font-bold text-char-900">{attempt.score}%</span>
           ) : (
-            <Badge tone="gray">Not submitted</Badge>
+            <Badge tone="gray">{t("Not submitted")}</Badge>
           )}
           {attempt.correct !== null && (
             <span className="text-muted">
-              {attempt.correct} of {attempt.total} correct · pass mark {attempt.pass_percent}%
+              {t("{correct} of {total} correct · pass mark {pass}%", {
+                correct: attempt.correct,
+                total: attempt.total ?? 0,
+                pass: attempt.pass_percent ?? 0,
+              })}
             </span>
           )}
-          {attempt.passed === true && <Badge tone="green">Passed</Badge>}
-          {attempt.passed === false && <Badge tone="red">Failed</Badge>}
+          {attempt.passed === true && <Badge tone="green">{t("Passed")}</Badge>}
+          {attempt.passed === false && <Badge tone="red">{t("Failed")}</Badge>}
         </div>
         <p className="mt-2 text-sm text-muted">
-          {attempt.submitted_at ? `Submitted ${formatDateTime(attempt.submitted_at)}` : `Started ${formatDateTime(attempt.started_at)}`}
-          {attempt.reviewed_at && ` · employee reviewed it ${formatDateTime(attempt.reviewed_at)}`}
+          {attempt.submitted_at
+            ? t("Submitted {date}", { date: formatDateTime(attempt.submitted_at) })
+            : t("Started {date}", { date: formatDateTime(attempt.started_at) })}
+          {attempt.reviewed_at && t(" · employee reviewed it {date}", { date: formatDateTime(attempt.reviewed_at) })}
         </p>
         {attempt.invalidated_reason && (
           <Alert tone="info" className="mt-3">
-            No longer counts: {attempt.invalidated_reason}
+            {t("No longer counts: {reason}", { reason: attempt.invalidated_reason })}
           </Alert>
         )}
       </Card>
@@ -58,14 +66,14 @@ export default function AttemptReview() {
             <Card className="p-5">
               <div className="flex items-start gap-3">
                 {q.is_correct === true ? (
-                  <CircleCheck className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-label="Correct" />
+                  <CircleCheck className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-label={t("Correct")} />
                 ) : q.is_correct === false ? (
-                  <CircleX className="mt-0.5 size-5 shrink-0 text-red-700" aria-label="Incorrect" />
+                  <CircleX className="mt-0.5 size-5 shrink-0 text-red-700" aria-label={t("Incorrect")} />
                 ) : (
                   <span className="mt-0.5 size-5 shrink-0" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-muted">Question {i + 1}</p>
+                  <p className="text-xs font-semibold text-muted">{t("Question {n}", { n: i + 1 })}</p>
                   <QuestionPrompt prompt={q.prompt} className="font-semibold text-char-900" />
                   <ul className="mt-3 space-y-1.5">
                     {q.options.map((o) => {
@@ -80,8 +88,8 @@ export default function AttemptReview() {
                           )}
                         >
                           {o.text}
-                          {correct && <span className="ml-2 text-xs font-semibold text-emerald-800">Correct answer</span>}
-                          {chosen && <span className="ml-2 text-xs font-semibold text-char-800">Their answer</span>}
+                          {correct && <span className="ml-2 text-xs font-semibold text-emerald-800">{t("Correct answer")}</span>}
+                          {chosen && <span className="ml-2 text-xs font-semibold text-char-800">{t("Their answer")}</span>}
                         </li>
                       );
                     })}

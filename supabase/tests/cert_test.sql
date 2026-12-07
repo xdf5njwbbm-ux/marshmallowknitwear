@@ -136,6 +136,75 @@ select tests.throws('anon cannot start an attempt', $$select public.cert_start_a
 select tests.throws('anon cannot load the admin matrix', $$select public.admin_cert_matrix()$$, '42501');
 rollback;
 
+-- ---------------------------------------------------------------- English / Español
+-- Spanish comes from content_translations, and only while the English it was translated from is unchanged.
+begin;
+insert into public.content_translations (kind, key, locale, fields, sources) values
+  ('category', 'testcat', 'es', '{"name": "Categoría de prueba", "description": ""}',
+   jsonb_build_object('name', md5('Test category'), 'description', md5(''))),
+  ('lesson', 't.l1', 'es', '{"title": "Lección uno", "summary": "", "topics": [], "body": "Cuerpo uno"}',
+   jsonb_build_object('title', md5('Lesson one'), 'summary', md5(''), 'topics', md5(''), 'body', md5('Body one'))),
+  -- Translated from an older English title, so it must not be served.
+  ('lesson', 't.l2', 'es', '{"title": "Lección dos (vieja)", "summary": "", "topics": [], "body": "Cuerpo dos"}',
+   jsonb_build_object('title', md5('An older lesson two'), 'summary', md5(''), 'topics', md5(''), 'body', md5('Body two'))),
+  ('question', 't.c1.q1', 'es',
+   '{"prompt": "Pregunta uno", "options": ["Correcta", "Incorrecta", "También incorrecta"], "explanation": "Porque la a es correcta"}',
+   jsonb_build_object('prompt', md5('Question t.c1.q1'), 'options', md5(E'Right\nWrong\nAlso wrong'),
+                      'explanation', md5('SECRET-EXPLANATION because a is right')));
+set local role authenticated;
+select set_config('request.jwt.claims', :'emp_claims', true);
+select tests.ok('an English reader gets English even when a translation exists',
+  public.cert_get_lesson(:'l1') -> 'lesson' ->> 'title' = 'Lesson one'
+  and public.cert_get_lesson(:'l1') -> 'lesson' ->> 'translation' is null);
+select tests.throws('only English and Spanish can be chosen', $$select public.set_my_language('fr')$$, '22023');
+select tests.ok('choosing Español saves it', public.set_my_language('es') = 'es');
+select tests.ok('a Spanish reader gets the Spanish lesson, marked as translated',
+  public.cert_get_lesson(:'l1') -> 'lesson' ->> 'title' = 'Lección uno'
+  and public.cert_get_lesson(:'l1') -> 'lesson' ->> 'body' = 'Cuerpo uno'
+  and public.cert_get_lesson(:'l1') -> 'lesson' ->> 'translation' = 'ok'
+  and public.cert_get_lesson(:'l1') -> 'category' ->> 'name' = 'Categoría de prueba');
+select tests.ok('a translation of older English is not served: the English shows and the lesson is flagged',
+  public.cert_get_lesson(:'l2') -> 'lesson' ->> 'title' = 'Lesson two'
+  and public.cert_get_lesson(:'l2') -> 'lesson' ->> 'translation' = 'missing');
+select tests.ok('status messages come in Spanish',
+  tests.my('testcat') -> 'blockers' ->> 0 = 'Todavía no has empezado esta capacitación.'
+  and tests.lesson('testcat', 'Lesson two') ->> 'title' = 'Lesson two'
+  and tests.my('testcat') -> 'category' ->> 'name' = 'Categoría de prueba');
+select public.cert_complete_lesson(:'l1');
+select public.cert_start_attempt(:'c1') as es_attempt \gset
+select tests.ok('a question is asked in Spanish, with the options translated by id',
+  (select bool_or(q ->> 'prompt' = 'Pregunta uno'
+                  and (select o ->> 'text' from jsonb_array_elements(q -> 'options') o where o ->> 'id' = 'a') = 'Correcta'
+                  and (select o ->> 'text' from jsonb_array_elements(q -> 'options') o where o ->> 'id' = 'c') = 'También incorrecta')
+     from jsonb_array_elements(:'es_attempt'::jsonb -> 'questions') q));
+select tests.ok('an untranslated question shows in English and the quiz is flagged',
+  (select bool_or(q ->> 'prompt' = 'Question t.c1.q2') from jsonb_array_elements(:'es_attempt'::jsonb -> 'questions') q)
+  and :'es_attempt'::jsonb ->> 'translation' = 'missing');
+select tests.ok('the answer key is the same in Spanish', (tests.take(:'c1', 'a') ->> 'passed')::boolean);
+select tests.throws('employees cannot read the translation table', $$select * from public.content_translations$$, '42501');
+select tests.throws('employees cannot change translations',
+  $$update public.content_translations set fields = '{}'$$, '42501');
+select tests.throws('employees cannot load the translation report', $$select public.admin_translation_gaps()$$, '42501');
+select set_config('request.jwt.claims', :'admin_claims', true);
+select tests.ok('the administrator''s report lists what isn''t translated and what is out of date',
+  (select bool_or(g ->> 'key' = 't.l2' and g ->> 'status' = 'out_of_date')
+          and bool_or(g ->> 'key' = 't.c1.q2' and g ->> 'status' = 'missing')
+          and bool_or(g ->> 'key' = 't.l1') is not true
+          and bool_or(g ->> 'key' = 't.c1.q1') is not true
+          and bool_or(g ->> 'key' = 'testcat') is not true
+     from jsonb_array_elements(public.admin_translation_gaps() -> 'gaps') g));
+reset role;
+select tests.ok('choosing a language changes only your own account',
+  (select language from public.profiles where id = :'emp') = 'es'
+  and (select language from public.profiles where id = '00000000-0000-0000-0000-000000000001') = 'en');
+select set_config('request.jwt.claims', :'emp_claims', true);
+select tests.ok('dates read in Spanish', public.cert_date('2026-12-07 17:00+00') = '7 de diciembre de 2026');
+rollback;
+begin;
+set local role anon;
+select tests.throws('signed-out visitors cannot set a language', $$select public.set_my_language('es')$$, '42501');
+rollback;
+
 begin;
 set local role authenticated;
 select set_config('request.jwt.claims', :'gone_claims', true);

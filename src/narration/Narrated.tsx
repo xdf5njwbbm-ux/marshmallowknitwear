@@ -3,12 +3,25 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cx } from "../components/ui";
 import { useNarration } from "./NarrationProvider";
 import type { NarrationMode } from "./speech";
+import { msg, useT } from "../i18n";
 
 const MODES: { value: NarrationMode; label: string; short: string }[] = [
-  { value: "read", label: "Read", short: "Read" },
-  { value: "listen", label: "Listen", short: "Listen" },
-  { value: "both", label: "Read + Listen", short: "Both" },
+  { value: "read", label: msg("Read"), short: msg("Read") },
+  { value: "listen", label: msg("Listen"), short: msg("Listen") },
+  { value: "both", label: msg("Read + Listen"), short: msg("Both") },
 ];
+
+/** What the speaker button says, per kind of content (whole phrases, so each language can word them its own way). */
+export type NarratedKind = "lesson" | "guide" | "product" | "welcome" | "page" | "question" | "review";
+const PHRASES: Record<NarratedKind, { listen: string; pause: string; resume: string }> = {
+  lesson: { listen: msg("Listen to this lesson"), pause: msg("Pause the lesson"), resume: msg("Resume the lesson") },
+  guide: { listen: msg("Listen to this guide"), pause: msg("Pause the guide"), resume: msg("Resume the guide") },
+  product: { listen: msg("Listen to this product"), pause: msg("Pause the product"), resume: msg("Resume the product") },
+  welcome: { listen: msg("Listen to this welcome"), pause: msg("Pause the welcome"), resume: msg("Resume the welcome") },
+  page: { listen: msg("Listen to this page"), pause: msg("Pause the page"), resume: msg("Resume the page") },
+  question: { listen: msg("Listen to this question"), pause: msg("Pause the question"), resume: msg("Resume the question") },
+  review: { listen: msg("Listen to the explanations"), pause: msg("Pause the explanations"), resume: msg("Resume the explanations") },
+};
 
 /**
  * Wrap any learning content in <Narrated> and it can be read aloud: a Read / Listen / Read + Listen choice and a
@@ -26,15 +39,17 @@ export function Narrated({
   /** What the player shows while reading, e.g. the lesson title. */
   title: string;
   /** How the button names this content: "Listen to this lesson". */
-  label?: string;
+  label?: NarratedKind;
   children: ReactNode;
   className?: string;
   barClassName?: string;
   /** Put the Read / Listen bar under the content instead of above it. */
   barPlacement?: "top" | "bottom";
 }) {
+  const t = useT();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
+  const phrase = PHRASES[label];
   const n = useNarration();
   const active = n.activeId === id && n.status !== "idle";
   const playing = active && n.status === "playing";
@@ -71,7 +86,7 @@ export function Narrated({
         type="button"
         onClick={listen}
         disabled={!n.supported}
-        aria-label={playing ? `Pause the ${label}` : active ? `Resume the ${label}` : `Listen to this ${label}`}
+        aria-label={t(playing ? phrase.pause : active ? phrase.resume : phrase.listen)}
         className={cx(
           "inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-1 text-sm font-bold transition-colors disabled:opacity-50",
           playing ? "bg-teal-700 text-white hover:bg-teal-800" : "bg-teal-50 text-teal-800 hover:bg-teal-100",
@@ -91,12 +106,12 @@ export function Narrated({
             <Headphones className="size-4" aria-hidden />
           )}
         </span>
-        {playing ? "Pause" : active ? "Resume" : `Listen to this ${label}`}
+        {playing ? t("Pause") : active ? t("Resume") : t(phrase.listen)}
       </button>
 
       <div
         role="group"
-        aria-label="How do you want to learn?"
+        aria-label={t("How do you want to learn?")}
         className="ml-auto inline-flex rounded-full border border-line bg-canvas p-0.5"
       >
         {MODES.map((m) => {
@@ -106,7 +121,7 @@ export function Narrated({
               key={m.value}
               type="button"
               aria-pressed={on}
-              aria-label={m.label}
+              aria-label={t(m.label)}
               disabled={!n.supported && m.value !== "read"}
               onClick={() => choose(m.value)}
               className={cx(
@@ -119,15 +134,15 @@ export function Narrated({
               ) : m.value === "listen" ? (
                 <Headphones className="size-3.5" aria-hidden />
               ) : null}
-              <span className="hidden sm:inline">{m.label}</span>
-              <span className="sm:hidden">{m.short}</span>
+              <span className="hidden sm:inline">{t(m.label)}</span>
+              <span className="sm:hidden">{t(m.short)}</span>
             </button>
           );
         })}
       </div>
       {!n.supported && (
         <p className="w-full text-xs font-semibold text-muted">
-          Listening isn't available in this browser. Try Chrome, Edge or Safari to hear it read aloud.
+          {t("Listening isn't available in this browser. Try Chrome, Edge or Safari to hear it read aloud.")}
         </p>
       )}
     </div>

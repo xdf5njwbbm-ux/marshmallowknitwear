@@ -5,6 +5,7 @@ import { AuthLayout } from "../components/AuthLayout";
 import { Alert, Button, FullScreenSpinner } from "../components/ui";
 import { fetchOnboarding } from "../lib/onboarding";
 import { useLoad } from "../lib/useLoad";
+import { useT } from "../i18n";
 
 /**
  * Training (lessons, exams, the library) opens once an employee has finished the Introduction. Until then these pages
@@ -12,14 +13,15 @@ import { useLoad } from "../lib/useLoad";
  * rule, so getting past this screen doesn't unlock anything.)
  */
 export function OnboardingGate({ children }: { children: ReactNode }) {
+  const t = useT();
   const { data, error, reload } = useLoad(fetchOnboarding);
 
   if (error && !data) {
     return (
-      <AuthLayout title="Couldn't load your training">
+      <AuthLayout title={t("Couldn't load your training")}>
         <Alert tone="error">{error}</Alert>
         <Button className="mt-6 w-full" onClick={() => void reload()}>
-          Try again
+          {t("Try again")}
         </Button>
       </AuthLayout>
     );
