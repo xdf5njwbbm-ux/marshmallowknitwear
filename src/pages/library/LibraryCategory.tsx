@@ -1,9 +1,15 @@
 import { ArrowDown } from "lucide-react";
 import { useParams } from "react-router-dom";
 import { Markdown } from "../../components/Markdown";
-import { Breadcrumbs, LibraryImage, LibraryNotFound, ProductCard, SectionTitle } from "../../components/library/LibraryBits";
+import {
+  Breadcrumbs,
+  LibraryImage,
+  LibraryNotFound,
+  ProductCard,
+  SectionTitle,
+} from "../../components/library/LibraryBits";
 import { findCategory } from "../../library/data";
-
+import { Narrated } from "../../narration/Narrated";
 
 export default function LibraryCategory() {
   const { category: categoryId } = useParams();
@@ -17,7 +23,9 @@ export default function LibraryCategory() {
       <header className="mb-10 grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-center">
         <div>
           <p className="eyebrow text-gold-700">Product Library</p>
-          <h1 className="title-rule mt-2 font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">{category.name}</h1>
+          <h1 className="title-rule mt-2 font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">
+            {category.name}
+          </h1>
           <p className="mt-5 max-w-2xl leading-relaxed text-char-700">{category.summary}</p>
           <a href="#products" className="caps-link mt-5 inline-flex">
             {category.products.length} {category.products.length === 1 ? "product" : "products"} in this category
@@ -35,9 +43,11 @@ export default function LibraryCategory() {
 
       <section aria-labelledby="know" className="max-w-3xl">
         <SectionTitle id="know">What to know</SectionTitle>
-        <div className="text-[16px] leading-relaxed text-char-800">
-          <Markdown source={category.guide} />
-        </div>
+        <Narrated title={`${category.name}: what to know`} label="guide">
+          <div className="text-[16px] leading-relaxed text-char-800">
+            <Markdown source={category.guide} />
+          </div>
+        </Narrated>
       </section>
 
       <section aria-labelledby="products" className="mt-14">

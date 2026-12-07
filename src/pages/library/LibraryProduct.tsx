@@ -12,7 +12,15 @@ import {
   SourceLink,
 } from "../../components/library/LibraryBits";
 import { cx } from "../../components/ui";
-import { findProduct, formatChecked, overallSize, productWeight, storeImage, type LibraryProduct } from "../../library/data";
+import { Narrated } from "../../narration/Narrated";
+import {
+  findProduct,
+  formatChecked,
+  overallSize,
+  productWeight,
+  storeImage,
+  type LibraryProduct,
+} from "../../library/data";
 
 function Gallery({ product }: { product: LibraryProduct }) {
   const [active, setActive] = useState(0);
@@ -113,7 +121,9 @@ export default function LibraryProduct() {
         <Gallery key={product.id} product={product} />
         <div>
           <p className="eyebrow text-gold-700">{product.type}</p>
-          <h1 className="title-rule mt-2 font-display text-[32px] leading-tight text-char-900 sm:text-[38px]">{product.name}</h1>
+          <h1 className="title-rule mt-2 font-display text-[32px] leading-tight text-char-900 sm:text-[38px]">
+            {product.name}
+          </h1>
           <p className="mt-5 leading-relaxed text-char-700">{product.summary}</p>
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-line bg-line">
             {[
@@ -146,146 +156,171 @@ export default function LibraryProduct() {
         </div>
       </div>
 
-      <div className="mt-12 max-w-3xl space-y-10">
-        <section aria-labelledby="selling" className="rounded-[3px] border-l-[3px] border-teal-700 bg-teal-50/60 px-5 py-6 sm:px-7">
-          <h2 id="selling" className="flex scroll-mt-24 items-center gap-2.5 font-display text-[26px] text-char-900">
-            <GraduationCap className="size-6 text-teal-700" aria-hidden /> What you're selling
-          </h2>
-          <div className="mt-4 text-[16px] leading-relaxed text-char-800">
-            <Markdown source={product.teaching} />
-          </div>
-        </section>
-
-        <Section id="specs" title="Specifications">
-          <InfoTable rows={specRows.map(([label, value]) => [label, value])} />
-        </Section>
-
-        {product.options.length > 0 && (
-          <Section id="options" title="Options">
-            <p className="mb-4 text-[15px] leading-relaxed text-char-700">The choices the store page offers for this product.</p>
-            <BulletList items={product.options} />
-          </Section>
-        )}
-
-        {product.pieces.length > 0 && (
-          <Section id="pieces" title="Pieces">
-            <InfoTable
-              head={["Piece", "Size"]}
-              rows={product.pieces.map((p) => [
-                <>
-                  {p.name}
-                  {p.itemNumber && <span className="block text-sm text-muted">Item {p.itemNumber}</span>}
-                </>,
-                p.dimensions ?? "Not listed",
-              ])}
-            />
-          </Section>
-        )}
-
-        {product.dimensions.length > 0 && (
-          <Section id="dimensions" title="Dimensions">
-            <InfoTable rows={product.dimensions.map(([label, value]) => [label, value])} />
-          </Section>
-        )}
-
-        {hasBuild && (
-          <Section id="build" title="Materials and construction">
-            <div className="grid gap-7">
-              {[
-                ["Materials", product.materials],
-                ["Construction", product.construction],
-              ]
-                .filter(([, items]) => (items as string[]).length > 0)
-                .map(([title, items]) => (
-                  <div key={title as string}>
-                    <h3 className="mb-3 text-[17px] font-semibold text-char-900">{title as string}</h3>
-                    <BulletList items={items as string[]} />
-                  </div>
-                ))}
-            </div>
-          </Section>
-        )}
-
-        {product.features.length > 0 && (
-          <Section id="features" title="Features">
-            <BulletList items={product.features} />
-          </Section>
-        )}
-
-        <Section id="care" title="Care and warranty">
-          <div className="space-y-4">
-            {product.care.length > 0 ? (
-              <FromPage title="Care, from the store page">
-                <BulletList items={product.care} />
-              </FromPage>
-            ) : (
-              <p className="leading-relaxed text-char-700">The store page doesn't give care instructions. Check the product's tag.</p>
-            )}
-            {product.warranty ? (
-              <FromPage title="Warranty, from the store page">
-                <p className="leading-relaxed text-char-900">{product.warranty}</p>
-              </FromPage>
-            ) : (
-              <p className="leading-relaxed text-char-700">
-                The store page doesn't list a warranty. Check the tag or ask your manager before you quote one.
-              </p>
-            )}
-            <p className="text-sm leading-relaxed text-muted">
-              Protection plans the store sells are separate from any manufacturer's warranty.
-            </p>
-          </div>
-        </Section>
-
-        {product.notOnPage.length > 0 && (
-          <section aria-labelledby="not-listed" className="rounded-[3px] border border-line bg-char-50 p-5 sm:p-6">
-            <h2 id="not-listed" className="flex items-center gap-2.5 text-lg font-semibold text-char-900">
-              <ClipboardList className="size-5 text-gold-700" aria-hidden /> Not on the store page
+      <Narrated title={product.name} label="product" className="mt-12 max-w-3xl">
+        <div className="space-y-10">
+          <section
+            aria-labelledby="selling"
+            className="rounded-[3px] border-l-[3px] border-teal-700 bg-teal-50/60 px-5 py-6 sm:px-7"
+          >
+            <h2 id="selling" className="flex scroll-mt-24 items-center gap-2.5 font-display text-[26px] text-char-900">
+              <GraduationCap className="size-6 text-teal-700" aria-hidden /> What you're selling
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-char-700">
-              The website doesn't give these details. Check the product's tag or ask your manager. Don't guess.
-            </p>
-            <div className="mt-4">
-              <BulletList items={product.notOnPage} />
+            <div className="mt-4 text-[16px] leading-relaxed text-char-800">
+              <Markdown source={product.teaching} />
             </div>
           </section>
-        )}
 
-        <footer className="space-y-2 border-t border-line pt-6 text-sm leading-relaxed text-muted">
-          <p>
-            Source: this product's page on the store website, checked {formatChecked(product.checked)}. Prices aren't
-            included; check the tag or the point-of-sale system.
-          </p>
-          <SourceLink href={product.source}>View on millyhomefurniture.com</SourceLink>
-        </footer>
+          <Section id="specs" title="Specifications">
+            <InfoTable rows={specRows.map(([label, value]) => [label, value])} />
+          </Section>
 
-        <nav aria-label="More in this category" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
-          {previous ? (
-            <Link to={`/library/${category.id}/${previous.id}`} className="group rounded-[3px] border border-line bg-white p-4 hover:border-teal-700">
-              <span className="eyebrow flex items-center gap-1.5 text-muted">
-                <ArrowLeft className="size-3.5" aria-hidden /> Previous
-              </span>
-              <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">{previous.name}</span>
-            </Link>
-          ) : (
-            <span className="hidden sm:block" />
+          {product.options.length > 0 && (
+            <Section id="options" title="Options">
+              <p className="mb-4 text-[15px] leading-relaxed text-char-700">
+                The choices the store page offers for this product.
+              </p>
+              <BulletList items={product.options} />
+            </Section>
           )}
-          {next ? (
-            <Link to={`/library/${category.id}/${next.id}`} className="group rounded-[3px] border border-line bg-white p-4 text-right hover:border-teal-700">
-              <span className="eyebrow flex items-center justify-end gap-1.5 text-muted">
-                Next <ArrowRight className="size-3.5" aria-hidden />
-              </span>
-              <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">{next.name}</span>
-            </Link>
-          ) : (
-            <Link to={`/library/${category.id}`} className="group rounded-[3px] border border-line bg-white p-4 text-right hover:border-teal-700">
-              <span className="eyebrow flex items-center justify-end gap-1.5 text-muted">
-                Back to <ArrowRight className="size-3.5" aria-hidden />
-              </span>
-              <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">{category.name}</span>
-            </Link>
+
+          {product.pieces.length > 0 && (
+            <Section id="pieces" title="Pieces">
+              <InfoTable
+                head={["Piece", "Size"]}
+                rows={product.pieces.map((p) => [
+                  <>
+                    {p.name}
+                    {p.itemNumber && <span className="block text-sm text-muted">Item {p.itemNumber}</span>}
+                  </>,
+                  p.dimensions ?? "Not listed",
+                ])}
+              />
+            </Section>
           )}
-        </nav>
-      </div>
+
+          {product.dimensions.length > 0 && (
+            <Section id="dimensions" title="Dimensions">
+              <InfoTable rows={product.dimensions.map(([label, value]) => [label, value])} />
+            </Section>
+          )}
+
+          {hasBuild && (
+            <Section id="build" title="Materials and construction">
+              <div className="grid gap-7">
+                {[
+                  ["Materials", product.materials],
+                  ["Construction", product.construction],
+                ]
+                  .filter(([, items]) => (items as string[]).length > 0)
+                  .map(([title, items]) => (
+                    <div key={title as string}>
+                      <h3 className="mb-3 text-[17px] font-semibold text-char-900">{title as string}</h3>
+                      <BulletList items={items as string[]} />
+                    </div>
+                  ))}
+              </div>
+            </Section>
+          )}
+
+          {product.features.length > 0 && (
+            <Section id="features" title="Features">
+              <BulletList items={product.features} />
+            </Section>
+          )}
+
+          <Section id="care" title="Care and warranty">
+            <div className="space-y-4">
+              {product.care.length > 0 ? (
+                <FromPage title="Care, from the store page">
+                  <BulletList items={product.care} />
+                </FromPage>
+              ) : (
+                <p className="leading-relaxed text-char-700">
+                  The store page doesn't give care instructions. Check the product's tag.
+                </p>
+              )}
+              {product.warranty ? (
+                <FromPage title="Warranty, from the store page">
+                  <p className="leading-relaxed text-char-900">{product.warranty}</p>
+                </FromPage>
+              ) : (
+                <p className="leading-relaxed text-char-700">
+                  The store page doesn't list a warranty. Check the tag or ask your manager before you quote one.
+                </p>
+              )}
+              <p className="text-sm leading-relaxed text-muted">
+                Protection plans the store sells are separate from any manufacturer's warranty.
+              </p>
+            </div>
+          </Section>
+
+          {product.notOnPage.length > 0 && (
+            <section aria-labelledby="not-listed" className="rounded-[3px] border border-line bg-char-50 p-5 sm:p-6">
+              <h2 id="not-listed" className="flex items-center gap-2.5 text-lg font-semibold text-char-900">
+                <ClipboardList className="size-5 text-gold-700" aria-hidden /> Not on the store page
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-char-700">
+                The website doesn't give these details. Check the product's tag or ask your manager. Don't guess.
+              </p>
+              <div className="mt-4">
+                <BulletList items={product.notOnPage} />
+              </div>
+            </section>
+          )}
+
+          <footer
+            data-narrate="skip"
+            className="space-y-2 border-t border-line pt-6 text-sm leading-relaxed text-muted"
+          >
+            <p>
+              Source: this product's page on the store website, checked {formatChecked(product.checked)}. Prices aren't
+              included; check the tag or the point-of-sale system.
+            </p>
+            <SourceLink href={product.source}>View on millyhomefurniture.com</SourceLink>
+          </footer>
+
+          <nav aria-label="More in this category" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
+            {previous ? (
+              <Link
+                to={`/library/${category.id}/${previous.id}`}
+                className="group rounded-[3px] border border-line bg-white p-4 hover:border-teal-700"
+              >
+                <span className="eyebrow flex items-center gap-1.5 text-muted">
+                  <ArrowLeft className="size-3.5" aria-hidden /> Previous
+                </span>
+                <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">
+                  {previous.name}
+                </span>
+              </Link>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
+            {next ? (
+              <Link
+                to={`/library/${category.id}/${next.id}`}
+                className="group rounded-[3px] border border-line bg-white p-4 text-right hover:border-teal-700"
+              >
+                <span className="eyebrow flex items-center justify-end gap-1.5 text-muted">
+                  Next <ArrowRight className="size-3.5" aria-hidden />
+                </span>
+                <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">{next.name}</span>
+              </Link>
+            ) : (
+              <Link
+                to={`/library/${category.id}`}
+                className="group rounded-[3px] border border-line bg-white p-4 text-right hover:border-teal-700"
+              >
+                <span className="eyebrow flex items-center justify-end gap-1.5 text-muted">
+                  Back to <ArrowRight className="size-3.5" aria-hidden />
+                </span>
+                <span className="mt-1 block font-semibold text-char-900 group-hover:text-teal-800">
+                  {category.name}
+                </span>
+              </Link>
+            )}
+          </nav>
+        </div>
+      </Narrated>
     </div>
   );
 }

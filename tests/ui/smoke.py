@@ -468,6 +468,20 @@ def run(page: Page, tag: str):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route(f"{API}/**", handle)
+    # A stand-in for the device voice (headless browsers have none): it "speaks" each sentence in a moment.
+    page.add_init_script("""
+      window.__spoken = [];
+      window.SpeechSynthesisUtterance = class { constructor(t) { Object.assign(this, { text: t, voice: null, lang: '',
+        rate: 1, volume: 1, pitch: 1, onend: null, onerror: null }); } };
+      const synth = { paused: false, speaking: false, timer: 0,
+        getVoices: () => [{ name: 'Ava (Premium)', lang: 'en-US', voiceURI: 'ava-premium', default: true, localService: true }],
+        speak(u) { window.__spoken.push(u.text); window.__lastRate = u.rate; this.speaking = true;
+          this.timer = setTimeout(() => { this.speaking = false; u.onend && u.onend(); }, 150); },
+        cancel() { clearTimeout(this.timer); this.speaking = false; },
+        pause() { this.paused = true; }, resume() { this.paused = false; },
+        addEventListener() {}, removeEventListener() {} };
+      Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+    """)
     thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
     # The store website's product photos: a stand-in image, so the run doesn't depend on the store's image server.
     page.route("https://cdn11.bigcommerce.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
@@ -586,6 +600,27 @@ def run(page: Page, tag: str):
     page.get_by_role("heading", name="Panel beds and sleigh beds").wait_for()
     page.get_by_role("columnheader", name="Headboard").wait_for()  # the markdown table renders
     shot("03b-lesson")
+    # Listening: the narrator reads the lesson aloud, highlights what it's reading, and has full controls.
+    page.get_by_role("button", name="Listen to this lesson").click()
+    player = page.get_by_role("region", name="Narration player")
+    player.get_by_text(re.compile(r"Reading · part \d+ of \d+")).wait_for()
+    page.locator(".narration-root [data-narrating]").first.wait_for()
+    page.wait_for_function("window.__spoken.length >= 3")
+    spoken = page.evaluate("window.__spoken.join(' ')")
+    assert "**" not in spoken and "#" not in spoken, "the narrator reads words, not formatting"
+    page.get_by_role("group", name="How do you want to learn?").get_by_role("button", name="Listen", exact=True).click()
+    assert page.locator(".narration-root").get_attribute("data-narration") == "listen"
+    player.get_by_role("button", name="Speed, volume and voice").click()
+    player.get_by_role("button", name="1.3×").click()
+    page.wait_for_function("window.__lastRate === 1.3")
+    shot("03b-lesson-listening")
+    player.get_by_role("button", name="Pause").click()
+    player.get_by_text(re.compile(r"Paused · part")).wait_for()
+    player.get_by_role("button", name="Resume").click()
+    player.get_by_role("button", name="Replay from the beginning").click()
+    player.get_by_role("button", name="Stop listening").click()
+    player.wait_for(state="detached")
+    assert page.locator(".narration-root [data-narrating]").count() == 0
     page.get_by_role("button", name="Mark lesson complete").click()
     page.get_by_role("link", name="Start").click()
     page.get_by_role("button", name="Start").click()

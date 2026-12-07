@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import logoUrl from "../../assets/furniture-source-logo.png";
 import { useProfile } from "../../auth/AuthProvider";
 import { IntroVideo } from "../../components/onboarding/IntroVideo";
+import { Narrated } from "../../narration/Narrated";
 import { Alert, Button, cx } from "../../components/ui";
 import { firstName } from "../../lib/format";
 import { saveOnboarding, type VideoProgress } from "../../lib/onboarding";
@@ -55,7 +56,12 @@ export default function Welcome() {
       {/* The welcome: big, centred, the first thing a new employee sees. */}
       <section className="intro-hero relative -mx-4 flex min-h-[calc(100dvh-4.5rem)] flex-col items-center justify-center overflow-hidden px-5 py-14 text-center sm:-mx-6">
         <div aria-hidden className="intro-glow pointer-events-none absolute inset-0" />
-        <img src={logoUrl} alt="Furniture Source" className="intro-rise relative h-20 w-auto sm:h-28" style={{ animationDelay: "80ms" }} />
+        <img
+          src={logoUrl}
+          alt="Furniture Source"
+          className="intro-rise relative h-20 w-auto sm:h-28"
+          style={{ animationDelay: "80ms" }}
+        />
         <p className="intro-rise eyebrow relative mt-8 font-bold text-gold-700" style={{ animationDelay: "260ms" }}>
           Hi {firstName(profile.full_name, "there")}, you made it
         </p>
@@ -63,21 +69,33 @@ export default function Welcome() {
           className="intro-headline relative mt-4 max-w-5xl font-display text-[52px] leading-[0.98] font-semibold tracking-[0.02em] text-teal-800 uppercase sm:text-[84px] lg:text-[112px]"
           style={{ animationDelay: "380ms" }}
         >
-          Welcome to{" "}
-          <br />
+          Welcome to <br />
           the <span className="text-gold-600">team!</span>
         </h1>
-        <span aria-hidden className="intro-rule relative mt-7 block h-[3px] w-28 bg-gold-500" style={{ animationDelay: "700ms" }} />
-        <div
-          className="intro-rise relative mx-auto mt-8 max-w-2xl space-y-4 text-[17px] leading-relaxed text-char-700 sm:text-lg"
-          style={{ animationDelay: "820ms" }}
-        >
-          <p>
-            We're excited to have you join our team! Starting a new position is an exciting opportunity, and we're
-            looking forward to helping you develop your skills, grow professionally, and become a valuable part of our
-            company.
-          </p>
-          <p>Before you begin your training, we'd like to take a moment to introduce ourselves and welcome you personally.</p>
+        <span
+          aria-hidden
+          className="intro-rule relative mt-7 block h-[3px] w-28 bg-gold-500"
+          style={{ animationDelay: "700ms" }}
+        />
+        <div className="intro-rise relative mx-auto mt-8 max-w-2xl" style={{ animationDelay: "820ms" }}>
+          <Narrated
+            title="Welcome to the team!"
+            label="welcome"
+            barPlacement="bottom"
+            barClassName="mx-auto w-fit justify-center"
+          >
+            <div className="space-y-4 text-[17px] leading-relaxed text-char-700 sm:text-lg">
+              <p>
+                We're excited to have you join our team! Starting a new position is an exciting opportunity, and we're
+                looking forward to helping you develop your skills, grow professionally, and become a valuable part of
+                our company.
+              </p>
+              <p>
+                Before you begin your training, we'd like to take a moment to introduce ourselves and welcome you
+                personally.
+              </p>
+            </div>
+          </Narrated>
         </div>
         <a
           href="#owner-video"
@@ -134,7 +152,9 @@ export default function Welcome() {
               <Lock className="mt-0.5 size-5 shrink-0 text-gold-700 sm:mt-0" aria-hidden />
               <span className="flex-1">
                 <span className="font-semibold">Please watch the entire video to continue.</span>{" "}
-                <span className="text-char-700">Skipping ahead isn't available, and your place is saved if you leave.</span>
+                <span className="text-char-700">
+                  Skipping ahead isn't available, and your place is saved if you leave.
+                </span>
               </span>
               <span className="shrink-0 font-semibold tabular-nums">{watchedPct}% watched</span>
             </>
@@ -143,7 +163,11 @@ export default function Welcome() {
       </section>
 
       <div className="mx-auto mt-12 flex max-w-5xl flex-col items-center gap-4 border-t border-line pt-10">
-        {error && <Alert tone="error" className="w-full max-w-md">{error}</Alert>}
+        {error && (
+          <Alert tone="error" className="w-full max-w-md">
+            {error}
+          </Alert>
+        )}
         <Button
           variant="primary"
           size="lg"

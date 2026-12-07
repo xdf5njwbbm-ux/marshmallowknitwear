@@ -190,6 +190,8 @@
   background:
     radial-gradient(60rem 30rem at 50% 18%, rgb(0 103 120 / 0.09), transparent 70%),
     radial-gradient(40rem 22rem at 50% 82%, rgb(227 168 28 / 0.12), transparent 70%);
+  /* Fade out before the edges so the glow never shows a box. */
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .intro-page > * {
@@ -257,5 +259,39 @@
       opacity: 0;
       transform: translate3d(0, 12px, 0);
     }
+  }
+}
+
+/*
+ * Narration: the paragraph being read gets a soft gold highlight (and the sentence a stronger one where the browser
+ * supports it). In Listen mode everything else fades back so the eye can follow along.
+ */
+.narration-root [data-narrating] {
+  background-color: var(--color-gold-50);
+  box-shadow: 0 0 0 6px var(--color-gold-50);
+  border-radius: 3px;
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.narration-root :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, tr, dt, dd, figure, img) {
+  transition: opacity 350ms ease;
+}
+.narration-root[data-narration="listen"]
+  :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, tr, dt, dd, figure, img):not([data-narrating]):not(
+    :has([data-narrating])
+  ) {
+  opacity: 0.32;
+}
+::highlight(narration-sentence) {
+  background-color: rgb(227 168 28 / 0.32);
+  color: inherit;
+}
+body[data-narration-open] main {
+  padding-bottom: 12rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .narration-player {
+    animation: intro-page-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

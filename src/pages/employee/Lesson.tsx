@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ItemBadge } from "../../components/certs/CertBits";
 import { Markdown } from "../../components/Markdown";
+import { Narrated } from "../../narration/Narrated";
 import { Alert, Button, Card, LinkButton, Spinner } from "../../components/ui";
 import { completeLesson, fetchLesson } from "../../lib/certs";
 import { friendly } from "../../lib/supabase";
@@ -48,7 +49,9 @@ export default function Lesson() {
         <p className="mt-3 text-xs font-semibold tracking-wider text-muted uppercase">
           Lesson {data.position} of {data.total}
         </p>
-        <h1 className="mt-1 title-rule font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">{lesson.title}</h1>
+        <h1 className="mt-1 title-rule font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">
+          {lesson.title}
+        </h1>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">
           <span className="inline-flex items-center gap-1">
             <Clock className="size-4" aria-hidden /> {lesson.minutes} min
@@ -59,8 +62,8 @@ export default function Lesson() {
 
       {welcomed && !preview && (
         <Alert tone="success" title="Welcome aboard! Your training starts here.">
-          Thanks for introducing yourself. This is your first lesson. Your progress saves automatically, and you can
-          see every category under My training.
+          Thanks for introducing yourself. This is your first lesson. Your progress saves automatically, and you can see
+          every category under My training.
         </Alert>
       )}
       {preview && <Alert tone="info">Administrator preview. Nothing you do here counts as progress.</Alert>}
@@ -70,23 +73,25 @@ export default function Lesson() {
         </Alert>
       )}
 
-      <Card className="px-5 py-6 sm:px-8 sm:py-8">
-        {lesson.content_status === "awaiting_content" ? (
-          <Alert tone="info" title="Coming soon">
-            Your manager is adding this lesson. {lesson.awaiting_note}
-          </Alert>
-        ) : lesson.body ? (
-          <>
-            {lesson.summary && <p className="mb-6 text-lg leading-relaxed text-muted">{lesson.summary}</p>}
-            <Markdown source={lesson.body} />
-          </>
-        ) : (
-          <div className="flex items-start gap-3 text-muted">
-            <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
-            <p>Finish the earlier lessons and their knowledge checks to open this one.</p>
-          </div>
-        )}
-      </Card>
+      <Narrated title={lesson.title} label="lesson">
+        <Card className="px-5 py-6 sm:px-8 sm:py-8">
+          {lesson.content_status === "awaiting_content" ? (
+            <Alert tone="info" title="Coming soon">
+              Your manager is adding this lesson. {lesson.awaiting_note}
+            </Alert>
+          ) : lesson.body ? (
+            <>
+              {lesson.summary && <p className="mb-6 text-lg leading-relaxed text-muted">{lesson.summary}</p>}
+              <Markdown source={lesson.body} />
+            </>
+          ) : (
+            <div className="flex items-start gap-3 text-muted">
+              <Lock className="mt-0.5 size-5 shrink-0" aria-hidden />
+              <p>Finish the earlier lessons and their knowledge checks to open this one.</p>
+            </div>
+          )}
+        </Card>
+      </Narrated>
 
       {!preview && data.state === "available" && (
         <Card className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -126,7 +131,11 @@ export default function Lesson() {
 
       <nav className="flex items-center justify-between gap-3" aria-label="Lessons">
         {data.prev_id ? (
-          <Button variant="outline" icon={<ArrowLeft className="size-4" />} onClick={() => navigate(`${base}/${data.prev_id}`)}>
+          <Button
+            variant="outline"
+            icon={<ArrowLeft className="size-4" />}
+            onClick={() => navigate(`${base}/${data.prev_id}`)}
+          >
             Previous
           </Button>
         ) : (

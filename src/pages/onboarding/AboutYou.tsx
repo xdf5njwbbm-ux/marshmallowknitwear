@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom";
 import { Alert, Button, LinkButton, cx } from "../../components/ui";
 import { formatDate } from "../../lib/format";
+import { Narrated } from "../../narration/Narrated";
 import {
   EMPTY_ANSWERS,
   MAX_ANSWER,
@@ -135,12 +136,25 @@ export default function AboutYou() {
         >
           Now tell me about yourself
         </h1>
-        <div className="intro-rise mx-auto mt-8 max-w-2xl space-y-4 text-[17px] leading-relaxed text-char-700 sm:text-lg" style={{ animationDelay: "420ms" }}>
-          <p>Every great team is made up of individuals with different personalities, interests, and experiences.</p>
-          <p>
-            We'd love to learn a little more about you outside of work. This isn't a job interview or a test. It's
-            simply an opportunity for us to get to know you as a person and help make you feel welcome.
-          </p>
+        <div
+          className="intro-rise mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed text-char-700 sm:text-lg"
+          style={{ animationDelay: "420ms" }}
+        >
+          <Narrated
+            title="Now tell me about yourself"
+            label="page"
+            barClassName="mx-auto w-fit justify-center text-left"
+          >
+            <div className="space-y-4">
+              <p>
+                Every great team is made up of individuals with different personalities, interests, and experiences.
+              </p>
+              <p>
+                We'd love to learn a little more about you outside of work. This isn't a job interview or a test. It's
+                simply an opportunity for us to get to know you as a person and help make you feel welcome.
+              </p>
+            </div>
+          </Narrated>
         </div>
       </section>
 
@@ -164,7 +178,10 @@ export default function AboutYou() {
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <label htmlFor={`q-${q.key}`} className="block font-display text-[22px] leading-snug text-char-900 sm:text-2xl">
+                  <label
+                    htmlFor={`q-${q.key}`}
+                    className="block font-display text-[22px] leading-snug text-char-900 sm:text-2xl"
+                  >
                     {q.title}
                   </label>
                   <p id={`q-${q.key}-hint`} className="mt-1.5 text-[15px] leading-relaxed text-muted">
@@ -212,10 +229,16 @@ export default function AboutYou() {
         <div className="flex flex-col items-center gap-4 pt-4">
           {showErrors && missing.length > 0 && (
             <Alert tone="warning" className="w-full max-w-lg">
-              {missing.length === 1 ? "One question still needs an answer." : `${missing.length} questions still need an answer.`}
+              {missing.length === 1
+                ? "One question still needs an answer."
+                : `${missing.length} questions still need an answer.`}
             </Alert>
           )}
-          {error && <Alert tone="error" className="w-full max-w-lg">{error}</Alert>}
+          {error && (
+            <Alert tone="error" className="w-full max-w-lg">
+              {error}
+            </Alert>
+          )}
           {done ? (
             <>
               <p className="text-sm font-semibold text-muted">
@@ -232,15 +255,15 @@ export default function AboutYou() {
               </LinkButton>
             </>
           ) : (
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            loading={busy}
-            className="h-auto min-h-14 w-full max-w-lg px-6 py-3.5 text-[14px] leading-snug tracking-[0.14em] uppercase"
-          >
-            Complete introduction &amp; start training
-          </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              loading={busy}
+              className="h-auto min-h-14 w-full max-w-lg px-6 py-3.5 text-[14px] leading-snug tracking-[0.14em] uppercase"
+            >
+              Complete introduction &amp; start training
+            </Button>
           )}
           {!done && (
             <p className="text-sm" aria-live="polite">
