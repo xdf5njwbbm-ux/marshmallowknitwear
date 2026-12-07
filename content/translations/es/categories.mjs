@@ -2,7 +2,7 @@
 export default {
   bedroom: {
     name: "Muebles de dormitorio",
-    description: "Camas, cabeceras, mesitas de noche, cómodas, cajoneras, espejos, armarios y juegos de dormitorio.",
+    description: "Camas, cabeceros, mesitas de noche, cómodas, cajoneras, espejos, armarios y juegos de dormitorio.",
   },
   furniture_care: {
     name: "Protección Furniture Care",
