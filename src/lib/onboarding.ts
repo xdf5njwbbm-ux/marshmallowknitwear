@@ -1,16 +1,27 @@
-// New-employee onboarding: the owner's welcome video and the personal introduction.
-// The database decides who still has to onboard and keeps training locked until they finish.
+// New-employee onboarding (the Introduction): the welcome video, which must be watched in full, and the personal
+// introduction. The database decides who still has to onboard, tracks how far each employee has watched the video,
+// and keeps training locked until they finish.
 import { supabase } from "./supabase";
 
 export type AnswerKey = "about_me" | "hobbies" | "days_off" | "passions" | "fun_fact" | "looking_forward";
 export type Answers = Record<AnswerKey, string>;
 
 export type VideoSettings = {
-  kind: "none" | "upload" | "embed";
+  kind: "none" | "upload";
   video_path: string | null;
-  embed_url: string | null;
   poster_path: string | null;
+  /** Length in seconds, read from the file when it was uploaded. */
+  duration: number | null;
   updated_at: string;
+};
+
+/** How far the signed-in employee has watched the current video (saved on the server). */
+export type VideoProgress = {
+  required: boolean;
+  furthest: number;
+  duration: number | null;
+  completed: boolean;
+  completed_at: string | null;
 };
 
 export type OnboardingStatus = {
@@ -20,6 +31,7 @@ export type OnboardingStatus = {
   welcome_seen_at: string | null;
   completed_at: string | null;
   video: VideoSettings;
+  video_progress: VideoProgress | null;
 };
 
 export type IntroProgress = "not_started" | "in_progress" | "complete";
@@ -117,7 +129,8 @@ export async function fetchOnboarding(): Promise<OnboardingStatus> {
         answers: { ...EMPTY_ANSWERS },
         welcome_seen_at: null,
         completed_at: null,
-        video: { kind: "none", video_path: null, embed_url: null, poster_path: null, updated_at: new Date().toISOString() },
+        video: { kind: "none", video_path: null, poster_path: null, duration: null, updated_at: new Date().toISOString() },
+        video_progress: null,
       };
     }
     throw e;
@@ -125,6 +138,12 @@ export async function fetchOnboarding(): Promise<OnboardingStatus> {
 }
 export const saveOnboarding = (answers: Partial<Answers>, welcomeSeen = false) =>
   rpc<OnboardingStatus>("onboarding_save", { p_answers: answers, p_welcome_seen: welcomeSeen });
+/** Reports where the player is. The server only counts progress made at playback speed. */
+export const saveVideoProgress = (position: number, duration: number | null) =>
+  rpc<VideoProgress>("onboarding_video_progress", {
+    p_position: Math.max(0, Math.round(position * 1000) / 1000),
+    p_duration: duration && Number.isFinite(duration) && duration > 0 ? Math.round(duration * 1000) / 1000 : null,
+  });
 export const completeOnboarding = (answers: Answers) =>
   rpc<{ completed_at: string; start: { category: string; lesson: string } | null }>("onboarding_complete", {
     p_answers: answers,
@@ -135,14 +154,31 @@ export const fetchOnboardingOverview = () => rpc<OnboardingOverview>("admin_onbo
 export const fetchIntroduction = (user: string) => rpc<AdminIntroduction>("admin_employee_introduction", { p_user: user });
 export const setWelcomeVideo = (
   kind: VideoSettings["kind"],
-  opts: { videoPath?: string | null; embedUrl?: string | null; posterPath?: string | null } = {},
+  opts: { videoPath?: string | null; posterPath?: string | null; duration?: number | null } = {},
 ) =>
   rpc<VideoSettings>("admin_set_onboarding_video", {
     p_kind: kind,
     p_video_path: opts.videoPath ?? null,
-    p_embed_url: opts.embedUrl ?? null,
     p_poster_path: opts.posterPath ?? null,
+    p_duration: opts.duration ? Math.round(opts.duration * 1000) / 1000 : null,
   });
+
+/** Reads a video file's length (seconds) in the browser before uploading it. Null if the browser can't tell. */
+export function videoFileDuration(file: File): Promise<number | null> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement("video");
+    const done = (d: number | null) => {
+      URL.revokeObjectURL(url);
+      resolve(d);
+    };
+    v.preload = "metadata";
+    v.onloadedmetadata = () => done(Number.isFinite(v.duration) && v.duration > 0 ? v.duration : null);
+    v.onerror = () => done(null);
+    window.setTimeout(() => done(null), 15000);
+    v.src = url;
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Video files (private storage bucket: signed-in members can watch, only the administrator uploads)
@@ -172,7 +208,7 @@ export async function uploadWelcomeFile(file: File, kind: "video" | "thumbnail")
   if (file.size > limit) {
     throw new Error(
       kind === "video"
-        ? "That video is over 50 MB. Upload it to YouTube or Vimeo as unlisted and use the link instead."
+        ? "That video is over 50 MB. Export it smaller (for example 720p) and upload it again."
         : "That image is over 5 MB. Choose a smaller one.",
     );
   }
@@ -196,49 +232,4 @@ export async function signedMediaUrl(path: string): Promise<string> {
   const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrl(path, 4 * 60 * 60);
   if (error) throw error;
   return data.signedUrl;
-}
-
-/** Turns a YouTube, Vimeo or Loom link into an embeddable player address (and a thumbnail when known). */
-export function parseVideoLink(raw: string): { src: string; thumbnail: string | null; site: string } | null {
-  let url: URL;
-  try {
-    url = new URL(raw.trim());
-  } catch {
-    return null;
-  }
-  if (url.protocol !== "https:") return null;
-  const host = url.hostname.replace(/^(www|m)\./, "");
-  const parts = url.pathname.split("/").filter(Boolean);
-
-  if (host === "youtu.be" || host === "youtube.com" || host === "youtube-nocookie.com") {
-    let id: string | null = null;
-    if (host === "youtu.be") id = parts[0] ?? null;
-    else if (parts[0] === "watch") id = url.searchParams.get("v");
-    else if (["embed", "shorts", "live", "v"].includes(parts[0] ?? "")) id = parts[1] ?? null;
-    if (!id || !/^[\w-]{6,20}$/.test(id)) return null;
-    return {
-      site: "YouTube",
-      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
-      thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    };
-  }
-  if (host === "vimeo.com" || host === "player.vimeo.com") {
-    const nums = parts.filter((p) => /^\d+$/.test(p));
-    const id = nums[0];
-    if (!id) return null;
-    // Unlisted Vimeo links carry a privacy hash: vimeo.com/123/abc or ?h=abc.
-    const after = parts[parts.indexOf(id) + 1];
-    const hash = url.searchParams.get("h") ?? (after && /^[\da-f]+$/i.test(after) ? after : null);
-    return {
-      site: "Vimeo",
-      src: `https://player.vimeo.com/video/${id}?autoplay=1${hash ? `&h=${hash}` : ""}`,
-      thumbnail: null,
-    };
-  }
-  if (host === "loom.com") {
-    const id = parts[0] === "share" || parts[0] === "embed" ? parts[1] : null;
-    if (!id || !/^[\da-f]{16,64}$/i.test(id)) return null;
-    return { site: "Loom", src: `https://www.loom.com/embed/${id}?autoplay=1`, thumbnail: null };
-  }
-  return null;
 }

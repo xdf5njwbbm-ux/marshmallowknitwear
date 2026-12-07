@@ -96,7 +96,7 @@ export function describeActivity(e: ActivityEntry): string {
     case "onboarding.completed":
       return `${who} finished onboarding and introduced themselves`;
     case "onboarding.video_updated":
-      return e.details?.kind === "none" ? "Removed the owner's welcome video" : "Updated the owner's welcome video";
+      return e.details?.kind === "none" ? "Removed the Introduction video" : "Updated the Introduction video";
     case "cert.retraining_required":
       return `Required retraining in ${who}: ${e.details?.reason ?? ""}`;
     default:

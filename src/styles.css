@@ -181,3 +181,81 @@
     }
   }
 }
+
+/*
+ * The Introduction: a soft branded glow behind the welcome, the headline settling into place, and smooth page
+ * changes (cross-fade and a slight lift) between My Sales Certifications and each Introduction step.
+ */
+.intro-glow {
+  background:
+    radial-gradient(60rem 30rem at 50% 18%, rgb(0 103 120 / 0.09), transparent 70%),
+    radial-gradient(40rem 22rem at 50% 82%, rgb(227 168 28 / 0.12), transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-page > * {
+    animation: intro-page-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro-rise {
+    animation: intro-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro-headline {
+    animation: intro-headline 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro-rule {
+    transform-origin: center;
+    animation: intro-rule 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .intro-bob {
+    animation: intro-bob 1.8s ease-in-out 2s infinite;
+  }
+  @keyframes intro-page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+  }
+  @keyframes intro-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+  }
+  @keyframes intro-headline {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.94);
+      letter-spacing: 0.08em;
+    }
+  }
+  @keyframes intro-rule {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes intro-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+  ::view-transition-old(root) {
+    animation: 260ms ease-out both view-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 460ms cubic-bezier(0.22, 1, 0.36, 1) both view-fade-in;
+  }
+  @keyframes view-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes view-fade-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+  }
+}

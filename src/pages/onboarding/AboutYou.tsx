@@ -1,7 +1,8 @@
-import { ArrowLeft, Check, CloudOff, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CloudOff, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Alert, Button, cx } from "../../components/ui";
+import { Alert, Button, LinkButton, cx } from "../../components/ui";
+import { formatDate } from "../../lib/format";
 import {
   EMPTY_ANSWERS,
   MAX_ANSWER,
@@ -37,9 +38,13 @@ function SaveIndicator({ state }: { state: SaveState }) {
   );
 }
 
-/** Onboarding page 2: six questions about the new employee, saved as they type. */
+/**
+ * Introduction, step 2: questions about the new employee, saved as they type. Add questions in QUESTIONS
+ * (lib/onboarding.ts). After it's submitted, the page shows what they wrote.
+ */
 export default function AboutYou() {
   const { status } = useOnboarding();
+  const done = status.step === "complete";
   const navigate = useNavigate();
   const [answers, setAnswers] = useState<Answers>({ ...EMPTY_ANSWERS, ...status.answers });
   const [saveState, setSaveState] = useState<SaveState>("idle");
@@ -80,6 +85,7 @@ export default function AboutYou() {
   }, [flush]);
 
   const update = (key: AnswerKey, value: string) => {
+    if (done) return;
     setAnswers((a) => ({ ...a, [key]: value.slice(0, MAX_ANSWER) }));
     dirty.current = true;
     setSaveState("saving");
@@ -103,7 +109,7 @@ export default function AboutYou() {
     try {
       const result = await completeOnboarding(answers);
       const to = result.start ? `/certifications/${result.start.category}/lessons/${result.start.lesson}` : "/home";
-      navigate(to, { replace: true, state: { welcome: true } });
+      navigate(to, { replace: true, state: { welcome: true }, viewTransition: true });
       window.scrollTo({ top: 0 });
     } catch (err) {
       setError(friendly(err));
@@ -112,20 +118,24 @@ export default function AboutYou() {
   };
 
   return (
-    <div className="fade-in mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl pt-8 sm:pt-12">
       <Link
-        to="/welcome"
+        to="/introduction"
+        viewTransition
         className="inline-flex items-center gap-1 text-sm font-semibold text-char-700 hover:text-teal-800 hover:underline"
       >
         <ArrowLeft className="size-4" aria-hidden /> Watch the welcome video again
       </Link>
 
       <section className="mt-6 text-center">
-        <p className="eyebrow text-gold-700">Step 2 of 2</p>
-        <h1 className="title-rule title-rule-center mt-4 font-display text-[38px] leading-[1.05] tracking-[0.03em] text-char-900 uppercase sm:text-[54px]">
-          Let's get to know you!
+        <p className="intro-rise eyebrow font-bold text-gold-700">Step 2 of 2</p>
+        <h1
+          className="intro-headline title-rule title-rule-center mt-5 font-display text-[44px] leading-[1] font-semibold tracking-[0.02em] text-teal-800 uppercase sm:text-[68px] lg:text-[80px]"
+          style={{ animationDelay: "120ms" }}
+        >
+          Now tell me about yourself
         </h1>
-        <div className="mx-auto mt-7 max-w-2xl space-y-4 text-[17px] leading-relaxed text-char-700 sm:text-lg">
+        <div className="intro-rise mx-auto mt-8 max-w-2xl space-y-4 text-[17px] leading-relaxed text-char-700 sm:text-lg" style={{ animationDelay: "420ms" }}>
           <p>Every great team is made up of individuals with different personalities, interests, and experiences.</p>
           <p>
             We'd love to learn a little more about you outside of work. This isn't a job interview or a test. It's
@@ -166,6 +176,7 @@ export default function AboutYou() {
                 id={`q-${q.key}`}
                 value={answers[q.key]}
                 onChange={(e) => update(q.key, e.target.value)}
+                readOnly={done}
                 placeholder={q.placeholder}
                 rows={5}
                 maxLength={MAX_ANSWER}
@@ -205,6 +216,22 @@ export default function AboutYou() {
             </Alert>
           )}
           {error && <Alert tone="error" className="w-full max-w-lg">{error}</Alert>}
+          {done ? (
+            <>
+              <p className="text-sm font-semibold text-muted">
+                You finished your introduction{status.completed_at ? ` on ${formatDate(status.completed_at)}` : ""}.
+              </p>
+              <LinkButton
+                to="/home"
+                viewTransition
+                variant="primary"
+                size="lg"
+                className="h-auto min-h-14 w-full max-w-lg px-6 py-3.5 text-[14px] leading-snug tracking-[0.14em] uppercase"
+              >
+                Back to My Sales Certifications <ArrowRight className="size-5" aria-hidden />
+              </LinkButton>
+            </>
+          ) : (
           <Button
             type="submit"
             variant="primary"
@@ -214,9 +241,12 @@ export default function AboutYou() {
           >
             Complete introduction &amp; start training
           </Button>
-          <p className="text-sm" aria-live="polite">
-            <SaveIndicator state={saveState} />
-          </p>
+          )}
+          {!done && (
+            <p className="text-sm" aria-live="polite">
+              <SaveIndicator state={saveState} />
+            </p>
+          )}
         </div>
       </form>
     </div>

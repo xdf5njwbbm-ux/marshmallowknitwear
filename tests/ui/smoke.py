@@ -262,27 +262,54 @@ SAMPLE_INTRO = {
     "fun_fact": "I once sold a sofa to a sofa designer.",
     "looking_forward": "Learning the bedroom collections and closing my first big set.",
 }
-VIDEO_NONE = {"kind": "none", "video_path": None, "embed_url": None, "poster_path": None, "updated_at": iso(now)}
-onboard = {"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_NONE)}
+# The Introduction video: a 6-second clip, so the "watch it all before NEXT" rule can be tested for real.
+VIDEO_FILE = ROOT / "tests" / "ui" / "fixture-video.webm"
+VIDEO_UPLOAD = {"kind": "upload", "video_path": "welcome/1765000000-welcome.webm", "poster_path": None,
+                "duration": 6.012, "updated_at": iso(now)}
+onboard = {"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_UPLOAD),
+           "furthest": 0.0, "progress_at": None, "video_done": None}
+
+
+def video_progress():
+    v = onboard["video"]
+    return {"required": v["kind"] == "upload", "furthest": onboard["furthest"], "duration": v.get("duration"),
+            "completed": v["kind"] != "upload" or bool(onboard["video_done"] or onboard["completed"]),
+            "completed_at": onboard["video_done"]}
+
+
+def record_progress(position):
+    """Like the database: progress only moves forward at about playback speed."""
+    t = time.monotonic()
+    allow = 4 if onboard["progress_at"] is None else (t - onboard["progress_at"]) * 1.25 + 4
+    onboard["furthest"] = max(onboard["furthest"], min(position, onboard["furthest"] + allow, onboard["video"]["duration"]))
+    onboard["progress_at"] = t
+    if onboard["furthest"] >= onboard["video"]["duration"] - 1 and not onboard["video_done"]:
+        onboard["video_done"] = iso(datetime.now(timezone.utc))
 
 
 def onboarding_status(sub):
     if sub != EMPLOYEE["id"]:
         return {"required": False, "step": "not_needed", "answers": dict.fromkeys(ANSWER_KEYS, ""),
-                "welcome_seen_at": None, "completed_at": None, "video": onboard["video"]}
+                "welcome_seen_at": None, "completed_at": None, "video": onboard["video"], "video_progress": None}
     step = "complete" if onboard["completed"] else "introduction" if onboard["seen"] else "welcome"
     return {"required": not onboard["completed"], "step": step, "answers": onboard["answers"],
             "welcome_seen_at": iso(now) if onboard["seen"] else None, "completed_at": onboard["completed"],
-            "video": onboard["video"]}
+            "video": onboard["video"], "video_progress": video_progress()}
 
 
 def onboarding_rpc(name, body, route):
     sub = caller(route)
     if name == "onboarding_status":
         return reply(route, onboarding_status(sub))
+    if name == "onboarding_video_progress":
+        if not onboard["completed"] and not onboard["video_done"]:
+            record_progress(float(body["p_position"]))
+        return reply(route, video_progress())
     if name in ("onboarding_save", "onboarding_complete"):
         if onboard["completed"]:
             return reply(route, {"code": "P0001", "message": "Your introduction is already submitted."}, 400)
+        if (body.get("p_welcome_seen") or name == "onboarding_complete") and not video_progress()["completed"]:
+            return reply(route, {"code": "P0001", "message": "Please watch the entire video to continue."}, 400)
         for k, v in (body.get("p_answers") or {}).items():
             onboard["answers"][k] = v
         if body.get("p_welcome_seen") or name == "onboarding_complete":
@@ -310,9 +337,11 @@ def onboarding_rpc(name, body, route):
                              "answers": onboard["answers"] if done else None})
     if name == "admin_set_onboarding_video":
         kind = body["p_kind"]
+        if kind not in ("none", "upload"):
+            return reply(route, {"code": "22023", "message": "Choose an uploaded video or no video."}, 400)
         onboard["video"] = {"kind": kind, "video_path": body.get("p_video_path") if kind == "upload" else None,
-                            "embed_url": (body.get("p_embed_url") or "").strip() if kind == "embed" else None,
-                            "poster_path": body.get("p_poster_path"), "updated_at": iso(datetime.now(timezone.utc))}
+                            "poster_path": body.get("p_poster_path"), "duration": body.get("p_duration"),
+                            "updated_at": iso(datetime.now(timezone.utc))}
         return reply(route, onboard["video"])
     return False
 
@@ -392,6 +421,8 @@ def handle(route: Route):
             "/rest/v1/rpc/admin_set_onboarding_video"):
         if onboarding_rpc(path.rsplit("/", 1)[1], body, route) is not False:
             return None
+    if path.startswith("/storage/v1/object/sign/") and req.method == "GET":  # the signed video itself
+        return route.fulfill(status=200, content_type="video/webm", body=VIDEO_FILE.read_bytes())
     if path.startswith("/storage/v1/object/sign/onboarding-media/"):
         return reply(route, {"signedURL": path.replace("/storage/v1", "") + "?token=t"})
     if path.startswith("/storage/v1/object/onboarding-media"):
@@ -431,13 +462,13 @@ def handle(route: Route):
 
 def run(page: Page, tag: str):
     cert.update({"done": {0}, "passed": {0}, "answers": {}})
-    onboard.update({"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_NONE)})
+    onboard.update({"seen": False, "answers": dict.fromkeys(ANSWER_KEYS, ""), "completed": None, "video": dict(VIDEO_UPLOAD),
+                    "furthest": 0.0, "progress_at": None, "video_done": None})
     errors: list[str] = []
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.route(f"{API}/**", handle)
     thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
-    page.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
     # The store website's product photos: a stand-in image, so the run doesn't depend on the store's image server.
     page.route("https://cdn11.bigcommerce.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
 
@@ -480,15 +511,41 @@ def run(page: Page, tag: str):
     page.get_by_label("Confirm password").fill("Sofa-Sale-2026")
     page.get_by_role("button", name="Create account and start training").click()
 
-    # First sign-in: the welcome page and owner video, then the introduction, before any training.
-    page.wait_for_url(re.compile(r".*/welcome$"))
+    # First sign-in: My Sales Certifications, where the Introduction is the required first step.
+    page.wait_for_url(re.compile(r".*/home$"))
+    page.get_by_role("heading", name="My Sales Certifications").wait_for()
+    intro_card = page.get_by_role("link", name=re.compile("^Introduction"))
+    intro_card.wait_for()
+    assert "start here" in (intro_card.get_attribute("aria-label") or "").lower()
+    page.get_by_text("Unlocks when you finish the Introduction.").first.wait_for()
+    assert page.get_by_role("link", name=re.compile("Bedroom Furniture")).count() == 0, "training is locked"
+    shot("02-home-introduction")
+    page.goto(f"{BASE}/certifications/bedroom")
+    page.wait_for_url(re.compile(r".*/home$"))  # training waits for the Introduction
+    page.get_by_text("Start with the Introduction.").wait_for()
+    page.get_by_role("link", name=re.compile("^Introduction")).click()
+
+    # The welcome page: the required video, and NEXT locked until it's all watched.
+    page.wait_for_url(re.compile(r".*/introduction$"))
     page.get_by_role("heading", name="Welcome to the team!").wait_for()
     page.get_by_role("heading", name="A Personal Welcome From Our Owner").wait_for()
-    page.get_by_text("The owner's welcome video is on its way").wait_for()
+    page.get_by_text("Please watch the entire video to continue.").wait_for()
+    next_button = page.get_by_role("button", name="Next")
+    assert next_button.is_disabled(), "NEXT is locked until the video is watched"
     shot("02a-welcome")
-    page.get_by_role("button", name="Continue").click()
-    page.wait_for_url(re.compile(r".*/welcome/about-you$"))
-    page.get_by_role("heading", name="Let's get to know you!").wait_for()
+    page.get_by_role("button", name="Play the welcome video").click()
+    page.wait_for_function("document.querySelector('video') && document.querySelector('video').currentTime > 0.5")
+    page.evaluate("document.querySelector('video').currentTime = 5")  # try to skip ahead
+    page.get_by_text("Skipping ahead isn't available").wait_for()
+    assert page.evaluate("document.querySelector('video').currentTime") < 3, "jumping ahead snaps back"
+    page.evaluate("document.querySelector('video').playbackRate = 4")  # try to speed it up
+    assert page.evaluate("document.querySelector('video').playbackRate") == 1
+    shot("02a-welcome-video")
+    page.get_by_text("Video complete. You can continue.").wait_for(timeout=20000)
+    assert next_button.is_enabled()
+    next_button.click()
+    page.wait_for_url(re.compile(r".*/introduction/about-you$"))
+    page.get_by_role("heading", name="Now tell me about yourself").wait_for()
     page.get_by_role("button", name="Complete introduction & start training").click()
     page.get_by_text("6 questions still need an answer.").wait_for()
     page.get_by_label("Tell us a little about yourself.").fill(SAMPLE_INTRO["about_me"])
@@ -496,7 +553,9 @@ def run(page: Page, tag: str):
     page.get_by_text("Saved. You can come back and finish later.").wait_for()
     # Leaving and coming back: training is still locked, and the saved answers are still there.
     page.goto(f"{BASE}/home")
-    page.wait_for_url(re.compile(r".*/welcome/about-you$"))
+    page.get_by_role("link", name=re.compile("^Introduction.*Step 2 of 2")).click()
+    page.wait_for_url(re.compile(r".*/introduction/about-you$"))
+    page.get_by_label("Tell us a little about yourself.").wait_for()
     assert page.get_by_label("Tell us a little about yourself.").input_value() == SAMPLE_INTRO["about_me"]
     page.get_by_label("What do you usually enjoy doing on your days off?").fill(SAMPLE_INTRO["days_off"])
     page.get_by_label("What are some things you're passionate about?").fill(SAMPLE_INTRO["passions"])
@@ -507,8 +566,12 @@ def run(page: Page, tag: str):
     page.wait_for_url(re.compile(r".*/certifications/bedroom/lessons/l-0$"))
     page.get_by_text("Welcome aboard! Your training starts here.").wait_for()
     shot("02c-first-lesson")
-    page.goto(f"{BASE}/welcome")
-    page.wait_for_url(re.compile(r".*/home$"))  # onboarding isn't shown again
+    page.goto(f"{BASE}/welcome")  # old address: the Introduction, now open to rewatch
+    page.wait_for_url(re.compile(r".*/introduction$"))
+    page.get_by_text("Watch any time").wait_for()
+    assert page.get_by_role("button", name="Next").is_enabled()
+    page.goto(f"{BASE}/home")
+    page.get_by_role("link", name=re.compile("^Introduction.*Completed")).wait_for()
     page.get_by_role("heading", name="Welcome, Marcus").wait_for()
     page.get_by_role("heading", name="My Sales Certifications").wait_for()
     page.get_by_text("Member since").wait_for()
@@ -621,18 +684,13 @@ def run(page: Page, tag: str):
     page.get_by_text(SAMPLE_INTRO["fun_fact"]).wait_for()
 
     page.goto(f"{BASE}/admin/onboarding")
-    page.get_by_role("heading", name="Owner welcome video").wait_for()
+    page.get_by_role("heading", name="Introduction video").wait_for()
     page.get_by_text("1 of 2 employees finished onboarding").wait_for()
+    assert page.get_by_role("radio", name="Use a link").count() == 0, "links can't be tracked, so uploads only"
     shot("15-admin-onboarding")
-    page.get_by_role("radio", name="Use a link").click()
-    page.get_by_label("YouTube, Vimeo or Loom link").fill("https://example.com/not-a-video")
-    page.get_by_role("button", name="Save link").click()
-    page.get_by_text("That link isn't a YouTube, Vimeo or Loom video").wait_for()
-    page.get_by_label("YouTube, Vimeo or Loom link").fill("https://youtu.be/dQw4w9WgXcQ")
-    page.get_by_role("button", name="Save link").click()
-    page.get_by_text("Video link saved").wait_for()
-    page.get_by_role("button", name="Play welcome video").wait_for()
-    shot("16-admin-onboarding-link")
+    page.get_by_label("Choose a video file").set_input_files(str(VIDEO_FILE))
+    page.get_by_text("Employees must watch all of it").wait_for()
+    shot("16-admin-onboarding-upload")
     page.get_by_role("link", name=re.compile("Marcus Bell")).click()
     page.wait_for_url(re.compile(r".*/admin/employees/.*#introduction$"))
     page.get_by_text("Two favorite hobbies").wait_for()

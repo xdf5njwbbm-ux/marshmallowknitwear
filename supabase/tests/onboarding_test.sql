@@ -40,6 +40,8 @@ select tests.throws('an employee cannot change the video settings directly',
   $$update public.onboarding_settings set video_kind = 'none'$$, '42501');
 select tests.throws('the internal employee check is not callable', $$select public.onboarding_require_employee()$$, '42501');
 select tests.throws('the internal video helper is not callable', $$select public.onboarding_video_json()$$, '42501');
+select tests.throws('the internal progress helper is not callable',
+  format($$select public.onboarding_video_progress_json(%L)$$, :'new'), '42501');
 select set_config('request.jwt.claims', :'admin_claims', true);
 select tests.throws('the administrator cannot read introductions directly either',
   $$select * from public.employee_introductions$$, '42501');
@@ -60,7 +62,9 @@ set local role authenticated;
 select set_config('request.jwt.claims', :'new_claims', true);
 select tests.ok('a new employee must onboard first, starting on the welcome page',
   (public.onboarding_status() ->> 'required')::boolean and public.onboarding_status() ->> 'step' = 'welcome');
-select tests.throws('training is locked until onboarding is complete', $$select public.cert_my_overview()$$, 'P0001');
+select tests.ok('the certification overview shows before onboarding, all locked',
+  (select bool_and(e ->> 'status' = 'locked' and not (e ->> 'authorized')::boolean) and count(*) >= 1
+     from jsonb_array_elements(public.cert_my_overview()) e));
 select tests.throws('lessons are locked until onboarding is complete',
   format($$select public.cert_get_lesson(%L)$$, :'b_l1'), 'P0001');
 select tests.throws('lessons cannot be completed before onboarding',
@@ -83,7 +87,8 @@ select tests.throws('an introduction with empty answers cannot be submitted',
   $$select public.onboarding_complete('{}'::jsonb)$$, '22023');
 select tests.throws('blank answers don''t count',
   $$select public.onboarding_complete(tests.full_intro() || jsonb_build_object('passions', E'   \n '))$$, '22023');
-select tests.throws('training is still locked after a failed submit', $$select public.cert_my_overview()$$, 'P0001');
+select tests.throws('lessons are still locked after a failed submit',
+  format($$select public.cert_get_lesson(%L)$$, :'b_l1'), 'P0001');
 select tests.ok('submitting the introduction starts training at the first bedroom lesson',
   (select r -> 'start' ->> 'lesson' = :'b_l1' and r -> 'start' ->> 'category' = 'bedroom' and r ->> 'completed_at' is not null
      from public.onboarding_complete(tests.full_intro()) r));
@@ -152,30 +157,96 @@ select tests.ok('there is no video until the owner adds one', public.admin_onboa
 select tests.ok('the administrator can set an uploaded video with a thumbnail',
   (select r ->> 'kind' = 'upload' and r ->> 'video_path' = 'welcome/1733400000-welcome.mp4'
           and r ->> 'poster_path' = 'welcome/1733400000-thumb.jpg'
-     from public.admin_set_onboarding_video('upload', 'welcome/1733400000-welcome.mp4', null, 'welcome/1733400000-thumb.jpg') r));
+     from public.admin_set_onboarding_video('upload', 'welcome/1733400000-welcome.mp4', 'welcome/1733400000-thumb.jpg', 120) r));
 select set_config('request.jwt.claims', :'new_claims', true);
 select tests.ok('employees get the video with their onboarding status',
-  public.onboarding_status() -> 'video' ->> 'video_path' = 'welcome/1733400000-welcome.mp4');
+  public.onboarding_status() -> 'video' ->> 'video_path' = 'welcome/1733400000-welcome.mp4'
+  and (public.onboarding_status() -> 'video' ->> 'duration')::numeric = 120);
 select set_config('request.jwt.claims', :'admin_claims', true);
-select tests.ok('the administrator can switch to a YouTube link',
-  (select r ->> 'kind' = 'embed' and r ->> 'video_path' is null and r ->> 'embed_url' = 'https://youtu.be/dQw4w9WgXcQ'
-     from public.admin_set_onboarding_video('embed', null, ' https://youtu.be/dQw4w9WgXcQ ', null) r));
-select tests.throws('links to other sites are refused',
-  $$select public.admin_set_onboarding_video('embed', null, 'https://videos.example.com/welcome', null)$$, '22023');
-select tests.throws('look-alike hosts are refused',
-  $$select public.admin_set_onboarding_video('embed', null, 'https://youtube.com.example.com/watch', null)$$, '22023');
-select tests.throws('plain http links are refused',
-  $$select public.admin_set_onboarding_video('embed', null, 'http://www.youtube.com/watch?v=x', null)$$, '22023');
+select tests.throws('video links are no longer accepted (they can''t be tracked)',
+  $$select public.admin_set_onboarding_video('embed', null, null, null)$$, '22023');
+select tests.throws('a negative video length is refused',
+  $$select public.admin_set_onboarding_video('upload', 'welcome/a.mp4', null, -5)$$, '22023');
 select tests.throws('an uploaded video needs a file', $$select public.admin_set_onboarding_video('upload', null, null, null)$$, '22023');
 select tests.throws('file paths must stay in the welcome folder',
   $$select public.admin_set_onboarding_video('upload', 'welcome/../secret.mp4', null, null)$$, '22023');
 select tests.throws('thumbnail paths must stay in the welcome folder',
-  $$select public.admin_set_onboarding_video('upload', 'welcome/a.mp4', null, 'other/thumb.jpg')$$, '22023');
+  $$select public.admin_set_onboarding_video('upload', 'welcome/a.mp4', 'other/thumb.jpg', null)$$, '22023');
+select tests.ok('changing only the thumbnail keeps the video length',
+  (public.admin_set_onboarding_video('upload', 'welcome/1733400000-welcome.mp4', null, null) ->> 'duration')::numeric = 120);
 select tests.throws('unknown video kinds are refused', $$select public.admin_set_onboarding_video('stream', null, null, null)$$, '22023');
 select tests.ok('the administrator can remove the video',
   public.admin_set_onboarding_video('none', null, null, null) ->> 'kind' = 'none');
 select tests.ok('video changes are logged',
   (select count(*) from public.admin_activity_log where action = 'onboarding.video_updated') = 3);
+rollback;
+
+-- ---------------------------------------------------------------- the video must be watched in full
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', :'admin_claims', true);
+select public.admin_set_onboarding_video('upload', 'welcome/1733400000-welcome.mp4', null, 60);
+select set_config('request.jwt.claims', :'new_claims', true);
+select tests.ok('the video is required and nothing is watched yet',
+  (select (v ->> 'required')::boolean and not (v ->> 'completed')::boolean and (v ->> 'furthest')::numeric = 0
+     from (select public.onboarding_status() -> 'video_progress' v) x));
+select tests.throws('NEXT is refused before the video is watched',
+  $$select public.onboarding_save('{}'::jsonb, true)$$, 'P0001');
+select tests.throws('finishing the introduction is refused before the video is watched',
+  $$select public.onboarding_complete(tests.full_intro())$$, 'P0001');
+select tests.ok('jumping to the end only counts a few seconds',
+  (public.onboarding_video_progress(60, 60) ->> 'furthest')::numeric <= 4);
+select tests.ok('the jump didn''t finish the video', not (public.onboarding_status() -> 'video_progress' ->> 'completed')::boolean);
+select tests.throws('an invalid position is refused', $$select public.onboarding_video_progress(-1, 60)$$, '22023');
+-- Pretend the employee has been watching for 30 seconds since the last report.
+reset role;
+update public.employee_introductions set video_progress_at = clock_timestamp() - interval '30 seconds'
+ where user_id = :'new';
+set local role authenticated;
+select tests.ok('progress moves forward at playback speed',
+  (public.onboarding_video_progress(34, 60) ->> 'furthest')::numeric = 34);
+select tests.ok('going back doesn''t lose progress',
+  (public.onboarding_video_progress(10, 60) ->> 'furthest')::numeric = 34);
+select tests.ok('progress is kept across visits (refresh or reopen)',
+  (public.onboarding_status() -> 'video_progress' ->> 'furthest')::numeric = 34);
+reset role;
+update public.employee_introductions set video_progress_at = clock_timestamp() - interval '26 seconds'
+ where user_id = :'new';
+set local role authenticated;
+select tests.ok('reaching the end marks the video watched',
+  (select (v ->> 'completed')::boolean and v ->> 'completed_at' is not null
+     from (select public.onboarding_video_progress(60, 60) v) x));
+select tests.ok('NEXT works once the video is watched',
+  public.onboarding_save('{}'::jsonb, true) ->> 'step' = 'introduction');
+select set_config('request.jwt.claims', :'admin_claims', true);
+select public.admin_set_onboarding_video('upload', 'welcome/1733500000-new.mp4', null, 90);
+select set_config('request.jwt.claims', :'new_claims', true);
+select tests.ok('a watched video stays watched when the video is replaced later',
+  (public.onboarding_status() -> 'video_progress' ->> 'completed')::boolean);
+rollback;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claims', :'admin_claims', true);
+select public.admin_set_onboarding_video('upload', 'welcome/1733400000-welcome.mp4', null, null);
+select set_config('request.jwt.claims', :'new_claims', true);
+select tests.ok('without a recorded length, the player''s length is used',
+  (public.onboarding_video_progress(2, 45) ->> 'duration')::numeric = 45);
+reset role;
+update public.employee_introductions set video_progress_at = clock_timestamp() - interval '40 seconds'
+ where user_id = :'new';
+set local role authenticated;
+select tests.ok('a later, shorter length claim doesn''t replace it',
+  (public.onboarding_video_progress(10, 10) ->> 'duration')::numeric = 45
+  and not (public.onboarding_status() -> 'video_progress' ->> 'completed')::boolean);
+select set_config('request.jwt.claims', :'admin_claims', true);
+select public.admin_set_onboarding_video('upload', 'welcome/1733600000-other.mp4', null, 30);
+select set_config('request.jwt.claims', :'new_claims', true);
+select tests.ok('an unfinished video starts over when it''s replaced',
+  (public.onboarding_status() -> 'video_progress' ->> 'furthest')::numeric = 0);
+select set_config('request.jwt.claims', :'emp_claims', true);
+select tests.ok('employees who finished onboarding before the video was added aren''t asked to watch it',
+  (public.onboarding_status() -> 'video_progress' ->> 'completed')::boolean);
 rollback;
 
 do $$ begin raise notice 'ALL ONBOARDING TESTS PASSED'; end $$;

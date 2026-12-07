@@ -1,13 +1,109 @@
-import { ArrowRight, BookOpen } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, BookOpen, CheckCircle2, PlayCircle } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import logoUrl from "../../assets/furniture-source-logo.png";
 import { useProfile } from "../../auth/AuthProvider";
 import { Authorization, CategoryIcon, ProgressBar, StatusBadge } from "../../components/certs/CertBits";
 import { Alert, Badge, Spinner, cx } from "../../components/ui";
 import { fetchMyCertifications, type CertSummary } from "../../lib/certs";
+import { fetchOnboarding, type OnboardingStatus } from "../../lib/onboarding";
 import { firstName, formatDate, greeting } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
 
-function CategoryCard({ cert }: { cert: CertSummary }) {
+/**
+ * The Introduction: the first step in My Sales Certifications. It opens the welcome page and required video, then the
+ * personal introduction. Training unlocks when it's finished; afterwards it stays here to rewatch.
+ */
+function IntroductionCard({ status }: { status: OnboardingStatus }) {
+  const done = status.step === "complete";
+  const onQuestions = status.step === "introduction";
+  const progress = status.video_progress;
+  const length = status.video.duration ?? progress?.duration ?? null;
+  const watched = progress && length ? Math.min(100, Math.floor((progress.furthest / length) * 100)) : 0;
+  const state = done
+    ? "Completed"
+    : onQuestions
+      ? "Step 2 of 2: about you"
+      : watched > 0
+        ? `Video ${watched}% watched`
+        : "Start here";
+  const to = onQuestions ? "/introduction/about-you" : "/introduction";
+
+  return (
+    <Link
+      to={to}
+      viewTransition
+      aria-label={`Introduction. ${state}.`}
+      className={cx(
+        "group relative block overflow-hidden rounded-[3px] border transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5",
+        done
+          ? "border-line bg-white hover:border-teal-700"
+          : "border-teal-800 bg-teal-800 text-white shadow-[0_18px_40px_-22px_rgb(0_61_71/0.8)] hover:shadow-[0_24px_50px_-22px_rgb(0_61_71/0.9)]",
+      )}
+    >
+      {!done && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(34rem_16rem_at_85%_0%,rgb(227_168_28/0.28),transparent_70%)]"
+        />
+      )}
+      <span aria-hidden className={cx("absolute inset-x-0 top-0 h-1", done ? "bg-teal-700" : "bg-gold-500")} />
+      <div className="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:gap-7 sm:p-8">
+        <span
+          className={cx(
+            "grid size-20 shrink-0 place-items-center rounded-full sm:size-24",
+            done ? "bg-teal-50" : "bg-white shadow-md ring-4 ring-white/20",
+          )}
+        >
+          <img src={logoUrl} alt="" className="h-10 w-auto sm:h-12" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2.5">
+            <span className={cx("eyebrow font-bold", done ? "text-teal-700" : "text-gold-300")}>
+              {done ? "Step 1 · Done" : "Step 1 · Required"}
+            </span>
+            <Badge tone={done ? "green" : "gold"}>{state}</Badge>
+          </span>
+          <span
+            className={cx(
+              "mt-2 block font-display text-[34px] leading-none sm:text-[40px]",
+              done ? "text-char-900 group-hover:text-teal-800" : "text-white",
+            )}
+          >
+            Introduction
+          </span>
+          <span className={cx("mt-3 block max-w-xl text-[15px] leading-relaxed", done ? "text-char-700" : "text-teal-50")}>
+            {done
+              ? "Welcome to the team! Watch the welcome video again or read what you shared about yourself."
+              : "Welcome to the team. Watch the welcome video from our owner, then tell us about yourself. Your certifications unlock when you finish."}
+          </span>
+          {!done && progress?.required && watched > 0 && !onQuestions && (
+            <span className="mt-4 block h-1.5 max-w-sm overflow-hidden rounded-full bg-white/20" aria-hidden>
+              <span className="block h-full bg-gold-400" style={{ width: `${watched}%` }} />
+            </span>
+          )}
+        </span>
+        <span
+          className={cx(
+            "inline-flex shrink-0 items-center gap-2 self-start rounded-[3px] px-5 py-3 text-sm font-bold tracking-[0.14em] uppercase transition-colors sm:self-center",
+            done ? "border border-char-900/20 text-char-900 group-hover:border-teal-700 group-hover:text-teal-800" : "bg-white text-teal-800 group-hover:bg-gold-50",
+          )}
+        >
+          {done ? (
+            <>
+              <CheckCircle2 className="size-4" aria-hidden /> Revisit
+            </>
+          ) : (
+            <>
+              <PlayCircle className="size-4" aria-hidden /> {watched > 0 || onQuestions ? "Continue" : "Begin"}
+            </>
+          )}
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function CategoryCard({ cert, introFirst }: { cert: CertSummary; introFirst: boolean }) {
   const { category, counts } = cert;
   const comingSoon = !category.published;
   const reason = cert.authorized
@@ -20,6 +116,8 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
         <CategoryIcon id={category.id} className={cx(comingSoon && "text-char-600")} />
         {comingSoon ? (
           <Badge tone="gray">Coming soon</Badge>
+        ) : introFirst ? (
+          <Badge tone="gray">Locked</Badge>
         ) : cert.preview_access && cert.status === "locked" ? (
           <Badge tone="dark">Preview</Badge>
         ) : (
@@ -33,8 +131,10 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
       {!comingSoon && counts.lessons_total > 0 && (
         <ProgressBar value={counts.lessons_done} total={counts.lessons_total} label="Lessons" />
       )}
-      <p className="text-sm leading-relaxed text-muted">{comingSoon ? category.description : reason}</p>
-      {!comingSoon && (
+      <p className="text-sm leading-relaxed text-muted">
+        {comingSoon ? category.description : introFirst ? "Unlocks when you finish the Introduction." : reason}
+      </p>
+      {!comingSoon && !introFirst && (
         <span className="caps-link mt-auto pt-1">
           {cert.status === "locked" ? "Start training" : "Continue"} <ArrowRight className="size-3.5" aria-hidden />
         </span>
@@ -44,8 +144,10 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
 
   return (
     <li>
-      {comingSoon ? (
-        <div className="h-full rounded-[3px] border border-line bg-char-50/60">{content}</div>
+      {comingSoon || introFirst ? (
+        <div className={cx("h-full rounded-[3px] border border-line", comingSoon ? "bg-char-50/60" : "bg-white/70")}>
+          {content}
+        </div>
       ) : (
         <Link
           to={`/certifications/${category.id}`}
@@ -60,7 +162,10 @@ function CategoryCard({ cert }: { cert: CertSummary }) {
 
 export default function EmployeeHome() {
   const profile = useProfile();
+  const sentHere = Boolean((useLocation().state as { introFirst?: boolean } | null)?.introFirst);
   const { data, error, loading } = useLoad(fetchMyCertifications);
+  const intro = useLoad(fetchOnboarding);
+  const introFirst = Boolean(intro.data?.required);
   const certified = (data ?? []).filter((c) => c.authorized).length;
 
   return (
@@ -100,6 +205,17 @@ export default function EmployeeHome() {
         <h2 id="my-certs" className="title-rule mb-6 font-display text-[28px] text-char-900">
           My Sales Certifications
         </h2>
+        {sentHere && introFirst && (
+          <Alert tone="info" className="mb-5">
+            Start with the Introduction. Your training opens as soon as you finish it.
+          </Alert>
+        )}
+        {intro.data && intro.data.step !== "not_needed" && (
+          <div className="mb-5">
+            <IntroductionCard status={intro.data} />
+          </div>
+        )}
+        {intro.error && !intro.data && <Alert tone="error" className="mb-5">{intro.error}</Alert>}
         {loading && !data ? (
           <Spinner label="Loading your certifications" />
         ) : error ? (
@@ -107,7 +223,7 @@ export default function EmployeeHome() {
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {(data ?? []).map((cert) => (
-              <CategoryCard key={cert.category.id} cert={cert} />
+              <CategoryCard key={cert.category.id} cert={cert} introFirst={introFirst} />
             ))}
           </ul>
         )}

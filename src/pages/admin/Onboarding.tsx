@@ -1,17 +1,15 @@
-import { ChevronRight, ImagePlus, Link2, Trash2, Upload, Users, Video } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { ChevronRight, ImagePlus, Lock, Trash2, Upload, Users, Video } from "lucide-react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { IntroStatusBadge } from "../../components/admin/PersonalIntroduction";
-import { WelcomeVideo } from "../../components/onboarding/WelcomeVideo";
+import { IntroVideo } from "../../components/onboarding/IntroVideo";
 import {
   Alert,
   Avatar,
   Button,
   Card,
-  Chips,
   ConfirmDialog,
   EmptyState,
-  Field,
   PageHeader,
   Spinner,
 } from "../../components/ui";
@@ -20,21 +18,19 @@ import {
   IMAGE_TYPES,
   VIDEO_TYPES,
   fetchOnboardingOverview,
-  parseVideoLink,
   removeWelcomeFile,
   setWelcomeVideo,
   uploadWelcomeFile,
+  videoFileDuration,
   type OnboardingOverview,
   type VideoSettings,
 } from "../../lib/onboarding";
 import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
 
-type Busy = "video" | "link" | "thumb" | "remove-thumb" | "remove" | null;
+type Busy = "video" | "thumb" | "remove-thumb" | "remove" | null;
 
 function VideoManager({ video, onChange }: { video: VideoSettings; onChange: (v: VideoSettings) => void }) {
-  const [source, setSource] = useState<"upload" | "link">(video.kind === "embed" ? "link" : "upload");
-  const [link, setLink] = useState(video.embed_url ?? "");
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -57,36 +53,25 @@ function VideoManager({ video, onChange }: { video: VideoSettings; onChange: (v:
 
   const uploadVideo = (file: File) =>
     run("video", async () => {
+      // The video's length is what employees must watch to the end.
+      const duration = await videoFileDuration(file);
       const path = await uploadWelcomeFile(file, "video");
       try {
-        onChange(await setWelcomeVideo("upload", { videoPath: path, posterPath: video.poster_path }));
+        onChange(await setWelcomeVideo("upload", { videoPath: path, posterPath: video.poster_path, duration }));
       } catch (e) {
         await removeWelcomeFile(path);
         throw e;
       }
       if (video.kind === "upload") await removeWelcomeFile(video.video_path);
-      return "Video uploaded. New employees will see it on their welcome page.";
+      return "Video uploaded. Employees must watch all of it before they can continue their Introduction.";
     });
-
-  const saveLink = (e: FormEvent) => {
-    e.preventDefault();
-    if (!parseVideoLink(link)) {
-      setError("That link isn't a YouTube, Vimeo or Loom video. Copy the link from the video's Share button.");
-      return;
-    }
-    void run("link", async () => {
-      onChange(await setWelcomeVideo("embed", { embedUrl: link.trim(), posterPath: video.poster_path }));
-      if (video.kind === "upload") await removeWelcomeFile(video.video_path);
-      return "Video link saved. New employees will see it on their welcome page.";
-    });
-  };
 
   const setThumbnail = (file: File | null) =>
     run(file ? "thumb" : "remove-thumb", async () => {
       const path = file ? await uploadWelcomeFile(file, "thumbnail") : null;
       try {
         onChange(
-          await setWelcomeVideo(video.kind, { videoPath: video.video_path, embedUrl: video.embed_url, posterPath: path }),
+          await setWelcomeVideo(video.kind, { videoPath: video.video_path, posterPath: path }),
         );
       } catch (e) {
         await removeWelcomeFile(path);
@@ -101,48 +86,43 @@ function VideoManager({ video, onChange }: { video: VideoSettings; onChange: (v:
       onChange(await setWelcomeVideo("none", { posterPath: video.poster_path }));
       if (video.kind === "upload") await removeWelcomeFile(video.video_path);
       setConfirmRemove(false);
-      return "Video removed. Employees will see a note that it's on its way.";
+      return "Video removed. Employees will see a note that it's on its way, and can continue without it.";
     });
 
   const thumbSource =
-    video.poster_path ? "Your thumbnail image" : video.kind === "embed" ? "The video site's thumbnail" : video.kind === "upload" ? "A frame from the video" : "The academy logo";
+    video.poster_path ? "Your thumbnail image" : video.kind === "upload" ? "A frame from the video" : "The academy logo";
 
   return (
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
         <div>
-          <h2 className="font-display text-2xl text-char-900">Owner welcome video</h2>
+          <h2 className="font-display text-2xl text-char-900">Introduction video</h2>
           <p className="mt-0.5 text-sm text-muted">
-            {video.kind === "none" ? "No video yet" : `Last changed ${formatDateTime(video.updated_at)}`}
+            {video.kind === "none"
+              ? "No video yet"
+              : `Last changed ${formatDateTime(video.updated_at)}${video.duration ? ` · ${Math.round(video.duration / 60)} min` : ""}`}
           </p>
         </div>
       </div>
 
       <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div>
-          <WelcomeVideo key={video.updated_at} video={video} />
-          <p className="mt-2.5 text-xs text-muted">This is exactly what new employees see on their first page.</p>
+          <IntroVideo key={video.updated_at} video={video} mode="free" />
+          <p className="mt-2.5 text-xs text-muted">
+            Your preview has normal controls. Employees get a player with no skipping or speed-up, and NEXT stays locked
+            until they've watched to the end.
+          </p>
         </div>
 
         <div className="space-y-5">
-          <Chips
-            label="Video source"
-            value={source}
-            onChange={(v) => {
-              setSource(v);
-              setError(null);
-            }}
-            options={[
-              { value: "upload", label: "Upload a file" },
-              { value: "link", label: "Use a link" },
-            ]}
-          />
-
-          {source === "upload" ? (
-            <div className="space-y-3">
-              <p className="text-sm leading-relaxed text-muted">
-                MP4 works best (MOV and WebM also play). Up to 50 MB. For a longer video, upload it to YouTube or Vimeo
-                as <strong className="text-char-800">unlisted</strong> and use a link instead.
+          <div className="space-y-3">
+              <p className="flex gap-2 text-sm leading-relaxed text-muted">
+                <Lock className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden />
+                <span>
+                  Upload the video file here so the academy can make sure it's watched all the way through (video links
+                  can't be checked). MP4 works best (MOV and WebM also play), up to 50 MB. Exporting at 720p keeps most
+                  videos under that.
+                </span>
               </p>
               <input
                 ref={videoInput}
@@ -161,23 +141,7 @@ function VideoManager({ video, onChange }: { video: VideoSettings; onChange: (v:
                 {video.kind === "upload" ? "Replace video" : "Upload video"}
               </Button>
               {busy === "video" && <p className="text-xs text-muted">Uploading… a big file can take a minute. Keep this page open.</p>}
-            </div>
-          ) : (
-            <form onSubmit={saveLink} className="space-y-3">
-              <Field
-                label="YouTube, Vimeo or Loom link"
-                value={link}
-                onChange={(e) => setLink(e.target.value)}
-                placeholder="https://youtu.be/…"
-                inputMode="url"
-                autoComplete="off"
-                hint="Unlisted videos work, so the public can't find it by searching."
-              />
-              <Button type="submit" variant="primary" loading={busy === "link"} disabled={!!busy || !link.trim()}>
-                <Link2 className="size-4" aria-hidden /> Save link
-              </Button>
-            </form>
-          )}
+          </div>
 
           <div className="border-t border-line pt-5">
             <p className="text-sm font-semibold text-char-900">Thumbnail</p>
@@ -221,8 +185,8 @@ function VideoManager({ video, onChange }: { video: VideoSettings; onChange: (v:
 
       <ConfirmDialog
         open={confirmRemove}
-        title="Remove the welcome video?"
-        body={<p>New employees will see a note that the video is on its way, and can still continue to their introduction.</p>}
+        title="Remove the Introduction video?"
+        body={<p>New employees will see a note that the video is on its way, and can continue their Introduction without it.</p>}
         confirmLabel="Remove video"
         danger
         busy={busy === "remove"}
@@ -284,7 +248,7 @@ export default function AdminOnboarding() {
     <div className="fade-in space-y-6">
       <PageHeader
         title="Onboarding"
-        subtitle="What new employees see the first time they sign in: your welcome video, then a short personal introduction. Training unlocks once they finish."
+        subtitle="The Introduction at the top of My Sales Certifications: your welcome video, which employees must watch in full, then a short personal introduction. Training unlocks once they finish."
       />
       {loading && !data ? (
         <Spinner label="Loading onboarding" />

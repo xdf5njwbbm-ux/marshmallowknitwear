@@ -66,7 +66,7 @@ export function PersonalIntroduction({ userId, name }: { userId: string; name: s
         <EmptyState icon={<HeartHandshake className="size-7" />} title={data?.status === "in_progress" ? "Still introducing themselves" : "Not started yet"}>
           {data?.status === "in_progress"
             ? `${name} has answered ${data.answered} of ${data.total} questions. Their answers appear here once they submit.`
-            : `${name} will see the welcome video and introduction questions the first time they sign in.`}
+            : `${name} will start with the Introduction (the welcome video and a few questions) at the top of My Sales Certifications.`}
         </EmptyState>
       )}
     </Card>

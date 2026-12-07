@@ -62,6 +62,7 @@ export function LinkButton({
   size = "md",
   icon,
   className,
+  viewTransition,
   children,
 }: {
   to: string;
@@ -69,10 +70,12 @@ export function LinkButton({
   size?: ButtonSize;
   icon?: ReactNode;
   className?: string;
+  /** Animate the page change where the browser supports it. */
+  viewTransition?: boolean;
   children: ReactNode;
 }) {
   return (
-    <Link to={to} className={buttonClasses(variant, size, className)}>
+    <Link to={to} viewTransition={viewTransition} className={buttonClasses(variant, size, className)}>
       {icon}
       {children}
     </Link>
@@ -139,6 +142,7 @@ const badgeTones = {
   gray: "bg-char-50 text-char-600 ring-char-900/10",
   sand: "bg-sand-100 text-char-800 ring-sand-400/60",
   dark: "bg-teal-700 text-white ring-teal-700",
+  gold: "bg-gold-400 text-char-900 ring-gold-500",
 };
 
 export function Badge({ tone = "gray", children }: { tone?: keyof typeof badgeTones; children: ReactNode }) {

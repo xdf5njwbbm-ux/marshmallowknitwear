@@ -7,8 +7,9 @@ import { fetchOnboarding } from "../lib/onboarding";
 import { useLoad } from "../lib/useLoad";
 
 /**
- * Employees go through the welcome and introduction pages once, before any training.
- * (The database enforces the same rule, so skipping this screen doesn't unlock anything.)
+ * Training (lessons, exams, the library) opens once an employee has finished the Introduction. Until then these pages
+ * send them to My Sales Certifications, where the Introduction is the first step. (The database enforces the same
+ * rule, so getting past this screen doesn't unlock anything.)
  */
 export function OnboardingGate({ children }: { children: ReactNode }) {
   const { data, error, reload } = useLoad(fetchOnboarding);
@@ -24,11 +25,11 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
     );
   }
   if (!data) return <FullScreenSpinner />;
-  if (data.required) return <Navigate to={data.step === "introduction" ? "/welcome/about-you" : "/welcome"} replace />;
+  if (data.required) return <Navigate to="/home" replace state={{ introFirst: true }} />;
   return <>{children}</>;
 }
 
-/** The Product Library is open to administrators and to employees who've finished their welcome pages. */
+/** The Product Library is open to administrators and to employees who've finished the Introduction. */
 export function LibraryGate({ children }: { children: ReactNode }) {
   const profile = useProfile();
   return profile.role === "employee" ? <OnboardingGate>{children}</OnboardingGate> : <>{children}</>;

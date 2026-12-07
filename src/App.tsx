@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthProvider";
 import { PublicOnly, RequireAuth, RootRedirect } from "./auth/guards";
 import { LibraryGate, OnboardingGate } from "./auth/OnboardingGate";
@@ -60,13 +60,18 @@ export default function App() {
             <Route element={<RequireAuth><AppShell /></RequireAuth>}>
               <Route path="/account" element={<Account />} />
             </Route>
-            {/* First sign-in: welcome video, then a personal introduction. Training waits until both are done. */}
+            {/* The Introduction, opened from My Sales Certifications: the welcome and required video, then a
+                personal introduction. Training waits until both are done. */}
             <Route element={<RequireAuth role="employee"><OnboardingLayout /></RequireAuth>}>
-              <Route path="/welcome" element={<Welcome />} />
-              <Route path="/welcome/about-you" element={<AboutYou />} />
+              <Route path="/introduction" element={<Welcome />} />
+              <Route path="/introduction/about-you" element={<AboutYou />} />
+            </Route>
+            <Route path="/welcome" element={<Navigate to="/introduction" replace />} />
+            <Route path="/welcome/about-you" element={<Navigate to="/introduction/about-you" replace />} />
+            <Route element={<RequireAuth role="employee"><AppShell /></RequireAuth>}>
+              <Route path="/home" element={<EmployeeHome />} />
             </Route>
             <Route element={<RequireAuth role="employee"><OnboardingGate><AppShell /></OnboardingGate></RequireAuth>}>
-              <Route path="/home" element={<EmployeeHome />} />
               <Route path="/certifications/:category" element={<CertCategory />} />
               <Route path="/certifications/:category/lessons/:lessonId" element={<Lesson />} />
               <Route path="/certifications/:category/assessments/:assessmentId" element={<Assessment />} />

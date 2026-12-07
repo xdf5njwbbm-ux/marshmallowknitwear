@@ -1,5 +1,5 @@
-import { LogOut } from "lucide-react";
-import { Navigate, Outlet, useLocation, useNavigate, useOutletContext } from "react-router-dom";
+import { ArrowLeft, LogOut } from "lucide-react";
+import { Link, Outlet, useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import { useAuth } from "../../auth/AuthProvider";
 import { BrandBand, Wordmark } from "../../components/Brand";
 import { Alert, Button, FullScreenSpinner, cx } from "../../components/ui";
@@ -14,11 +14,14 @@ export type OnboardingContext = {
 export const useOnboarding = () => useOutletContext<OnboardingContext>();
 
 const STEPS = [
-  { path: "/welcome", label: "Welcome" },
-  { path: "/welcome/about-you", label: "About you" },
+  { path: "/introduction", label: "Welcome" },
+  { path: "/introduction/about-you", label: "About you" },
 ];
 
-/** Full-screen frame for the two first-sign-in pages: logo, progress and a way to sign out. */
+/**
+ * Full-screen frame for the Introduction (opened from My Sales Certifications): logo, progress, a way back and a way
+ * to sign out. Employees who've finished can reopen it to watch the video again or read what they wrote.
+ */
 export default function OnboardingLayout() {
   const { signOut } = useAuth();
   const navigate = useNavigate();
@@ -37,16 +40,26 @@ export default function OnboardingLayout() {
     );
   }
   if (!data) return <FullScreenSpinner />;
-  if (!data.required) return <Navigate to="/home" replace />;
 
   return (
     <div className="min-h-dvh bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
         <BrandBand thin />
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Wordmark size="sm" layout="inline" />
+          <div className="flex min-w-0 items-center gap-3 sm:gap-5">
+            <Wordmark size="sm" layout="inline" />
+            <Link
+              to="/home"
+              viewTransition
+              className="inline-flex items-center gap-1.5 rounded-[3px] px-2 py-2 text-sm font-semibold whitespace-nowrap text-char-700 hover:bg-char-50 hover:text-teal-800"
+            >
+              <ArrowLeft className="size-4" aria-hidden />
+              <span className="hidden md:inline">My Sales Certifications</span>
+              <span className="md:hidden">Back</span>
+            </Link>
+          </div>
           <div className="flex items-center gap-4">
-            <ol className="hidden items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase sm:flex" aria-label="Onboarding steps">
+            <ol className="hidden items-center gap-2 text-xs font-semibold tracking-[0.12em] uppercase lg:flex" aria-label="Introduction steps">
               {STEPS.map((s, i) => (
                 <li key={s.path} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden className="h-px w-6 bg-line" />}
@@ -78,14 +91,14 @@ export default function OnboardingLayout() {
           </div>
         </div>
         {/* Phone progress: two thin segments. */}
-        <div className="flex gap-1 px-4 pb-2 sm:hidden" aria-hidden>
+        <div className="flex gap-1 px-4 pb-2 lg:hidden" aria-hidden>
           {STEPS.map((s, i) => (
             <span key={s.path} className={cx("h-1 flex-1 rounded-full", i <= current ? "bg-teal-700" : "bg-char-100")} />
           ))}
         </div>
       </header>
 
-      <main className="px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
+      <main className="intro-page px-4 pb-16 sm:px-6">
         <Outlet context={{ status: data, setStatus: setData } satisfies OnboardingContext} />
       </main>
     </div>
