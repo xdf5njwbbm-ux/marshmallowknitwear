@@ -41,11 +41,23 @@
   "body": "2595ac397ba1e5dfcac96d6ab8a1951b",
   "topics": "140e50616796b942aed5a2db6a96c156"
  },
+ "lesson:bedroom.closing": {
+  "title": "becef8994cf5e2282d98830e6bbffee0",
+  "summary": "eab0db908039ddd3031a19876ab1ed01",
+  "body": "0d9d93748a5b0f6d4754749e4e704941",
+  "topics": "6b4f084cdbc7190cfe50273ec557e81c"
+ },
  "lesson:bedroom.discovery": {
   "title": "23acd775b736f782a60173200d749e80",
   "summary": "6b170d10ef9a3c11ab172adc70be03d7",
   "body": "e6b04bc99ae1801a30adcccd70bc433e",
   "topics": "2f338344c4e5c0710a20a2a13677404f"
+ },
+ "lesson:bedroom.financing": {
+  "title": "00778e90f8f08446e6c8c382979cadad",
+  "summary": "d8c7dd47ac7ae05818855ed5ebe6b25d",
+  "body": "1ed3424533bc41a8de92a69de11f60f5",
+  "topics": "a1d907951f77422ca95806d42e7dd3b0"
  },
  "lesson:bedroom.frames": {
   "title": "b5cb70e55cd5346aff7fdeac3e19ca93",
@@ -252,6 +264,81 @@
   "options": "620c84fa446cdb3cab193e34b95e9896",
   "explanation": "8804e379a68730ba197b747b12168cc7"
  },
+ "question:bedroom.closing.check.q1": {
+  "prompt": "fb8cf47ab9607ea4c4a837b786de2bc3",
+  "options": "652cf5bf44bc69624708ffc5c23a6820",
+  "explanation": "128ade598c071d104ef770236fb44aa0"
+ },
+ "question:bedroom.closing.check.q10": {
+  "prompt": "87a7593e372a8e95de6b63733659eb8a",
+  "options": "ee77bef28be0eba327db1cc0d506e7fe",
+  "explanation": "d261a13211624f200209da3985d04018"
+ },
+ "question:bedroom.closing.check.q11": {
+  "prompt": "b4b124a00146f9ee23911dc44343f29d",
+  "options": "16da5699781502f864f4b2166341b738",
+  "explanation": "d16f7d010fbde5c5ce4aeef23610d626"
+ },
+ "question:bedroom.closing.check.q12": {
+  "prompt": "068d7e2eb97d44fac54d11f31c707820",
+  "options": "8dea6f52291b480a06f888bcf21bfee3",
+  "explanation": "b4aeaf34f6e8e281804608c48d7a73fb"
+ },
+ "question:bedroom.closing.check.q13": {
+  "prompt": "82626e925b4c4a24307aa438adb4260d",
+  "options": "725b02270d9ed055fbd2d98e1e37b639",
+  "explanation": "c78eac818dce888bfb400a32bf9f9cb0"
+ },
+ "question:bedroom.closing.check.q14": {
+  "prompt": "9785df074ede4ade3727395b4b9841fa",
+  "options": "f40ca8abeed5e61139215a8c26b802a8",
+  "explanation": "ba877d0fb0e897c3209e9e1389935c89"
+ },
+ "question:bedroom.closing.check.q15": {
+  "prompt": "cf006bf48cca5a401660a0dc514c0457",
+  "options": "1aea8734f4f6052643aef4305a38ad53",
+  "explanation": "ff662ebf5d4afe081b9a0d1af96900b4"
+ },
+ "question:bedroom.closing.check.q2": {
+  "prompt": "51d518b4c40af2325430e3f1d4cc28dd",
+  "options": "70ee1dd761fbdad7ac159d29647c6c3d",
+  "explanation": "fbaa9e86f3d8c2159c46e15c6e4354bd"
+ },
+ "question:bedroom.closing.check.q3": {
+  "prompt": "ab0bee9bbdcde76b2d7fdd52ef1a5600",
+  "options": "d8c96f3d9c12f70f1c533a4e6ef38a8f",
+  "explanation": "43c5611c11da99a3c66550f2e5aafac1"
+ },
+ "question:bedroom.closing.check.q4": {
+  "prompt": "4845dd7f90b972b1afd34ae3ea072122",
+  "options": "dc3516c40ebe85b2ec71e8459bb23f3c",
+  "explanation": "e28bfd4ce8154bbb4418b2367cbceae4"
+ },
+ "question:bedroom.closing.check.q5": {
+  "prompt": "bf744cc68a9dce92993c76f3eb9dc5c2",
+  "options": "8538fac596c7fe48291cae91296bae99",
+  "explanation": "4298d793855140bb9da36847d2edf3b8"
+ },
+ "question:bedroom.closing.check.q6": {
+  "prompt": "d45e3a48497c8e226d3b423f41cb5816",
+  "options": "a09ed1a63868097ea3d351c391a2a741",
+  "explanation": "ef453ce5f92fdbd8428f5800d349ba0e"
+ },
+ "question:bedroom.closing.check.q7": {
+  "prompt": "928543c10d170710d72bd49b50c405d2",
+  "options": "1eea55a1ce09430a2a3744739929be20",
+  "explanation": "0058b80ae62a9d46cc5ec23380bf38a7"
+ },
+ "question:bedroom.closing.check.q8": {
+  "prompt": "cb4d164b20754d49c3324382458a4a1d",
+  "options": "582a8ee5d5cd04663e3ca7cbd47584c5",
+  "explanation": "ce3bde36c52ea871dc728b3876c70e5f"
+ },
+ "question:bedroom.closing.check.q9": {
+  "prompt": "14175a7b9fef9f8fa20c3c0f7780a0e1",
+  "options": "ec0e4961f5b34285998e022b61ef7c95",
+  "explanation": "a6fc0a29fce0d3031ca8d42f2967b097"
+ },
  "question:bedroom.discovery.check.q1": {
   "prompt": "1b7b57560734f787159c30601914876c",
   "options": "73253452c1e99e888ae7784f8f5683ea",
@@ -326,6 +413,86 @@
   "prompt": "5b4008d26a0bbc3a604fdc3bd51a5390",
   "options": "359186bab26dbd48ebf16d7b132fd0bb",
   "explanation": "5833c89d46cc8bfa1bff6961304757d0"
+ },
+ "question:bedroom.financing.check.q1": {
+  "prompt": "dbf5e0ec0e055abecaf9a71fc17dcb39",
+  "options": "93697b7d2b75bd062af604d404062d82",
+  "explanation": "70db3bad551a98c71ffd0e886b749618"
+ },
+ "question:bedroom.financing.check.q10": {
+  "prompt": "08f1fb4a151c28ef307c7a830f7da777",
+  "options": "45baf9065173dc47c036a9a97cff6afb",
+  "explanation": "fc3c69210398800da0474392a243bc52"
+ },
+ "question:bedroom.financing.check.q11": {
+  "prompt": "bea2863bbbc4ffc9d0d4db48e9094b92",
+  "options": "fbe7391780e6852a89ac8d87b0335c24",
+  "explanation": "6486c5e6c4d1f8e78ca52d692a78a9a5"
+ },
+ "question:bedroom.financing.check.q12": {
+  "prompt": "08e2279bb8629a459e7fc003f3d0a355",
+  "options": "492f52edd5122022315ca990d8164ef0",
+  "explanation": "4337bf0f07069e285e50d2ca4855ddbd"
+ },
+ "question:bedroom.financing.check.q13": {
+  "prompt": "28ed6d039a388668bc3482d5335d96c8",
+  "options": "4c46f9d11434c83ca27d76e1377432b2",
+  "explanation": "1cfbcc9bdfd1b1238c088bcb9893072b"
+ },
+ "question:bedroom.financing.check.q14": {
+  "prompt": "0b6e198f7f7e384961e630913f431339",
+  "options": "2c5ef6d35885eecffe30e20e42d285c3",
+  "explanation": "70003c6f381f08568f662c939f72e477"
+ },
+ "question:bedroom.financing.check.q15": {
+  "prompt": "32652d217fe96ef9e775305772919c15",
+  "options": "6a22576e6b415ec0de7963be36a87da4",
+  "explanation": "2da28cf46ef07fb1ab5ecd0dc6d8b5d9"
+ },
+ "question:bedroom.financing.check.q16": {
+  "prompt": "5c7c4a0523e7aac9c7af921177642872",
+  "options": "1dbed13504876973bc3ac26dd213ff22",
+  "explanation": "bc63329546efa327ee0ccf12f12210e6"
+ },
+ "question:bedroom.financing.check.q2": {
+  "prompt": "41bb88ae457a2710c3aba1e4cda51c6a",
+  "options": "c2493936704bd7823a6ca78922a2be57",
+  "explanation": "096d555e6fe78bb9d028701eeac7a463"
+ },
+ "question:bedroom.financing.check.q3": {
+  "prompt": "e749ca06538f7fd410e51ae0ce4e7b75",
+  "options": "800c977468fe77a8dddbe4b85b91678f",
+  "explanation": "d003c9af29926032edd5ae9cae76ee45"
+ },
+ "question:bedroom.financing.check.q4": {
+  "prompt": "021e1a93a3e427ab2b95c46fc9e354b7",
+  "options": "04b1012d504d8775f3edde31aaa510f1",
+  "explanation": "ca5a132c7356f233ed39cdbd90008978"
+ },
+ "question:bedroom.financing.check.q5": {
+  "prompt": "ac04b39c7588ef919fe0bc07dd0aef97",
+  "options": "7018a61e4b8e2470e8705341f4e283a1",
+  "explanation": "00e1b0448c48802ef1e5cd904e6a11b4"
+ },
+ "question:bedroom.financing.check.q6": {
+  "prompt": "f773a1f27d3165d2003879bd2d3c7b8b",
+  "options": "5d5509a6230846936c10245a0f22a13b",
+  "explanation": "29d942f404b46dc27f93ede9737fa5e4"
+ },
+ "question:bedroom.financing.check.q7": {
+  "prompt": "54db142c90b46b0ebdaec1b263590b88",
+  "options": "6518fb37b3f24c0b956b3ee078da3eb2",
+  "explanation": "4fdb5182a23d7cd4b4727e355876637a"
+ },
+ "question:bedroom.financing.check.q8": {
+  "prompt": "152b4ae8d5594e3258bde44247b7ce07",
+  "options": "e86c255687a934c811f25e287bd76130",
+  "explanation": "35e2f5806b29f869fcfd9d24ffff1b91"
+ },
+ "question:bedroom.financing.check.q9": {
+  "prompt": "68506511a294d517559935ade6c33c84",
+  "options": "75dd7c8643c13916029ed5c98ebe055d",
+  "explanation": "648ebd37bcd585a2c30e60b7a61bc158"
  },
  "question:bedroom.frames.check.q1": {
   "prompt": "d0b19502a22c238aa4a3ce98a11ab82f",
