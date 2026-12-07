@@ -104,12 +104,6 @@ export default function LibraryHome() {
           ))}
         </ul>
       </section>
-
-      <p className="border-t border-line pt-5 text-sm leading-relaxed text-muted">
-        Product photos and specifications come from the store's website, millyhomefurniture.com, and each product page links
-        back to its source. Prices and promotions aren't included because they change: check the floor tag or the
-        point-of-sale system.
-      </p>
     </div>
   );
 }

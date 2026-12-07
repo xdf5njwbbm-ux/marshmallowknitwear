@@ -448,7 +448,19 @@ def run(page: Page, tag: str):
     # Sign-in, wrong password, then the invite flow as a new employee.
     page.goto(f"{BASE}/")
     page.wait_for_url(re.compile(r".*/sign-in$"))
+    inventory = page.get_by_role("link", name=re.compile("^Click to see inventory"))
+    inventory.wait_for()  # the sign-in page loads lazily
+    assert inventory.count() == 1, "the sign-in page should show one inventory link"
+    assert inventory.get_attribute("href") == "https://millyhomefurniture.com/"
+    # The entrance: the logo slides down, then each section slides in, and everything settles in place.
+    assert page.locator(".enter-down:visible").count() == 1 and page.locator(".enter-x:visible").count() >= 6
+    page.wait_for_function("document.getAnimations().every(a => a.playState === 'finished')", timeout=6000)
     shot("01-sign-in")
+    page.goto(f"{BASE}/forgot-password")
+    page.get_by_role("heading", name="Reset your password").wait_for()
+    assert page.get_by_role("link", name=re.compile("see inventory")).count() == 0, "inventory link is for the sign-in page only"
+    assert page.locator(".enter-x, .enter-down").count() == 0, "the entrance animation is for the sign-in page only"
+    page.goto(f"{BASE}/sign-in")
     page.get_by_label("Work email").fill(EMPLOYEE["email"])
     page.get_by_label("Password", exact=True).fill("wrong-password-1")
     page.get_by_role("button", name="Sign in").click()
@@ -564,6 +576,10 @@ def run(page: Page, tag: str):
     page.get_by_role("heading", name="That page isn't in the library").wait_for()
     page.goto(f"{BASE}/admin")
     page.wait_for_url(re.compile(r".*/home$"))  # employees can't open admin pages
+    page.goto(f"{BASE}/sign-in")
+    page.wait_for_url(re.compile(r".*/home$"))  # signed in: no sign-in page, so no inventory link
+    page.get_by_role("heading", name="My Sales Certifications").wait_for()
+    assert page.get_by_role("link", name=re.compile("see inventory")).count() == 0, "inventory link is for signed-out visitors"
     page.goto(f"{BASE}/account")
     page.get_by_role("heading", name="Your account").wait_for()
     shot("04-account")

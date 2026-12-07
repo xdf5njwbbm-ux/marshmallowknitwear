@@ -1,23 +1,58 @@
 import type { ReactNode } from "react";
 import { BrandBand, Wordmark } from "./Brand";
+import { enter } from "./entrance";
 
-/** Split screen for sign-in, invitations and password resets. Stacks on phones. */
-export function AuthLayout({ title, subtitle, children }: { title: string; subtitle?: ReactNode; children: ReactNode }) {
+/** Where the desktop panel's sections fall in the entrance sequence (the corner is 1st, the title 2nd). */
+export type AuthEntrance = { tagline: number; footer: number };
+
+/**
+ * Split screen for sign-in, invitations and password resets. Stacks on phones. `corner` sits in the page's top right
+ * corner (above the logo on phones). With `entrance`, the page plays the sign-in entrance: the logo slides down, then
+ * sections slide in from alternating sides (see entrance.ts).
+ */
+export function AuthLayout({
+  title,
+  subtitle,
+  corner,
+  entrance,
+  children,
+}: {
+  title: string;
+  subtitle?: ReactNode;
+  corner?: ReactNode;
+  entrance?: AuthEntrance;
+  children: ReactNode;
+}) {
+  const animate = Boolean(entrance);
+  const logo = animate ? "enter-down" : undefined;
+  const section = animate ? "enter-x" : undefined;
+
   return (
-    <div className="min-h-dvh bg-white lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:bg-canvas">
+    <div
+      className={`min-h-dvh bg-white lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:bg-canvas ${animate ? "overflow-x-clip" : ""}`}
+    >
       {/* Phone: a white masthead with the logo centred. */}
       <header className="relative border-b border-line bg-white lg:hidden">
         <BrandBand />
-        <div className="flex justify-center px-6 pt-6 pb-5">
-          <Wordmark size="md" align="center" />
+        {corner && (
+          <div className={`flex justify-end px-4 pt-3 ${section ?? ""}`} style={animate ? enter(1, null) : undefined}>
+            {corner}
+          </div>
+        )}
+        <div className={`flex justify-center px-6 pb-5 ${corner ? "pt-2" : "pt-6"}`}>
+          <div className={logo}>
+            <Wordmark size="md" align="center" />
+          </div>
         </div>
       </header>
 
       {/* Desktop: white panel with the logo. */}
       <aside className="relative hidden flex-col justify-between border-r border-line bg-white px-14 pt-16 pb-12 lg:flex lg:min-h-dvh">
         <BrandBand className="absolute inset-x-0 top-0" />
-        <Wordmark size="lg" />
-        <div className="max-w-md">
+        <div className={logo}>
+          <Wordmark size="lg" />
+        </div>
+        <div className={`max-w-md ${section ?? ""}`} style={entrance ? enter(null, entrance.tagline) : undefined}>
           <p className="eyebrow text-gold-700">Employee training</p>
           <p className="mt-5 font-display text-[50px] leading-[1.04] text-char-900">
             Know the floor.
@@ -30,15 +65,25 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
             Lessons, quizzes and product certifications for the Furniture Source sales team.
           </p>
         </div>
-        <p className="text-xs tracking-wide text-muted">
+        <p
+          className={`text-xs tracking-wide text-muted ${section ?? ""}`}
+          style={entrance ? enter(null, entrance.footer) : undefined}
+        >
           Jacksonville &amp; Daytona Beach showrooms · For Furniture Source employees only
         </p>
       </aside>
 
-      <main className="px-5 pt-9 pb-12 sm:px-8 lg:flex lg:items-center lg:justify-center lg:px-14">
-        <div className="fade-in mx-auto w-full max-w-md">
-          <h1 className="title-rule font-display text-[34px] leading-tight text-char-900">{title}</h1>
-          {subtitle && <div className="mt-4 text-[15px] leading-relaxed text-muted">{subtitle}</div>}
+      <main className="relative px-5 pt-9 pb-12 sm:px-8 lg:flex lg:items-center lg:justify-center lg:px-14">
+        {corner && (
+          <div className={`absolute top-6 right-8 hidden lg:block ${section ?? ""}`} style={animate ? enter(null, 1) : undefined}>
+            {corner}
+          </div>
+        )}
+        <div className={`mx-auto w-full max-w-md ${animate ? "" : "fade-in"}`}>
+          <div className={section} style={animate ? enter(2) : undefined}>
+            <h1 className="title-rule font-display text-[34px] leading-tight text-char-900">{title}</h1>
+            {subtitle && <div className="mt-4 text-[15px] leading-relaxed text-muted">{subtitle}</div>}
+          </div>
           <div className="mt-7">{children}</div>
         </div>
       </main>

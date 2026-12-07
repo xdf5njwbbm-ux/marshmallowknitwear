@@ -138,3 +138,46 @@
     }
   }
 }
+
+/*
+ * Sign-in page entrance. The logo slides down from the top of the screen, then each section slides in from
+ * alternating sides, top to bottom. Each section sets its place in the sequence with --n (phones) and --n-lg (desktop,
+ * where the page has two columns), and its side with --x / --x-lg: 1 enters from the right, -1 from the left.
+ * People who ask their device for less motion see the page without it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .enter-down {
+    animation: enter-down 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .enter-x {
+    --enter-dx: calc(var(--x, 1) * 96px);
+    animation: enter-x 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(450ms + var(--n, 0) * 140ms);
+  }
+  @media (min-width: 64rem) {
+    .enter-x {
+      --enter-dx: calc(var(--x-lg, var(--x, 1)) * 96px);
+      animation-delay: calc(450ms + var(--n-lg, var(--n, 0)) * 140ms);
+    }
+  }
+  @keyframes enter-down {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -180px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes enter-x {
+    from {
+      opacity: 0;
+      transform: translate3d(var(--enter-dx), 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
