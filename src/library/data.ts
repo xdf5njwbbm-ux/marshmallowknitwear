@@ -1,47 +1,39 @@
-// The Ashley Product Library: official product information from ashleyfurniture.com, kept as content files in
-// content/library/ashley/ (one JSON file per product, a Markdown guide per category). It's bundled with the
-// library pages only, so the rest of the app doesn't download it.
+// The Product Library: the furniture on the store's own website (millyhomefurniture.com), with the site's photos,
+// item numbers, specifications and descriptions, kept as content files in content/library/store/ (one JSON file per
+// product, a Markdown guide per category). No prices: they change, so staff check the tag or the POS. It's bundled
+// with the library pages only, so the rest of the app doesn't download it.
 
-export type LibraryOption = { name: string; itemNumber: string; swatch?: string };
-export type LibraryPiece = { name: string; itemNumber?: string; quantity?: number; dimensions?: string };
+export type LibraryPiece = { name: string; itemNumber?: string; dimensions?: string };
 
 export type LibraryProduct = {
   id: string;
   category: string;
   name: string;
+  brand?: string;
   itemNumber: string;
   type: string;
   source: string;
   checked: string;
   summary: string;
   images: string[];
-  dimensionImage?: string;
-  options: LibraryOption[];
+  specs: [string, string][];
+  options: string[];
+  pieces: LibraryPiece[];
   dimensions: [string, string][];
-  weight?: string;
   materials: string[];
   construction: string[];
-  comfort: string[];
   features: string[];
-  pieces: LibraryPiece[];
-  assembly?: string;
-  careTypes: string[];
-  careNotes: string[];
-  warrantyType: string;
-  warrantyNote?: string;
+  care: string[];
+  warranty?: string;
   teaching: string;
   notOnPage: string[];
 };
 
-export type CareGuide = { title: string; intro: string; items: string[] };
-export type WarrantyType = { title: string; rows: [string, string, string][]; notes?: string[] };
-
 type LibraryFile = {
+  name: string;
   checked: string;
-  sources: { warranty: string; care: string; home: string };
+  source: { name: string; url: string };
   categories: { id: string; name: string; summary: string; cover: string; products: string[] }[];
-  warranty: { general: string[]; types: Record<string, WarrantyType> };
-  care: Record<string, CareGuide>;
 };
 
 export type LibraryCategory = {
@@ -54,22 +46,22 @@ export type LibraryCategory = {
 };
 
 const libraryFile = Object.values(
-  import.meta.glob<LibraryFile>("../../content/library/ashley/library.json", { eager: true, import: "default" }),
+  import.meta.glob<LibraryFile>("../../content/library/store/library.json", { eager: true, import: "default" }),
 )[0];
 
-const productFiles = import.meta.glob<LibraryProduct>("../../content/library/ashley/products/*.json", {
+const productFiles = import.meta.glob<LibraryProduct>("../../content/library/store/products/*.json", {
   eager: true,
   import: "default",
 });
 
-const guideFiles = import.meta.glob<string>("../../content/library/ashley/categories/*.md", {
+const guideFiles = import.meta.glob<string>("../../content/library/store/categories/*.md", {
   eager: true,
   query: "?raw",
   import: "default",
 });
 
 export const overview = Object.values(
-  import.meta.glob<string>("../../content/library/ashley/overview.md", { eager: true, query: "?raw", import: "default" }),
+  import.meta.glob<string>("../../content/library/store/overview.md", { eager: true, query: "?raw", import: "default" }),
 )[0];
 
 const productsById = new Map(Object.values(productFiles).map((p) => [p.id, p]));
@@ -90,10 +82,9 @@ export const categories: LibraryCategory[] = libraryFile.categories.map((c) => {
 });
 
 export const productCount = categories.reduce((n, c) => n + c.products.length, 0);
+export const brandCount = new Set(categories.flatMap((c) => c.products.map((p) => p.brand).filter(Boolean))).size;
 export const checkedOn = libraryFile.checked;
-export const sources = libraryFile.sources;
-export const warranty = libraryFile.warranty;
-export const careGuides = libraryFile.care;
+export const storeSite = libraryFile.source;
 
 export const findCategory = (id: string | undefined) => categories.find((c) => c.id === id);
 
@@ -109,15 +100,21 @@ export function findProduct(categoryId: string | undefined, productId: string | 
   };
 }
 
-/** Ashley's image server resizes on request; ask for a size that fits where the photo is shown. */
-export function ashleyImage(src: string, size: number) {
-  const base = src.split("?")[0];
-  return `${base}?width=${size}&height=${size}&fit=bounds&quality=85&format=auto`;
+/** The store's image CDN resizes on request: ask for a size that fits where the photo is shown. */
+export function storeImage(src: string, size: number) {
+  return src.replace(/\/images\/stencil\/[^/]+\//, `/images/stencil/${size}x${size}/`);
 }
 
-/** The first overall dimension, for cards and quick facts. */
+const findDimension = (product: LibraryProduct, pattern: RegExp) =>
+  product.dimensions.find(([label]) => pattern.test(label))?.[1] ?? "";
+
+/** The overall size, for cards and quick facts. Empty when the store page doesn't list one. */
 export function overallSize(product: LibraryProduct) {
-  return product.dimensions[0]?.[1] ?? "";
+  return findDimension(product, /overall|^(table|queen|sofa)$/i);
+}
+
+export function productWeight(product: LibraryProduct) {
+  return findDimension(product, /^weight$/i);
 }
 
 export function formatChecked(date: string) {

@@ -1,0 +1,193 @@
+{
+  "name": "Furniture Source Product Library",
+  "checked": "2026-12-06",
+  "source": {
+    "name": "millyhomefurniture.com",
+    "url": "https://millyhomefurniture.com/"
+  },
+  "categories": [
+    {
+      "id": "sofas-loveseats",
+      "name": "Sofas and loveseats",
+      "summary": "Stationary, reclining and power reclining sofas and loveseats: sets, seats that move, power features and leather.",
+      "cover": "adlai-sofa-loveseat",
+      "products": [
+        "adlai-sofa-loveseat",
+        "allmaxx-sofa-loveseat",
+        "amity-bay-sofa-chaise",
+        "maxon-place-sofa",
+        "alphons-reclining-sofa-loveseat",
+        "biscoe-power-reclining-sofa-loveseat",
+        "baker-sofa-recliner-leather"
+      ]
+    },
+    {
+      "id": "sectionals",
+      "name": "Sectionals",
+      "summary": "Chaise, modular, deep-seat, sleeper and power reclining sectionals: arm-facing terms, layouts and measuring.",
+      "cover": "albar-place-sectional",
+      "products": [
+        "albar-place-sectional",
+        "ambee-sectional",
+        "aslan-court-sectional",
+        "rawcliffe-sectional",
+        "acklen-place-power-reclining-sectional",
+        "bleckley-power-reclining-sectional",
+        "reclining-sleeper-sectional-storage-chaise"
+      ]
+    },
+    {
+      "id": "recliners",
+      "name": "Recliners, lift chairs and massage chairs",
+      "summary": "Rocker, power, swivel glider and lift recliners plus a massage chair: how they move and what to demonstrate.",
+      "cover": "aureta-power-lift-recliner",
+      "products": [
+        "allmaxx-rocker-recliner",
+        "acklen-place-wide-seat-power-recliner",
+        "alessandro-power-recliner",
+        "adler-power-swivel-glider-recliner",
+        "aureta-power-lift-recliner",
+        "peaceful-pause-power-lift-recliner",
+        "infinity-smart-chair-pro"
+      ]
+    },
+    {
+      "id": "accent-chairs",
+      "name": "Accent chairs and ottomans",
+      "summary": "Accent chairs, swivel and power chairs, ottomans and stools that finish a room or match a sofa.",
+      "cover": "adlanlock-accent-chair",
+      "products": [
+        "adlanlock-accent-chair",
+        "amador-chenille-accent-chair",
+        "maxon-place-swivel-accent-chair",
+        "angelo-power-chair-chaise",
+        "albar-place-oversized-accent-ottoman",
+        "allyson-park-console-stool",
+        "calnita-storage-ottoman"
+      ]
+    },
+    {
+      "id": "tables-tv",
+      "name": "Coffee tables and TV stands",
+      "summary": "Coffee, cocktail, end and chairside tables, TV consoles and an entertainment wall.",
+      "cover": "johurst-lift-top-coffee-table",
+      "products": [
+        "abeford-accent-coffee-table-set",
+        "adea-coffee-table-set",
+        "johurst-lift-top-coffee-table",
+        "affinity-oval-cocktail-table",
+        "affinity-chairside-table",
+        "allyson-park-66-tv-console",
+        "allyson-park-entertainment-center",
+        "arden-road-74-tv-console"
+      ]
+    },
+    {
+      "id": "beds",
+      "name": "Beds and bedroom sets",
+      "summary": "Panel, poster, sleigh, upholstered, storage and platform beds, and full bedroom sets.",
+      "cover": "altyra-queen-storage-bed",
+      "products": [
+        "abbey-park-queen-bed-dresser-mirror",
+        "stanley-5-piece-bedroom-set",
+        "akerson-5-piece-bedroom-set",
+        "altyra-queen-storage-bed",
+        "magnolia-manor-queen-poster-bed",
+        "americana-farmhouse-queen-sleigh-bed",
+        "knox-upholstered-platform-bed"
+      ]
+    },
+    {
+      "id": "bedroom-storage",
+      "name": "Dressers, chests and nightstands",
+      "summary": "Dressers, chests, a chesser, nightstands, an armoire and a wardrobe: drawers, linings and charging.",
+      "cover": "abbey-park-7-drawer-dresser",
+      "products": [
+        "abbey-park-7-drawer-dresser",
+        "abbey-park-mirrored-door-chest",
+        "allyson-park-11-drawer-chesser",
+        "abbey-park-charging-night-stand",
+        "abbywood-two-drawer-night-stand",
+        "magnolia-manor-armoire",
+        "cerda-3-door-wardrobe"
+      ]
+    },
+    {
+      "id": "youth",
+      "name": "Youth, bunk and loft beds",
+      "summary": "Bunk beds, loft beds, a daybed and a youth set: space-saving layouts, storage and safety questions.",
+      "cover": "frandern-twin-loft-bed-storage-steps",
+      "products": [
+        "albano-twin-over-full-bunk-bed",
+        "ballarat-l-shaped-triple-bunk-bed",
+        "california-twin-over-full-bunk-drawers",
+        "frandern-twin-loft-bed-storage-steps",
+        "clapton-twin-loft-bed-workstation",
+        "realyn-twin-day-bed",
+        "alisdair-youth-bedroom-set"
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "Dining",
+      "summary": "Dining tables and sets, leaves, chairs, bar stools and a buffet hutch.",
+      "cover": "krystanza-dining-table-4-chairs",
+      "products": [
+        "krystanza-dining-table-4-chairs",
+        "abbey-park-trestle-table",
+        "al-fresco-drop-leaf-table",
+        "allyson-park-pedestal-table",
+        "abbey-park-upholstered-side-chair",
+        "bellatier-adjustable-bar-stool",
+        "arden-road-buffet-hutch",
+        "jessica-simpson-mae-round-dining-set"
+      ]
+    },
+    {
+      "id": "mattresses",
+      "name": "Mattresses and adjustable bases",
+      "summary": "Foam and hybrid mattresses from Sierra Sleep, Tempur-Pedic, DreamCloud and Nectar, plus adjustable bases.",
+      "cover": "chime-12-inch-hybrid-mattress",
+      "products": [
+        "chime-12-inch-hybrid-mattress",
+        "chime-8-inch-memory-foam-mattress",
+        "destin-cove-firm-mattress",
+        "dreamcloud-classic-hybrid-mattress",
+        "nectar-classic-hybrid-mattress",
+        "tempur-luxebreeze-medium-hybrid",
+        "motosleep-xsf350msa-adjustable-base",
+        "tempur-ergo-smart-base"
+      ]
+    },
+    {
+      "id": "home-office",
+      "name": "Home office",
+      "summary": "Writing, L-shaped and executive desks, desk chairs and a bookcase.",
+      "cover": "allyson-park-l-shaped-desk-set",
+      "products": [
+        "allyson-park-writing-desk",
+        "allyson-park-l-shaped-desk-set",
+        "amelia-jr-executive-desk",
+        "baldridge-large-leg-desk",
+        "breckington-desk-chair",
+        "wildenauer-swivel-desk-chair",
+        "brayton-manor-72-inch-bookcase"
+      ]
+    },
+    {
+      "id": "outdoor",
+      "name": "Outdoor",
+      "summary": "Outdoor seating, collections, a double chaise, fire pits and a bar set built for sun and rain.",
+      "cover": "rainier-ranch-outdoor-collection",
+      "products": [
+        "beachcroft-outdoor-seating",
+        "alabaster-outdoor-seating",
+        "beach-front-arm-chair-set-of-2",
+        "rainier-ranch-outdoor-collection",
+        "seton-creek-outdoor-collection",
+        "midnight-mountain-fire-pit",
+        "walton-bridge-outdoor-bar-set"
+      ]
+    }
+  ]
+}

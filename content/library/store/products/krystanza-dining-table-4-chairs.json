@@ -1,0 +1,95 @@
+{
+  "id": "krystanza-dining-table-4-chairs",
+  "category": "dining",
+  "name": "Krystanza Dining Table with 4 Chairs",
+  "brand": "Millennium by Ashley",
+  "itemNumber": "D766-25-SET4",
+  "type": "Dining table with 4 chairs",
+  "source": "https://millyhomefurniture.com/krystanza-dining-table-with-4-chairs/",
+  "checked": "2026-12-06",
+  "summary": "An urban, mixed-material rectangular table in weathered gray with a wood and metal base, sold with four oatmeal upholstered chairs.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6640/D766-25-ANGLE-SW-P1-KO__39656.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6641/D766-25-HEAD-ON-SW-P1-KO__33387.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6642/D766-25-SIDE-SW-P1-KO__17337.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6643/D766-25-TOP-SW-P1-KO__04382.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6644/D766-25-TOP-DETAIL__34470.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6645/D766-25-BASE-DETAIL__15175.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6646/D766-02%25282%2529-SW-P1-KO__18652.1793569307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1640/6647/D766-02%25282%2529__75625.1793569307.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Krystanza"
+    ],
+    [
+      "Style",
+      "Casual"
+    ],
+    [
+      "Color",
+      "Weathered Gray"
+    ],
+    [
+      "Material",
+      "Metal/Wood Products and Other"
+    ],
+    [
+      "Table item",
+      "D766-25"
+    ],
+    [
+      "Chair item",
+      "D766-02"
+    ]
+  ],
+  "options": [
+    "Chairs: Table Only, Table + 2, Table + 4 (shown), Table + 6, Table + 8"
+  ],
+  "pieces": [
+    {
+      "name": "Krystanza Dining Table",
+      "itemNumber": "D766-25",
+      "dimensions": "42\" W x 76\" D x 31\" H"
+    },
+    {
+      "name": "Krystanza Dining Chair (x4)",
+      "itemNumber": "D766-02",
+      "dimensions": "20\" W x 29\" D x 38\" H"
+    }
+  ],
+  "dimensions": [
+    [
+      "Table",
+      "42\" W x 76\" D x 31\" H"
+    ],
+    [
+      "Chair",
+      "20\" W x 29\" D x 38\" H"
+    ]
+  ],
+  "materials": [
+    "Pine wood, veneer and engineered wood",
+    "Wood and metal base",
+    "Oatmeal polyester chair upholstery"
+  ],
+  "construction": [
+    "Wood and metal base with weathered gray finish",
+    "Foam-filled fixed seat and back cushions on the chairs",
+    "Assembly required"
+  ],
+  "features": [
+    "Seats up to 6",
+    "Blend of stains and glaze for the weathered gray look",
+    "Chair count can change from table only up to 8 chairs"
+  ],
+  "care": [],
+  "teaching": "**Lead with seating.** The set comes with 4 chairs, but the table seats up to 6, and the store lets the guest pick table only or 2, 4, 6 or 8 chairs.\n\n- **Size check:** the table is 42\" W x 76\" D. Ask how long the dining area is before you show it.\n- **The look:** mixed wood and metal with a weathered gray finish. It suits an industrial or casual room.\n- **Chairs:** oatmeal polyester with foam-filled fixed cushions.\n\nThe store page lists Krystanza under Millennium by Ashley. Assembly is required.",
+  "notOnPage": [
+    "Weight",
+    "Chair weight limit",
+    "Warranty",
+    "Care instructions"
+  ]
+}

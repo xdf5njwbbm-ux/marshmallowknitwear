@@ -1,0 +1,67 @@
+{
+  "id": "akerson-5-piece-bedroom-set",
+  "category": "beds",
+  "name": "Akerson 5-Piece Bedroom Set (Grey)",
+  "itemNumber": "FS-282345",
+  "type": "Contemporary 5-piece bedroom set",
+  "source": "https://millyhomefurniture.com/akerson-5-piece-bedroom-set-grey/",
+  "checked": "2026-12-06",
+  "summary": "A clean-lined gray bedroom set with dark accents: paneled bed, six-drawer dresser, mirror, five-drawer chest and two-drawer nightstand, in queen or king.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/277/538/B4620__17957.1793394804.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Color",
+      "Grey"
+    ],
+    [
+      "Bed sizes",
+      "Queen, King"
+    ]
+  ],
+  "options": [
+    "Queen",
+    "King",
+    "Also sold in Chalk"
+  ],
+  "pieces": [
+    {
+      "name": "Queen headboard",
+      "dimensions": "63.4\" x 2.4\" x 56.5\"H"
+    },
+    {
+      "name": "Dresser (6 drawers)",
+      "dimensions": "58.1\" x 16.4\" x 37.1\"H"
+    },
+    {
+      "name": "Mirror",
+      "dimensions": "39.1\" x 0.9\" x 35.1\"H"
+    },
+    {
+      "name": "Nightstand (2 drawers)",
+      "dimensions": "23.6\" x 16.4\" x 24.8\"H"
+    },
+    {
+      "name": "Chest (5 drawers)",
+      "dimensions": "31.1\" x 16.4\" x 50.4\"H"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Gray finish with contrasting dark accents"
+  ],
+  "construction": [],
+  "features": [
+    "Paneled headboard",
+    "Streamlined, modern lines"
+  ],
+  "care": [],
+  "teaching": "**Compare it with Stanley** to teach scale. Akerson's pieces are much smaller: a 58\" dresser against Stanley's 69\", and a 56.5\" headboard against 70\". That makes Akerson a fit for smaller bedrooms and apartments.\n\n**Style:** contemporary, simple straight lines, gray with dark accents. Also sold in Chalk.\n\n**Storage count:** a 6-drawer dresser, a 5-drawer chest and a 2-drawer nightstand.\n\n**Depth matters:** case pieces are 16.4\" deep, slim enough for tight walkways.\n\n**Sizes listed are for the queen.** The customer picks queen or king.",
+  "notOnPage": [
+    "Brand",
+    "Materials",
+    "Footboard and rail sizes",
+    "Warranty"
+  ]
+}

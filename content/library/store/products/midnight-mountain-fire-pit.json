@@ -1,0 +1,68 @@
+{
+  "id": "midnight-mountain-fire-pit",
+  "category": "outdoor",
+  "name": "Midnight Mountain Fire Pit",
+  "brand": "Signature Design by Ashley",
+  "itemNumber": "FS-P050",
+  "type": "Gas fire pit table",
+  "source": "https://millyhomefurniture.com/midnight-mountain-fire-pit/",
+  "checked": "2026-12-06",
+  "summary": "A concrete-look gas fire pit table with a 65,000 BTU stainless burner, push-button ignition and a cabinet that hides the propane tank.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2708/12401/P050-775-FRONT-SW_BIG__39761.1793929335.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Midnight Mountain"
+    ],
+    [
+      "Style",
+      "Contemporary"
+    ],
+    [
+      "Color",
+      "Light Brown"
+    ],
+    [
+      "Burner",
+      "CSA-approved 65,000 BTU stainless steel"
+    ]
+  ],
+  "options": [
+    "Configuration: Rectangular Fire Pit with Tank Cover (P050-775) or Round Fire Pit with Tank Cover (P050-776)"
+  ],
+  "pieces": [
+    {
+      "name": "Rectangular Fire Pit with Tank Cover",
+      "itemNumber": "P050-775"
+    },
+    {
+      "name": "Round Fire Pit with Tank Cover",
+      "itemNumber": "P050-776"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Rust-resistant steel frame with powder coated finish",
+    "Hand painted concrete-look finish",
+    "Stainless steel hardware"
+  ],
+  "construction": [
+    "Stand-alone cabinet conceals the propane tank",
+    "Battery-operated ignition with adjustable flame control (battery included)"
+  ],
+  "features": [
+    "CSA-approved 65,000 BTU stainless steel burner",
+    "Includes glass beads, burner cover and propane tank cover",
+    "Push-button ignition",
+    "Dual-fuel flexibility (per the page)"
+  ],
+  "care": [],
+  "teaching": "**Lead with the heat number.** A CSA-approved **65,000 BTU** stainless steel burner.\n\n- **Easy start:** push-button, battery-operated ignition (battery included) with adjustable flame.\n- **In the box:** glass beads, a burner cover and a propane tank cover.\n- **Propane tank is not included.** Say this every time.\n\nIt comes as a rectangle or a round. The concrete look is a hand painted finish over a powder coated steel frame.",
+  "notOnPage": [
+    "Dimensions",
+    "Natural gas conversion details",
+    "Warranty"
+  ]
+}

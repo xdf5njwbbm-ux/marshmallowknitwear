@@ -1,0 +1,77 @@
+{
+  "id": "abbey-park-trestle-table",
+  "category": "dining",
+  "name": "Abbey Park Trestle Table",
+  "brand": "Liberty Furniture",
+  "itemNumber": "520-DR-TRS",
+  "type": "Trestle dining table with leaf",
+  "source": "https://millyhomefurniture.com/abbey-park-trestle-table/",
+  "checked": "2026-12-06",
+  "summary": "A European-traditional trestle table in antique white with a weathered brown top, raised panel pedestals and one 20-inch leaf.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36539/520-dr-trs_large__64197.1796490783.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36551/520-dr-trs_1_large__48045.1796490784.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36560/520-dr-trs_2_large__18327.1796490784.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36575/520-dr-trs_3_large__90812.1796490785.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36585/520-dr-trs_4_large__40418.1796490785.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36595/520-dr-trs_5_large__90197.1796490786.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36609/520-dr-trs_6_large__35969.1796490786.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7493/36621/520-dr-trs_7_large__44709.1796490787.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Collection",
+      "Abbey Park"
+    ],
+    [
+      "Finish",
+      "Antique White & Weathered Brown"
+    ],
+    [
+      "Style",
+      "Traditional"
+    ]
+  ],
+  "options": [],
+  "pieces": [
+    {
+      "name": "Trestle Table Base"
+    },
+    {
+      "name": "Trestle Table Top",
+      "dimensions": "42\" W x 98\" D x 31\" H"
+    }
+  ],
+  "dimensions": [
+    [
+      "Overall",
+      "42\" W x 98\" D x 31\" H"
+    ],
+    [
+      "Weight",
+      "231 lbs"
+    ]
+  ],
+  "materials": [
+    "Rubberwood solids with white oak and birch veneers (spec list)",
+    "The description also names poplar solids and cathedral white oak"
+  ],
+  "construction": [
+    "Raised panel pedestal base with a center trestle",
+    "Antique white finish with heavy chipping and distressing",
+    "Weathered brown top with whitewash"
+  ],
+  "features": [
+    "Includes one 20-inch leaf",
+    "Fancy face veneer top design",
+    "Shaped corners and fluted accents"
+  ],
+  "care": [],
+  "teaching": "**This is a big table.** The listed size is 42\" W x 98\" D, so it fits a formal dining room, not a breakfast nook. The page does not say whether 98\" includes the leaf.\n\n- **Leaf:** one 20-inch leaf comes with it. Show how the table works for everyday use and for holidays.\n- **Finish:** the white base is chipped and distressed on purpose. Say so up front so nobody thinks it is damage.\n- **Base:** two raised panel pedestals joined by a center trestle leave the ends open for chairs.\n\nThe page lists rubberwood solids in the specs but poplar and rubberwood in the description. Check the tag before quoting the wood.",
+  "notOnPage": [
+    "Whether the listed length includes the leaf",
+    "Chairs (sold separately)",
+    "Seating count",
+    "Warranty"
+  ]
+}

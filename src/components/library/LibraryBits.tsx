@@ -1,10 +1,10 @@
-import { ChevronRight, ImageOff, SearchX } from "lucide-react";
+import { ChevronRight, ExternalLink, ImageOff, SearchX } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ashleyImage, overallSize, type LibraryProduct } from "../../library/data";
+import { overallSize, storeImage, type LibraryProduct } from "../../library/data";
 import { cx } from "../ui";
 
-/** A photo from Ashley's image server, with a plain fallback if it can't load. */
+/** A photo from the store website's image server, with a plain fallback if it can't load. */
 export function LibraryImage({
   src,
   alt,
@@ -29,7 +29,7 @@ export function LibraryImage({
   }
   return (
     <img
-      src={ashleyImage(src, size)}
+      src={storeImage(src, size)}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
@@ -76,6 +76,7 @@ export function ProductCard({ product }: { product: LibraryProduct }) {
           <h3 className="font-display text-[21px] leading-snug text-char-900 group-hover:text-teal-800">{product.name}</h3>
           <p className="text-sm text-muted">
             Item <span className="font-semibold text-char-700">{product.itemNumber}</span>
+            {product.brand && <> · {product.brand}</>}
           </p>
           {overallSize(product) && <p className="text-sm text-muted">{overallSize(product)}</p>}
           <p className="mt-1 text-sm leading-relaxed text-char-700">{product.summary}</p>
@@ -152,8 +153,23 @@ export function LibraryNotFound() {
       <h1 className="font-display text-2xl text-char-900">That page isn't in the library</h1>
       <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted">It may have been renamed or removed.</p>
       <Link to="/library" className="caps-link mt-5">
-        Back to the Ashley Library
+        Back to the Product Library
       </Link>
     </div>
+  );
+}
+
+export function SourceLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-900 hover:underline"
+    >
+      {children}
+      <ExternalLink className="size-3.5" aria-hidden />
+      <span className="sr-only">(opens the store website)</span>
+    </a>
   );
 }

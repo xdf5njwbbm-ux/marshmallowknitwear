@@ -12,11 +12,11 @@ export default function LibraryCategory() {
 
   return (
     <div className="fade-in">
-      <Breadcrumbs items={[{ to: "/library", label: "Ashley Library" }, { label: category.name }]} />
+      <Breadcrumbs items={[{ to: "/library", label: "Product Library" }, { label: category.name }]} />
 
       <header className="mb-10 grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-center">
         <div>
-          <p className="eyebrow text-gold-700">Ashley Product Library</p>
+          <p className="eyebrow text-gold-700">Product Library</p>
           <h1 className="title-rule mt-2 font-display text-[34px] leading-tight text-char-900 sm:text-[40px]">{category.name}</h1>
           <p className="mt-5 max-w-2xl leading-relaxed text-char-700">{category.summary}</p>
           <a href="#products" className="caps-link mt-5 inline-flex">

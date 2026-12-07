@@ -1,0 +1,89 @@
+{
+  "id": "rainier-ranch-outdoor-collection",
+  "category": "outdoor",
+  "name": "Rainier Ranch Outdoor Collection",
+  "brand": "Signature Design by Ashley",
+  "itemNumber": "FS-P701",
+  "type": "Outdoor collection",
+  "source": "https://millyhomefurniture.com/rainier-ranch-outdoor-collection/",
+  "checked": "2026-12-06",
+  "summary": "A wood-look, powder coated aluminum outdoor collection with Nuvella+ cushions, from a sofa set to a fire pit and dining table.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12670/set-P701-838-P701-835-P701-601A-P701-701__93388.1793982809.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12366/P701-838-ANGLE-SW-P1-KO__14593.1793929304.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12367/P701-838-4X3-CROP__11184.1793929306.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12368/P701-838-HEAD-ON-SW-P1-KO__33996.1793929307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12369/P701-838-SIDE-SW-P1-KO__11562.1793929307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12370/P701-838-BACK-SW-P1-KO__98516.1793929307.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2701/12371/P701-838-DETAIL__63022.1793929309.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Rainier Ranch"
+    ],
+    [
+      "Style",
+      "Contemporary"
+    ],
+    [
+      "Color",
+      "Brown/Beige"
+    ]
+  ],
+  "options": [
+    "Configuration: Complete Set (sofa, loveseat, 2 arm chairs, coffee table), Sofa & Loveseat Set, or single pieces: sofa, loveseat, rectangular dining table with umbrella option, round fire pit table, swivel glider chair, swivel chair (set of 2), arm chair (set of 2), rectangular cocktail table, square end table"
+  ],
+  "pieces": [
+    {
+      "name": "Sofa with Cushion",
+      "itemNumber": "P701-838"
+    },
+    {
+      "name": "Loveseat with Cushion",
+      "itemNumber": "P701-835"
+    },
+    {
+      "name": "Arm Chair with Cushion (set of 2)",
+      "itemNumber": "P701-601A"
+    },
+    {
+      "name": "Rectangular Cocktail Table",
+      "itemNumber": "P701-701"
+    },
+    {
+      "name": "Rectangular Dining Table with Umbrella Option",
+      "itemNumber": "P701-625"
+    },
+    {
+      "name": "Round Fire Pit Table",
+      "itemNumber": "P701-776"
+    },
+    {
+      "name": "Swivel Glider Chair with Cushion",
+      "itemNumber": "P701-821"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Rust-resistant aluminum frame with powder coated finish",
+    "Nuvella+ solution-dyed high-performance fabric",
+    "All-weather foam cushion core wrapped in soft polyester"
+  ],
+  "construction": [
+    "Loose back and seat cushions",
+    "Zippered cushion and pillow covers"
+  ],
+  "features": [
+    "Wood-look finish",
+    "Powder coated aluminum resists rusting and fading",
+    "Large collection: seating, dining, fire pit and tables"
+  ],
+  "care": [],
+  "teaching": "**One collection, a whole backyard.** Seating, a dining table, a fire pit table and accent tables all match.\n\n- **Complete Set:** sofa (P701-838), loveseat (P701-835), two arm chairs (P701-601A) and a cocktail table (P701-701).\n- **Frame:** powder coated aluminum that resists rust and fading, with a wood look.\n- **Cushions:** Nuvella+ fabric, zippered covers, all-weather foam.\n\nStart with how the guest uses the space (lounging, dining or a fire pit) and build from there.",
+  "notOnPage": [
+    "Dimensions",
+    "Fire pit BTU and fuel details",
+    "Warranty"
+  ]
+}

@@ -438,8 +438,8 @@ def run(page: Page, tag: str):
     page.route(f"{API}/**", handle)
     thumb = (ROOT / "src" / "assets" / "furniture-source-logo.png").read_bytes()
     page.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
-    # Ashley's product photos: a stand-in image, so the run doesn't depend on Ashley's servers.
-    page.route("https://cdn.ashley.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
+    # The store website's product photos: a stand-in image, so the run doesn't depend on the store's image server.
+    page.route("https://cdn11.bigcommerce.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=thumb))
 
     def shot(name):
         page.wait_for_timeout(350)
@@ -532,34 +532,35 @@ def run(page: Page, tag: str):
     page.get_by_text("Missed question 1").wait_for()
     shot("03e-review")
 
-    # Ashley Product Library: reading only, no quizzes.
-    page.get_by_role("link", name="Ashley Library").first.click()
-    page.get_by_role("heading", name="Ashley Product Library").wait_for()
+    # Product Library (the store website's products): reading only, no quizzes, no prices.
+    page.get_by_role("link", name="Product Library").first.click()
+    page.get_by_role("heading", name="Product Library", exact=True).wait_for()
     assert page.get_by_role("heading", name="Browse by category").is_visible()
-    for name in ["Sofas and sectionals", "Recliners and power reclining furniture", "Mattresses", "Accessories and other merchandise"]:
-        page.get_by_role("heading", name=name).wait_for()
+    for name in ["Sofas and loveseats", "Recliners, lift chairs and massage chairs", "Mattresses and adjustable bases", "Outdoor"]:
+        page.get_by_role("heading", name=name, exact=True).wait_for()
     shot("04-library")
-    page.get_by_role("link", name=re.compile("^Sofas and sectionals")).click()
+    page.get_by_role("link", name=re.compile("^Sectionals")).click()
     page.get_by_role("heading", name="What to know").wait_for()
-    page.get_by_role("cell", name="Modular sectional").wait_for()
+    page.get_by_role("cell", name="Modular", exact=True).wait_for()
     shot("04a-library-category")
-    page.get_by_role("link", name=re.compile("Aviemore 2-Piece Sectional")).click()
-    page.get_by_role("heading", name="Aviemore 2-Piece Sectional with Chaise").wait_for()
-    for heading in ["What you're selling", "Colors and options", "Pieces and configuration", "Dimensions",
-                    "Materials and construction", "Care", "Warranty", "Not listed by Ashley"]:
+    page.get_by_role("link", name=re.compile("Albar Place Sectional")).click()
+    page.get_by_role("heading", name="Albar Place Sectional", exact=True).wait_for()
+    for heading in ["What you're selling", "Specifications", "Options", "Pieces", "Materials and construction",
+                    "Features", "Care and warranty", "Not on the store page"]:
         page.get_by_role("heading", name=heading, exact=True).wait_for()
-    page.get_by_text("Item 24305S1").wait_for()
-    page.get_by_role("rowheader", name="Upholstery frame").wait_for()
+    page.get_by_role("rowheader", name="Item number").wait_for()
+    page.get_by_role("cell", name="FS-95302").wait_for()
     assert page.get_by_role("radio").count() == 0, "the library must not contain quiz questions"
+    assert not re.search(r"\$\s?\d", page.inner_text("main")), "the library must not show prices"
     page.get_by_role("button", name="Show photo 2").click()
     shot("04b-library-product")
-    page.get_by_role("link", name=re.compile("Modmax")).click()
-    page.get_by_role("heading", name=re.compile("Modmax 5-Piece")).wait_for()
+    page.get_by_role("link", name=re.compile("Ambee")).click()
+    page.get_by_role("heading", name="Ambee Sectional", exact=True).wait_for()
     page.goto(f"{BASE}/library/guide")
-    page.get_by_role("heading", name="Reading Ashley item numbers").wait_for()
-    page.get_by_role("heading", name="Ashley Sleep mattresses and foundations").wait_for()
+    page.get_by_role("heading", name="How a product page is organized").wait_for()
+    page.get_by_role("heading", name="Reading item numbers").wait_for()
     shot("04c-library-guide")
-    page.goto(f"{BASE}/library/sofas-sectionals/not-a-product")
+    page.goto(f"{BASE}/library/sectionals/not-a-product")
     page.get_by_role("heading", name="That page isn't in the library").wait_for()
     page.goto(f"{BASE}/admin")
     page.wait_for_url(re.compile(r".*/home$"))  # employees can't open admin pages
@@ -649,7 +650,7 @@ def run(page: Page, tag: str):
     page.goto(f"{BASE}/admin/lessons/l-2")
     page.get_by_text("Administrator preview").wait_for()
     page.goto(f"{BASE}/library")  # administrators can open the library too
-    page.get_by_role("heading", name="Ashley Product Library").wait_for()
+    page.get_by_role("heading", name="Product Library", exact=True).wait_for()
 
     page.goto(f"{BASE}/forgot-password")
     page.wait_for_url(re.compile(r".*/admin$"))  # signed in: skip the public page

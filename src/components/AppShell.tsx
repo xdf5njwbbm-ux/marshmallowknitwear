@@ -13,7 +13,7 @@ const ADMIN_NAV: NavItem[] = [
   { to: "/admin/employees", label: "Employees", short: "Team", icon: Users },
   { to: "/admin/onboarding", label: "Onboarding", short: "Welcome", icon: HeartHandshake },
   { to: "/admin/certifications", label: "Certifications", short: "Certs", icon: Award },
-  { to: "/library", label: "Ashley Library", short: "Library", icon: BookOpen },
+  { to: "/library", label: "Product Library", short: "Library", icon: BookOpen },
   { to: "/admin/invitations", label: "Invitations", short: "Invites", icon: Mail },
   { to: "/admin/activity", label: "Activity", icon: History },
   { to: "/account", label: "Account", icon: UserRound, phone: false },
@@ -21,7 +21,7 @@ const ADMIN_NAV: NavItem[] = [
 
 const EMPLOYEE_NAV: NavItem[] = [
   { to: "/home", label: "My training", icon: GraduationCap },
-  { to: "/library", label: "Ashley Library", short: "Library", icon: BookOpen },
+  { to: "/library", label: "Product Library", short: "Library", icon: BookOpen },
   { to: "/account", label: "Account", icon: UserRound },
 ];
 

@@ -2,40 +2,46 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-// The Ashley Product Library's content files (content/library/ashley). Every product must come from an official
-// ashleyfurniture.com product page, use Ashley's own photos, and point at care and warranty guides that exist.
+// The Product Library's content files (content/library/store). Every product must come from its page on the store's
+// own website (millyhomefurniture.com), use the website's photos, and never quote prices or promotions.
 
-const root = new URL("../content/library/ashley/", import.meta.url);
+const root = new URL("../content/library/store/", import.meta.url);
 const library = JSON.parse(readFileSync(new URL("library.json", root), "utf8"));
 const productFiles = readdirSync(new URL("products/", root)).filter((f) => f.endsWith(".json"));
 const products = productFiles.map((f) => ({ file: f, ...JSON.parse(readFileSync(new URL(`products/${f}`, root), "utf8")) }));
 
-const REQUIRED_CATEGORIES = [
-  "Sofas and sectionals",
-  "Recliners and power reclining furniture",
-  "Bedroom furniture",
-  "Beds and bed frames",
-  "Mattresses",
-  "Dining room furniture",
-  "Living room furniture",
-  "Accent chairs",
-  "Coffee tables and end tables",
-  "Dressers and nightstands",
-  "Accessories and other merchandise",
+const CATEGORIES = [
+  "Sofas and loveseats",
+  "Sectionals",
+  "Recliners, lift chairs and massage chairs",
+  "Accent chairs and ottomans",
+  "Coffee tables and TV stands",
+  "Beds and bedroom sets",
+  "Dressers, chests and nightstands",
+  "Youth, bunk and loft beds",
+  "Dining",
+  "Mattresses and adjustable bases",
+  "Home office",
+  "Outdoor",
 ];
 
-test("the library covers every requested category, each with a guide and products", () => {
+const STORE_PAGE = /^https:\/\/millyhomefurniture\.com\/[a-z0-9-]+\/$/;
+const STORE_PHOTO = /^https:\/\/cdn11\.bigcommerce\.com\/s-9q5n7wn3rf\/images\/stencil\/1280x1280\/products\/\d+\/\d+\/[^/?]+\?c=1$/;
+
+test("the library covers every category, each with a guide and 6 to 8 products", () => {
   assert.deepEqual(
     library.categories.map((c: { name: string }) => c.name),
-    REQUIRED_CATEGORIES,
+    CATEGORIES,
   );
   for (const c of library.categories) {
     assert.ok(existsSync(new URL(`categories/${c.id}.md`, root)), `missing guide for ${c.id}`);
     assert.ok(readFileSync(new URL(`categories/${c.id}.md`, root), "utf8").length > 600, `guide too short: ${c.id}`);
-    assert.ok(c.products.length >= 2, `${c.id} needs products`);
+    assert.ok(c.products.length >= 6 && c.products.length <= 8, `${c.id} should have 6 to 8 products`);
     assert.ok(c.products.includes(c.cover), `${c.id} cover isn't one of its products`);
   }
+  assert.equal(readdirSync(new URL("categories/", root)).length, CATEGORIES.length, "a guide has no category");
   assert.ok(readFileSync(new URL("overview.md", root), "utf8").length > 2000);
+  assert.match(library.source.url, /^https:\/\/millyhomefurniture\.com\/$/);
 });
 
 test("every product file is listed exactly once, in its own category", () => {
@@ -50,31 +56,32 @@ test("every product file is listed exactly once, in its own category", () => {
   }
 });
 
-test("products carry official Ashley information", () => {
+test("products carry the store website's information and photos", () => {
   for (const p of products) {
     const where = p.id;
     for (const field of ["name", "itemNumber", "type", "summary", "teaching", "checked"]) {
       assert.ok(typeof p[field] === "string" && p[field].trim(), `${where}: missing ${field}`);
     }
-    assert.match(p.source, /^https:\/\/www\.ashleyfurniture\.com\/p\//, `${where}: source must be an Ashley product page`);
+    if ("brand" in p) assert.ok(typeof p.brand === "string" && p.brand.trim(), `${where}: empty brand`);
+    assert.match(p.source, STORE_PAGE, `${where}: source must be a store product page`);
     assert.match(p.checked, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(p.images.length >= 2, `${where}: needs photos`);
-    for (const src of [...p.images, p.dimensionImage, ...p.options.map((o: { swatch?: string }) => o.swatch)].filter(Boolean)) {
-      assert.match(src, /^https:\/\/cdn\.ashley\.com\/assets\//, `${where}: photos must come from Ashley`);
+    assert.ok(p.images.length >= 1 && p.images.length <= 8, `${where}: needs 1 to 8 photos`);
+    assert.equal(new Set(p.images).size, p.images.length, `${where}: repeated photo`);
+    for (const src of p.images) assert.match(src, STORE_PHOTO, `${where}: photos must come from the store website`);
+    for (const list of ["options", "materials", "construction", "features", "care", "notOnPage"]) {
+      assert.ok(Array.isArray(p[list]) && p[list].every((x: unknown) => typeof x === "string" && x.trim()), `${where}: bad ${list}`);
     }
-    assert.ok(p.dimensions.length >= 1, `${where}: needs dimensions`);
-    assert.ok(p.options.length >= 1, `${where}: needs at least one option`);
-    for (const o of p.options) assert.ok(o.name && o.itemNumber, `${where}: option needs a name and item number`);
-    assert.ok(p.materials.length >= 1, `${where}: needs materials`);
+    for (const rows of [p.specs, p.dimensions]) {
+      assert.ok(rows.every((r: unknown[]) => r.length === 2 && r.every((x) => typeof x === "string" && x.trim())), `${where}: bad rows`);
+    }
+    for (const piece of p.pieces) assert.ok(piece.name, `${where}: piece needs a name`);
+    assert.ok(p.materials.length + p.features.length >= 1, `${where}: needs materials or features`);
     assert.ok(p.teaching.length >= 300, `${where}: the teaching section is too short`);
-    assert.ok(library.warranty.types[p.warrantyType], `${where}: unknown warranty type ${p.warrantyType}`);
-    for (const t of p.careTypes) assert.ok(library.care[t], `${where}: unknown care guide ${t}`);
-    assert.ok(Array.isArray(p.notOnPage));
   }
   assert.equal(new Set(products.map((p) => p.id)).size, products.length);
 });
 
-test("the library never quotes Ashley store prices or promotions", () => {
+test("the library never quotes prices or promotions", () => {
   const text = [
     JSON.stringify(library),
     ...products.map((p) => JSON.stringify(p)),
@@ -82,5 +89,5 @@ test("the library never quotes Ashley store prices or promotions", () => {
     readFileSync(new URL("overview.md", root), "utf8"),
   ].join("\n");
   assert.doesNotMatch(text, /\$\s?\d/, "found a dollar amount");
-  assert.doesNotMatch(text, /Orange Rewards|Synchrony|price match guarantee/i);
+  assert.doesNotMatch(text, /hot buy|black friday|% off|financing|free delivery|on clearance|clearance (sale|price)/i, "found a promotion");
 });

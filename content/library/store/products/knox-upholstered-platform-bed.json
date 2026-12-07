@@ -1,0 +1,68 @@
+{
+  "id": "knox-upholstered-platform-bed",
+  "category": "beds",
+  "name": "Knox Fabric Upholstered Platform Bed",
+  "itemNumber": "FS-315959",
+  "type": "Upholstered platform bed",
+  "source": "https://millyhomefurniture.com/knox-fabric-upholstered-platform-bed-khaki/",
+  "checked": "2026-12-06",
+  "summary": "A low-profile khaki upholstered platform bed with a tall padded headboard and slat support, so it needs no foundation, in queen or king.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23751/315959Q_02x900__10054.1794419928.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23752/315959Q_01x900__51681.1794419929.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23753/315959Q_03x900__21750.1794419930.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23754/315959Q_04x900__74881.1794419931.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23755/315959Q_05x900__08401.1794419932.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23756/315959Q_06x900__81795.1794419933.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Knox"
+    ],
+    [
+      "Style",
+      "Transitional"
+    ],
+    [
+      "Color",
+      "Khaki"
+    ]
+  ],
+  "options": [
+    "Queen",
+    "King"
+  ],
+  "pieces": [],
+  "dimensions": [
+    [
+      "Queen",
+      "66.25\" W x 89\" D x 52.5\" H"
+    ],
+    [
+      "King",
+      "81.5\" W x 89\" D x 52.5\" H"
+    ]
+  ],
+  "materials": [
+    "Khaki polyester fabric",
+    "Rubberwood and plywood frame with foam",
+    "Light elm-finish legs"
+  ],
+  "construction": [
+    "Slat support system",
+    "Full assembly required"
+  ],
+  "features": [
+    "Tall padded headboard",
+    "Low-profile platform frame",
+    "No foundation needed"
+  ],
+  "care": [],
+  "teaching": "**Platform bed** is the key term. The slats hold the mattress directly, and the page says no foundation is needed. That saves the customer the cost of a box spring and keeps the bed low and modern.\n\n**Queen versus king:** both are 89\" long and 52.5\" high. The king is about 15\" wider (81.5\" vs 66.25\").\n\n**Look:** a soft, transitional style with a tall padded headboard and light elm-finish legs. It's comfortable for sitting up in bed.\n\n**Tell the customer:** full assembly is required.",
+  "notOnPage": [
+    "Brand",
+    "Weight capacity",
+    "Warranty"
+  ]
+}

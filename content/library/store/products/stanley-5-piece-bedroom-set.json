@@ -1,0 +1,69 @@
+{
+  "id": "stanley-5-piece-bedroom-set",
+  "category": "beds",
+  "name": "Stanley 5-Piece Bedroom Set",
+  "itemNumber": "FS-266236",
+  "type": "5-piece bedroom set with tufted headboard",
+  "source": "https://millyhomefurniture.com/stanley-5-piece-bedroom-set/",
+  "checked": "2026-12-06",
+  "summary": "A traditional dark-wood bedroom set with carved details and a tufted leatherette headboard: bed, dresser, curved mirror, nightstand and chest, in queen or king.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/215/476/B1600__24044.1793394601.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Bed sizes",
+      "Queen, King"
+    ]
+  ],
+  "options": [
+    "Queen",
+    "King"
+  ],
+  "pieces": [
+    {
+      "name": "Queen panel headboard",
+      "dimensions": "68.3\" x 10.5\" x 70\"H"
+    },
+    {
+      "name": "Queen footboard",
+      "dimensions": "68.3\" x 8\" x 32\"H"
+    },
+    {
+      "name": "Dresser",
+      "dimensions": "69\" x 21.5\" x 41\"H"
+    },
+    {
+      "name": "Mirror",
+      "dimensions": "51.3\" x 3\" x 49.5\"H"
+    },
+    {
+      "name": "Nightstand",
+      "dimensions": "35\" x 19.5\" x 32.8\"H"
+    },
+    {
+      "name": "Chest",
+      "dimensions": "45\" x 20.5\" x 57.5\"H"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Rich dark wood tones",
+    "Leatherette tufted headboard",
+    "Antiqued hardware"
+  ],
+  "construction": [],
+  "features": [
+    "Bed, dresser, mirror, nightstand and chest",
+    "Intricate carvings and moldings"
+  ],
+  "care": [],
+  "teaching": "**What 5-piece means** in a bedroom set here: bed, dresser, mirror, nightstand and chest. The customer chooses queen or king.\n\n**Style:** traditional and formal, with deep wood tones, carving, a curved mirror and a tufted leatherette headboard. Show it to customers who want a grand, \"estate\" look.\n\n**Measure for the bed.** The queen headboard is 70\" tall and the chest is 57.5\" tall. Check ceiling height, window placement and wall space. Sizes listed are for the queen.\n\n**Leatherette** is faux leather. Call it that.",
+  "notOnPage": [
+    "Brand",
+    "Wood species",
+    "King dimensions",
+    "Mattress (not included)",
+    "Warranty"
+  ]
+}

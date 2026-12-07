@@ -1,0 +1,71 @@
+{
+  "id": "alabaster-outdoor-seating",
+  "category": "outdoor",
+  "name": "Alabaster Outdoor Seating Set",
+  "brand": "Signature Design by Ashley",
+  "itemNumber": "FS-P288",
+  "type": "Outdoor double chaise lounge",
+  "source": "https://millyhomefurniture.com/alabaster-outdoor-seating-set/",
+  "checked": "2026-12-06",
+  "summary": "A sculptural woven wicker double chaise with an adjustable back, hidden wheels and a hand painted aluminum base.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2722/12448/P288-815B-HEAD-ON-SW_BIG__15380.1793929380.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Alabaster"
+    ],
+    [
+      "Style",
+      "Contemporary"
+    ],
+    [
+      "Color",
+      "Beige"
+    ]
+  ],
+  "options": [
+    "Configuration: Double Lounge with Cushion, Chaise Lounge with Cushion, Round End Table"
+  ],
+  "pieces": [
+    {
+      "name": "Double Lounge with Cushion",
+      "itemNumber": "P288-815B"
+    },
+    {
+      "name": "Chaise Lounge with Cushion",
+      "itemNumber": "P288-815"
+    },
+    {
+      "name": "Round End Table",
+      "itemNumber": "P288-706"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "All-weather wicker",
+    "Sturdy aluminum frame",
+    "Hand painted aluminum base",
+    "Solution-dyed Nuvella high-performance fabric"
+  ],
+  "construction": [
+    "Discreet wheels for repositioning"
+  ],
+  "features": [
+    "Adjustable back",
+    "UV-resistant Nuvella fabric",
+    "Low-maintenance cushions"
+  ],
+  "care": [
+    "Clean fabric with mild soap and water and let it air dry",
+    "For stubborn stains, the page gives a solution of 4 oz. bleach to 28 oz. water"
+  ],
+  "teaching": "**Pool and patio lounging.** The double lounge fits two; a single chaise and a round end table are also offered.\n\n- **Adjustable back:** find the right angle for reading or napping.\n- **Wheels:** discreet wheels make it easy to follow the sun or the shade.\n- **Fabric:** Nuvella is solution-dyed, cleanable and UV resistant.\n\nThe store page has one photo and no dimensions. Check the tag before quoting sizes.",
+  "notOnPage": [
+    "Dimensions",
+    "Weight",
+    "Weight limit",
+    "Warranty"
+  ]
+}

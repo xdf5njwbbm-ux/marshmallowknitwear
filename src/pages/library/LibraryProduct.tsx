@@ -2,11 +2,17 @@ import { ArrowLeft, ArrowRight, ClipboardList, GraduationCap } from "lucide-reac
 import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Markdown } from "../../components/Markdown";
-import { Breadcrumbs, BulletList, InfoTable, LibraryImage, LibraryNotFound, SectionTitle } from "../../components/library/LibraryBits";
-import { CareGuide, SourceLink, WarrantyTable, WarrantyTerms } from "../../components/library/WarrantyCare";
+import {
+  Breadcrumbs,
+  BulletList,
+  InfoTable,
+  LibraryImage,
+  LibraryNotFound,
+  SectionTitle,
+  SourceLink,
+} from "../../components/library/LibraryBits";
 import { cx } from "../../components/ui";
-import { ashleyImage, findProduct, formatChecked, overallSize, type LibraryProduct } from "../../library/data";
-
+import { findProduct, formatChecked, overallSize, productWeight, storeImage, type LibraryProduct } from "../../library/data";
 
 function Gallery({ product }: { product: LibraryProduct }) {
   const [active, setActive] = useState(0);
@@ -36,7 +42,7 @@ function Gallery({ product }: { product: LibraryProduct }) {
                 )}
               >
                 <img
-                  src={ashleyImage(src, 160)}
+                  src={storeImage(src, 160)}
                   alt=""
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -52,27 +58,21 @@ function Gallery({ product }: { product: LibraryProduct }) {
   );
 }
 
-function Swatch({ src }: { src?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (!src || failed) return <span className="size-9 shrink-0 rounded-full border border-line bg-char-50" aria-hidden />;
-  return (
-    <img
-      src={ashleyImage(src, 96)}
-      alt=""
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className="size-9 shrink-0 rounded-full border border-line object-cover"
-    />
-  );
-}
-
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="border-t border-line pt-9">
       <SectionTitle id={id}>{title}</SectionTitle>
       {children}
     </section>
+  );
+}
+
+function FromPage({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="rounded-[3px] border border-gold-500/40 bg-gold-50 p-4 sm:p-5">
+      <h3 className="text-[17px] font-semibold text-char-900">{title}</h3>
+      <div className="mt-3">{children}</div>
+    </div>
   );
 }
 
@@ -83,25 +83,27 @@ export default function LibraryProduct() {
   const { category, product, previous, next } = found;
 
   const specRows: [string, string][] = [
-    ...(product.weight ? [["Weight", product.weight] as [string, string]] : []),
-    ...(product.assembly ? [["Assembly", product.assembly] as [string, string]] : []),
+    ["Item number", product.itemNumber],
+    ["Brand", product.brand ?? "Not listed on the store page"],
+    ...product.specs,
   ];
+  const hasBuild = product.materials.length + product.construction.length > 0;
   const contents = [
     ["selling", "What you're selling"],
-    ...(product.options.length ? [["options", "Colors and options"]] : []),
+    ["specs", "Specifications"],
+    ...(product.options.length ? [["options", "Options"]] : []),
     ...(product.pieces.length ? [["pieces", "Pieces"]] : []),
-    ["dimensions", "Dimensions"],
-    ["build", "Materials and construction"],
+    ...(product.dimensions.length ? [["dimensions", "Dimensions"]] : []),
+    ...(hasBuild ? [["build", "Materials and construction"]] : []),
     ...(product.features.length ? [["features", "Features"]] : []),
-    ["care", "Care"],
-    ["warranty", "Warranty"],
+    ["care", "Care and warranty"],
   ];
 
   return (
     <div className="fade-in">
       <Breadcrumbs
         items={[
-          { to: "/library", label: "Ashley Library" },
+          { to: "/library", label: "Product Library" },
           { to: `/library/${category.id}`, label: category.name },
           { label: product.name },
         ]}
@@ -116,9 +118,9 @@ export default function LibraryProduct() {
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[3px] border border-line bg-line">
             {[
               ["Item number", product.itemNumber],
-              ["Overall size", overallSize(product)],
-              ["Options", product.options.length ? `${product.options.length}` : "One"],
-              ["Weight", product.weight ?? "Not listed"],
+              ["Brand", product.brand ?? "Not listed"],
+              ["Overall size", overallSize(product) || "Not listed"],
+              ["Weight", productWeight(product) || "Not listed"],
             ].map(([label, value]) => (
               <div key={label} className="bg-white p-3.5">
                 <dt className="eyebrow text-muted">{label}</dt>
@@ -154,114 +156,93 @@ export default function LibraryProduct() {
           </div>
         </section>
 
+        <Section id="specs" title="Specifications">
+          <InfoTable rows={specRows.map(([label, value]) => [label, value])} />
+        </Section>
+
         {product.options.length > 0 && (
-          <Section id="options" title="Colors and options">
-            <ul className="divide-y divide-line rounded-[3px] border border-line bg-white">
-              {product.options.map((o) => (
-                <li key={o.itemNumber + o.name} className="flex items-center gap-3.5 px-4 py-3">
-                  <Swatch src={o.swatch} />
-                  <div className="min-w-0">
-                    <p className="font-semibold text-char-900">{o.name}</p>
-                    <p className="text-sm text-muted">Item {o.itemNumber}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <Section id="options" title="Options">
+            <p className="mb-4 text-[15px] leading-relaxed text-char-700">The choices the store page offers for this product.</p>
+            <BulletList items={product.options} />
           </Section>
         )}
 
         {product.pieces.length > 0 && (
-          <Section id="pieces" title="Pieces and configuration">
+          <Section id="pieces" title="Pieces">
             <InfoTable
               head={["Piece", "Size"]}
               rows={product.pieces.map((p) => [
                 <>
-                  {p.quantity && p.quantity > 1 ? `${p.quantity} × ` : ""}
                   {p.name}
                   {p.itemNumber && <span className="block text-sm text-muted">Item {p.itemNumber}</span>}
                 </>,
-                p.dimensions ?? "See dimensions",
+                p.dimensions ?? "Not listed",
               ])}
             />
           </Section>
         )}
 
-        <Section id="dimensions" title="Dimensions">
-          <InfoTable rows={[...product.dimensions, ...specRows].map(([label, value]) => [label, value])} />
-          {product.dimensionImage && (
-            <figure className="mt-5">
-              <LibraryImage
-                src={product.dimensionImage}
-                alt={`Dimension drawing for the ${product.name}`}
-                size={1000}
-                className="w-full rounded-[3px] border border-line p-3"
-              />
-              <figcaption className="mt-2 text-sm text-muted">Ashley's dimension drawing</figcaption>
-            </figure>
-          )}
-        </Section>
+        {product.dimensions.length > 0 && (
+          <Section id="dimensions" title="Dimensions">
+            <InfoTable rows={product.dimensions.map(([label, value]) => [label, value])} />
+          </Section>
+        )}
 
-        <Section id="build" title="Materials and construction">
-          <div className="grid gap-7">
-            {[
-              ["Materials and upholstery", product.materials],
-              ["Frame and construction", product.construction],
-              [category.id === "mattresses" ? "Layers and comfort" : "Cushions and comfort", product.comfort],
-            ]
-              .filter(([, items]) => (items as string[]).length > 0)
-              .map(([title, items]) => (
-                <div key={title as string}>
-                  <h3 className="mb-3 text-[17px] font-semibold text-char-900">{title as string}</h3>
-                  <BulletList items={items as string[]} />
-                </div>
-              ))}
-          </div>
-        </Section>
+        {hasBuild && (
+          <Section id="build" title="Materials and construction">
+            <div className="grid gap-7">
+              {[
+                ["Materials", product.materials],
+                ["Construction", product.construction],
+              ]
+                .filter(([, items]) => (items as string[]).length > 0)
+                .map(([title, items]) => (
+                  <div key={title as string}>
+                    <h3 className="mb-3 text-[17px] font-semibold text-char-900">{title as string}</h3>
+                    <BulletList items={items as string[]} />
+                  </div>
+                ))}
+            </div>
+          </Section>
+        )}
 
         {product.features.length > 0 && (
-          <Section id="features" title="Features and technology">
+          <Section id="features" title="Features">
             <BulletList items={product.features} />
           </Section>
         )}
 
-        <Section id="care" title="Care">
+        <Section id="care" title="Care and warranty">
           <div className="space-y-4">
-            {product.careNotes.length > 0 && (
-              <div className="rounded-[3px] border border-gold-500/40 bg-gold-50 p-4 sm:p-5">
-                <h3 className="text-[17px] font-semibold text-char-900">From this product's page</h3>
-                <div className="mt-3">
-                  <BulletList items={product.careNotes} />
-                </div>
-              </div>
+            {product.care.length > 0 ? (
+              <FromPage title="Care, from the store page">
+                <BulletList items={product.care} />
+              </FromPage>
+            ) : (
+              <p className="leading-relaxed text-char-700">The store page doesn't give care instructions. Check the product's tag.</p>
             )}
-            {product.careTypes.map((t) => (
-              <CareGuide key={t} id={t} />
-            ))}
-            {product.careTypes.length === 0 && product.careNotes.length === 0 && (
-              <p className="leading-relaxed text-char-700">Ashley doesn't list care instructions for this product. Check its tag.</p>
-            )}
-          </div>
-        </Section>
-
-        <Section id="warranty" title="Warranty">
-          <div className="space-y-7">
-            {product.warrantyNote && (
-              <p className="rounded-[3px] border border-gold-500/40 bg-gold-50 p-4 leading-relaxed text-char-900">
-                <span className="font-semibold">From this product's page:</span> {product.warrantyNote}
+            {product.warranty ? (
+              <FromPage title="Warranty, from the store page">
+                <p className="leading-relaxed text-char-900">{product.warranty}</p>
+              </FromPage>
+            ) : (
+              <p className="leading-relaxed text-char-700">
+                The store page doesn't list a warranty. Check the tag or ask your manager before you quote one.
               </p>
             )}
-            <WarrantyTable type={product.warrantyType} />
-            <WarrantyTerms />
+            <p className="text-sm leading-relaxed text-muted">
+              Protection plans the store sells are separate from any manufacturer's warranty.
+            </p>
           </div>
         </Section>
 
         {product.notOnPage.length > 0 && (
           <section aria-labelledby="not-listed" className="rounded-[3px] border border-line bg-char-50 p-5 sm:p-6">
             <h2 id="not-listed" className="flex items-center gap-2.5 text-lg font-semibold text-char-900">
-              <ClipboardList className="size-5 text-gold-700" aria-hidden /> Not listed by Ashley
+              <ClipboardList className="size-5 text-gold-700" aria-hidden /> Not on the store page
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-char-700">
-              Ashley's page doesn't give these details. Check the product's tag or ask your manager. Don't guess.
+              The website doesn't give these details. Check the product's tag or ask your manager. Don't guess.
             </p>
             <div className="mt-4">
               <BulletList items={product.notOnPage} />
@@ -271,10 +252,10 @@ export default function LibraryProduct() {
 
         <footer className="space-y-2 border-t border-line pt-6 text-sm leading-relaxed text-muted">
           <p>
-            Source: Ashley's official product page, checked {formatChecked(product.checked)}. Photos and specifications
-            belong to Ashley Furniture Industries.
+            Source: this product's page on the store website, checked {formatChecked(product.checked)}. Prices aren't
+            included; check the tag or the point-of-sale system.
           </p>
-          <SourceLink href={product.source}>View on ashleyfurniture.com</SourceLink>
+          <SourceLink href={product.source}>View on millyhomefurniture.com</SourceLink>
         </footer>
 
         <nav aria-label="More in this category" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">

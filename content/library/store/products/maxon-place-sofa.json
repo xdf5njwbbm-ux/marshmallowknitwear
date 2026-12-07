@@ -1,0 +1,73 @@
+{
+  "id": "maxon-place-sofa",
+  "category": "sofas-loveseats",
+  "name": "Maxon Place Sofa",
+  "brand": "Benchcraft",
+  "itemNumber": "FS-33003",
+  "type": "Sofa that is also sold as a sectional with chaise",
+  "source": "https://millyhomefurniture.com/maxon-place-sofa/",
+  "checked": "2026-12-06",
+  "summary": "A navy Benchcraft sofa with tufted cushions and a wrap-around faux wood base, sold alone or as a 3-piece sectional with chaise.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2340/10765/33003-38-ANGLE-SW-P1-KO__73844.1793924701.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2340/10764/33003-38-HEAD-ON-SW-P1-KO__70479.1793924700.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2340/10766/33003-38-SIDE-SW-P1-KO__79181.1793924701.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2340/10767/33003-38-BACK-SW-P1-KO__01254.1793924701.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Maxon Place"
+    ],
+    [
+      "Style",
+      "Contemporary"
+    ],
+    [
+      "Color",
+      "Navy"
+    ]
+  ],
+  "options": [
+    "Sofa",
+    "3-Piece Sectional with Chaise: left-arm facing corner chaise, armless loveseat, sofa",
+    "3-Piece Sectional with Chaise: left- and right-arm facing corner chaises, armless loveseat"
+  ],
+  "pieces": [
+    {
+      "name": "Sofa",
+      "itemNumber": "3300338"
+    },
+    {
+      "name": "3-piece sectional with chaise",
+      "itemNumber": "33003S1"
+    },
+    {
+      "name": "3-piece sectional with two corner chaises",
+      "itemNumber": "33003S3"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Polyester upholstery",
+    "Exposed rail and feet with a faux wood finish"
+  ],
+  "construction": [
+    "Reinforced frame",
+    "Platform foundation",
+    "Foam cushions wrapped in poly fiber",
+    "Loose seat cushions, attached back cushions",
+    "Accent pillows included"
+  ],
+  "features": [
+    "Tufted cushions",
+    "Matching oversized accent ottoman and oversized swivel accent chair available"
+  ],
+  "care": [],
+  "teaching": "**One collection, several layouts.** Maxon Place is sold as a sofa, and the same collection comes as two 3-piece sectionals with a chaise. If a customer loves the look but needs more seating, show them the sectional options on the same page.\n\n**Look:** tufted cushions and an exposed rail and feet in a faux wood finish that wraps the base, in a deep navy.\n\n**Completing the room:** the collection includes an oversized accent ottoman and an oversized swivel accent chair, in Navy and in Stone. A swivel chair is easy to suggest for a room that faces both a TV and a conversation area.\n\n**Item numbers:** sofa 3300338; sectionals 33003S1 and 33003S3.",
+  "notOnPage": [
+    "Dimensions",
+    "Fabric cleaning code",
+    "Warranty"
+  ]
+}

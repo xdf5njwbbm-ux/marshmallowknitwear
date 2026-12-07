@@ -1,0 +1,71 @@
+{
+  "id": "adlai-sofa-loveseat",
+  "category": "sofas-loveseats",
+  "name": "Adlai Sofa & Loveseat",
+  "brand": "Signature Design by Ashley",
+  "itemNumber": "FS-30103",
+  "type": "Stationary sofa and loveseat, sold as a set or separately",
+  "source": "https://millyhomefurniture.com/adlai-sofa-loveseat/",
+  "checked": "2026-12-06",
+  "summary": "A tailored contemporary sofa and loveseat in Shadow, a soft suede-look polyester, with loose seat cushions, attached backs and a platform foundation.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10736/30103-38-ANGLE-SW-P1-KO__22147.1793924666.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/12698/1711_source_1793982213__35172.1793982547.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10737/30103-38__33479.1793924667.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10738/30103-38-HEAD-ON-SW-P1-KO__64660.1793924667.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10739/30103-38-SIDE-SW-P1-KO__13127.1793924667.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2331/10740/30103-38-BACK-SW-P1-KO__88807.1793924668.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Series",
+      "Adlai"
+    ],
+    [
+      "Style",
+      "Contemporary"
+    ],
+    [
+      "Color",
+      "Shadow"
+    ]
+  ],
+  "options": [
+    "Sofa & Loveseat",
+    "Sofa",
+    "Loveseat"
+  ],
+  "pieces": [
+    {
+      "name": "Sofa",
+      "itemNumber": "3010338"
+    },
+    {
+      "name": "Loveseat",
+      "itemNumber": "3010335"
+    }
+  ],
+  "dimensions": [],
+  "materials": [
+    "Polyester upholstery with a suede-velvet look",
+    "Exposed feet with a faux wood finish"
+  ],
+  "construction": [
+    "Reinforced frame",
+    "Platform foundation instead of sinuous springs",
+    "Foam cushions wrapped in poly fiber",
+    "Attached back cushions, loose seat cushions",
+    "Accent pillows included"
+  ],
+  "features": [
+    "Can add a matching chair or ottoman"
+  ],
+  "care": [],
+  "teaching": "**Start with the foundation.** Adlai sits on a platform foundation, not sinuous springs. The store page says it resists sagging three times better than a spring system in Ashley's 20,000-cycle test and stays smooth and wrinkle-free. That's a clear, factual point for a customer worried about a sofa going flat.\n\n**Cushions:** the seat cushions are loose, so they can be flipped and fluffed; the backs are attached, so the look stays tidy.\n\n**Fabric:** Shadow is a polyester with the look of suede velvet. Let the customer touch it, and point out the accent pillows that come with it.\n\n**Selling the set:** on the store site the customer picks Sofa & Loveseat, Sofa or Loveseat, and can add a matching chair or ottoman. The sofa is item 3010338 and the loveseat is 3010335.",
+  "notOnPage": [
+    "Dimensions",
+    "Seat height and depth",
+    "Fabric cleaning code",
+    "Warranty"
+  ]
+}

@@ -86,6 +86,19 @@ npm test   # checks the content and that the newest content migration is up to d
 
 Add new questions at the end of a list and don't reorder them. Questions are keyed by position, and removed items are retired, not deleted, so past attempts keep their history.
 
+## Product Library
+
+The Product Library (`/library`) teaches the products on the store's own website, millyhomefurniture.com: 12 categories with 6 to 8 products each, using the site's photos (served from its image CDN, `cdn11.bigcommerce.com`), item numbers, specifications and descriptions. It's reading only, with no quizzes, and never shows prices or promotions because they change.
+
+Content lives in `content/library/store/`:
+
+- `library.json`: the categories, their order, cover product and product list
+- `products/<id>.json`: one file per product, with `source` pointing at its page on the store website and a `notOnPage` list of details the page doesn't give
+- `categories/<id>.md`: the "What to know" guide for each category
+- `overview.md`: the "How to use the Product Library" page
+
+`npm test` checks that every product comes from a store page, uses the store's photos and contains no dollar amounts or promotions. Only add facts the product's page states; anything else goes in `notOnPage`.
+
 ## Setup
 
 ### 1. Supabase project
@@ -176,8 +189,10 @@ src/
   pages/auth/        sign in, forgot/reset password, accept invitation
   pages/employee/    My Sales Certifications, category, lesson, exam
   pages/admin/       overview, employees, certifications, attempt review, invitations, activity
+  pages/library/     Product Library: home, guide, category, product
 content/
   certifications/    lesson and question content, one file per category
+  library/store/     Product Library content from the store website
 supabase/
   migrations/        schema, row-level security, certification engine, generated content
   functions/         Edge Functions (+ _shared helpers used by the tests)

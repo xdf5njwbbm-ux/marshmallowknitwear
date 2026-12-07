@@ -28,7 +28,7 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/** The Ashley Library is open to administrators and to employees who've finished their welcome pages. */
+/** The Product Library is open to administrators and to employees who've finished their welcome pages. */
 export function LibraryGate({ children }: { children: ReactNode }) {
   const profile = useProfile();
   return profile.role === "employee" ? <OnboardingGate>{children}</OnboardingGate> : <>{children}</>;

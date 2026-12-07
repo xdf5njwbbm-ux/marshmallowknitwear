@@ -126,10 +126,10 @@ export default function EmployeeHome() {
           </span>
           <span className="flex-1">
             <span className="block font-display text-[23px] leading-snug text-char-900 group-hover:text-teal-800">
-              Ashley Product Library
+              Product Library
             </span>
             <span className="mt-1 block text-sm leading-relaxed text-char-700">
-              Photos, item numbers, dimensions, materials, construction, care and warranty for the Ashley furniture we sell.
+              The furniture on our website, by category: photos, item numbers, specifications, materials and what to show each guest.
             </span>
           </span>
           <span className="caps-link">

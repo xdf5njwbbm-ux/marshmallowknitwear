@@ -1,0 +1,52 @@
+{
+  "id": "dreamcloud-classic-hybrid-mattress",
+  "category": "mattresses",
+  "name": "DreamCloud Classic Hybrid Mattress",
+  "brand": "DreamCloud",
+  "itemNumber": "M135",
+  "type": "Medium hybrid mattress",
+  "source": "https://millyhomefurniture.com/dreamcloud-classic-hybrid-mattress/",
+  "checked": "2026-12-06",
+  "summary": "A medium hybrid with a cooling quilted cover, therapeutic memory foam, responsive foam and individually wrapped coils with edge support.",
+  "images": [
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9691/M13531-ANGLE-SW-P1-KO__70169.1793918017.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9692/M13531-ANGLE__24178.1793918017.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9693/M13531-HEAD-ON-SW-P1-KO__41497.1793918017.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9694/M13531-SIDE-SW-P1-KO__66785.1793918018.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9695/M13531-ANGLE-EXPLODED-SW-P1-KO__62631.1793918018.jpg?c=1",
+    "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/2132/9696/M13531-ALT__51415.1793918018.jpg?c=1"
+  ],
+  "specs": [
+    [
+      "Comfort level",
+      "Medium"
+    ]
+  ],
+  "options": [
+    "Size: Twin, Twin XL, Full, Queen, King, Cal King"
+  ],
+  "pieces": [],
+  "dimensions": [],
+  "materials": [
+    "Cooling CloudQuilt poly-blend quilted cover",
+    "Therapeutic memory foam",
+    "Responsive foam layer",
+    "Individually wrapped coils"
+  ],
+  "construction": [
+    "Edge support",
+    "Layer stabilization system for reinforced structure",
+    "Protective bottom cover"
+  ],
+  "features": [
+    "Medium comfort",
+    "Plush quilted top with cooling fibers"
+  ],
+  "care": [],
+  "teaching": "**A medium feel for most sleepers.** Memory foam contours, responsive foam pushes back, and wrapped coils support.\n\n- **Cooling:** the CloudQuilt cover has cooling fibers.\n- **Durability:** a layer stabilization system keeps layers from shifting, and a protective bottom cover adds life.\n- **Edge support:** the coils have edge support.\n\nShow the exploded-layer photo on the store page to explain how it is built.",
+  "notOnPage": [
+    "Height",
+    "Warranty",
+    "Sleep trial terms"
+  ]
+}

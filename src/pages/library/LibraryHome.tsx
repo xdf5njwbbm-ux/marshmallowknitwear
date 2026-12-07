@@ -1,7 +1,7 @@
-import { ArrowRight, BookOpenText, ShieldCheck, Tag } from "lucide-react";
+import { ArrowRight, BookOpenText, Hash, Tags } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LibraryImage } from "../../components/library/LibraryBits";
-import { categories, checkedOn, formatChecked, productCount } from "../../library/data";
+import { brandCount, categories, checkedOn, formatChecked, productCount } from "../../library/data";
 
 export default function LibraryHome() {
   return (
@@ -9,12 +9,12 @@ export default function LibraryHome() {
       <section className="rounded-[3px] bg-sand-100 px-6 py-8 sm:px-10 sm:py-10">
         <p className="eyebrow text-gold-700">Product knowledge</p>
         <h1 className="title-rule mt-2 font-display text-[36px] leading-tight text-char-900 sm:text-[44px]">
-          Ashley Product Library
+          Product Library
         </h1>
         <p className="mt-5 max-w-2xl leading-relaxed text-char-700">
-          The Ashley furniture we sell, explained piece by piece: official photos, item numbers, dimensions, colors,
-          materials, construction, features, care and warranty. Read it before you sell it, and come back whenever a
-          customer asks something you're not sure about.
+          The furniture on our own website, explained piece by piece: the same photos, item numbers, specifications and
+          descriptions customers see online, with notes on what to show and what to ask. Read it before you sell it, and
+          come back whenever a guest asks something you're not sure about.
         </p>
         <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4 border-t border-sand-300 pt-5">
           <div>
@@ -26,7 +26,11 @@ export default function LibraryHome() {
             <dd className="mt-1 font-display text-[34px] leading-none text-teal-700">{productCount}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-sand-700">Checked against Ashley</dt>
+            <dt className="eyebrow text-sand-700">Brands</dt>
+            <dd className="mt-1 font-display text-[34px] leading-none text-teal-700">{brandCount}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow text-sand-700">Checked against the website</dt>
             <dd className="mt-2.5 text-[15px] font-semibold text-char-900">{formatChecked(checkedOn)}</dd>
           </div>
         </dl>
@@ -42,21 +46,21 @@ export default function LibraryHome() {
         >
           <div>
             <h3 className="font-display text-[23px] leading-snug text-char-900 group-hover:text-teal-800">
-              How to read Ashley products
+              How to use the Product Library
             </h3>
             <p className="mt-2 leading-relaxed text-char-700">
-              Ashley's lines, how item numbers work, what the materials line on a tag really means, Ashley's warranty
-              and care guides, and how Ashley stores differ from ours.
+              How each product page is organized, the brands we carry, how to read item numbers, and what to do when the
+              website doesn't give a detail.
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-char-700">
               <li className="flex items-center gap-1.5">
-                <Tag className="size-4 text-teal-700" aria-hidden /> Item numbers
+                <BookOpenText className="size-4 text-teal-700" aria-hidden /> Reading a product page
               </li>
               <li className="flex items-center gap-1.5">
-                <BookOpenText className="size-4 text-teal-700" aria-hidden /> Reading tags
+                <Tags className="size-4 text-teal-700" aria-hidden /> Brands
               </li>
               <li className="flex items-center gap-1.5">
-                <ShieldCheck className="size-4 text-teal-700" aria-hidden /> Warranty and care
+                <Hash className="size-4 text-teal-700" aria-hidden /> Item numbers
               </li>
             </ul>
           </div>
@@ -102,9 +106,9 @@ export default function LibraryHome() {
       </section>
 
       <p className="border-t border-line pt-5 text-sm leading-relaxed text-muted">
-        Product photos and specifications come from Ashley Furniture Industries' official product pages on
-        ashleyfurniture.com. Each product page links to its source. Ashley's prices, promotions and policies aren't
-        Furniture Source's.
+        Product photos and specifications come from the store's website, millyhomefurniture.com, and each product page links
+        back to its source. Prices and promotions aren't included because they change: check the floor tag or the
+        point-of-sale system.
       </p>
     </div>
   );
