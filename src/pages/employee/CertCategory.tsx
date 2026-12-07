@@ -12,6 +12,7 @@ import {
 } from "../../lib/certs";
 import { formatDate, formatDateTime } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
+import { QuestionPrompt } from "../../visuals/Visuals";
 
 /** The button for a check or exam, based on its state. */
 export function AssessmentAction({ categoryId, item }: { categoryId: string; item: CertCheck | CertAssessmentItem }) {
@@ -210,7 +211,7 @@ export default function CertCategory() {
             {data.failed_questions!.map((q, i) => (
               <li key={`${q.attempt_id}-${i}`} className="space-y-1.5 px-5 py-4">
                 <p className="text-xs font-semibold tracking-wider text-muted uppercase">{q.assessment_title}</p>
-                <p className="font-semibold text-char-900">{q.prompt}</p>
+                <QuestionPrompt prompt={q.prompt} className="font-semibold text-char-900" />
                 <p className="text-sm text-red-700">Your answer: {q.your_answer ?? "—"}</p>
                 <p className="text-sm leading-relaxed text-ink">{q.explanation}</p>
               </li>

@@ -1,0 +1,194 @@
+{
+  "bed-platform": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5206/23751/315959Q_02x900__10054.1794419928.jpg?c=1",
+    "name": "Knox Fabric Upholstered Platform Bed",
+    "brand": null,
+    "item": "FS-315959",
+    "store": "https://millyhomefurniture.com/knox-fabric-upholstered-platform-bed-khaki/",
+    "library": "/library/beds/knox-upholstered-platform-bed"
+  },
+  "bed-panel": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7419/36122/126-br-qpb_large__33430.1796490273.jpg?c=1",
+    "name": "Wesley Hall Queen Panel Bed",
+    "brand": "Liberty Furniture",
+    "item": "126-BR-QPB",
+    "store": "https://millyhomefurniture.com/wesley-hall-queen-panel-bed/",
+    "library": null
+  },
+  "bed-panel-set": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6788/32946/520-br-qpbdm_large__53011.1796490126.jpg?c=1",
+    "name": "Abbey Park Queen Panel Bed, Dresser & Mirror",
+    "brand": "Liberty Furniture",
+    "item": "520-BR-QPBDM",
+    "store": "https://millyhomefurniture.com/abbey-park-queen-panel-bed-dresser-mirror/",
+    "library": "/library/beds/abbey-park-queen-bed-dresser-mirror"
+  },
+  "bed-sleigh": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6836/33103/615-br-qsl_large__06345.1796490138.jpg?c=1",
+    "name": "Americana Farmhouse Queen Sleigh Bed",
+    "brand": "Liberty Furniture",
+    "item": "615-BR-QSL",
+    "store": "https://millyhomefurniture.com/americana-farmhouse-queen-sleigh-bed/",
+    "library": "/library/beds/americana-farmhouse-queen-sleigh-bed"
+  },
+  "bed-poster": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7132/34666/244-br-qps_large__40963.1796490203.jpg?c=1",
+    "name": "Magnolia Manor Queen Poster Bed",
+    "brand": "Liberty Furniture",
+    "item": "244-BR-QPS",
+    "store": "https://millyhomefurniture.com/magnolia-manor-queen-poster-bed/",
+    "library": "/library/beds/magnolia-manor-queen-poster-bed"
+  },
+  "bed-storage": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/4940/22625/B2640-57-54S-95-ANGLE-SW-P1-KO__27161.1794345588.jpg?c=1",
+    "name": "Altyra Queen Upholstered Storage Bed",
+    "brand": "Signature Design by Ashley",
+    "item": "B2640B17",
+    "store": "https://millyhomefurniture.com/altyra-queen-upholstered-storage-bed/",
+    "library": "/library/beds/altyra-queen-storage-bed"
+  },
+  "bed-metal": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7413/36095/179-br13hfr-aw_large__95911.1796490271.jpg?c=1",
+    "name": "Vintage Series Queen Metal Bed",
+    "brand": "Liberty Furniture",
+    "item": "179-BR13HFR-AW",
+    "store": "https://millyhomefurniture.com/vintage-series-queen-metal-bed-antique-white/",
+    "library": null
+  },
+  "base-adjustable": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/1981/8817/MotoSleep-XSF350M__50177.1793570299.webp?c=1",
+    "name": "MotoSleep XSF350MSA Adjustable Base with Audio",
+    "brand": "MotoSleep",
+    "item": "MS-XSF350MSA",
+    "store": "https://millyhomefurniture.com/motosleep-xsf350msa-adjustable-base-with-audio/",
+    "library": "/library/mattresses/motosleep-xsf350msa-adjustable-base"
+  },
+  "set-stanley": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/215/476/B1600__24044.1793394601.jpg?c=1",
+    "name": "Stanley 5-Piece Bedroom Set",
+    "brand": null,
+    "item": "FS-266236",
+    "store": "https://millyhomefurniture.com/stanley-5-piece-bedroom-set/",
+    "library": "/library/beds/stanley-5-piece-bedroom-set"
+  },
+  "set-akerson": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/277/538/B4620__17957.1793394804.jpg?c=1",
+    "name": "Akerson 5-Piece Bedroom Set (Grey)",
+    "brand": null,
+    "item": "FS-282345",
+    "store": "https://millyhomefurniture.com/akerson-5-piece-bedroom-set-grey/",
+    "library": "/library/beds/akerson-5-piece-bedroom-set"
+  },
+  "nightstand-charging": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7092/34440/520-br61_large__75344.1796490194.jpg?c=1",
+    "name": "Abbey Park 2 Drawer Night Stand with Charging Station",
+    "brand": "Liberty Furniture",
+    "item": "520-BR61",
+    "store": "https://millyhomefurniture.com/abbey-park-2-drawer-night-stand-with-charging-station/",
+    "library": "/library/bedroom-storage/abbey-park-charging-night-stand"
+  },
+  "nightstand-two-drawer": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/4800/21832/NMI_B874-31-36-46-58-56-97-92-AI-Q426_BIG__47875.1794345452.jpg?c=1",
+    "name": "Abbywood Two Drawer Night Stand",
+    "brand": "Benchcraft",
+    "item": "B874-92",
+    "store": "https://millyhomefurniture.com/abbywood-two-drawer-night-stand/",
+    "library": "/library/bedroom-storage/abbywood-two-drawer-night-stand"
+  },
+  "dresser": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7440/36287/104-br31_large__33131.1796490307.jpg?c=1",
+    "name": "Twin Lakes 6 Drawer Dresser",
+    "brand": "Liberty Furniture",
+    "item": "104-BR31",
+    "store": "https://millyhomefurniture.com/twin-lakes-6-drawer-dresser-chestnut/",
+    "library": null
+  },
+  "dresser-mirror": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7436/36249/104-br-dm_large__37211.1796490289.jpg?c=1",
+    "name": "Twin Lakes Dresser & Mirror",
+    "brand": "Liberty Furniture",
+    "item": "104-BR-DM",
+    "store": "https://millyhomefurniture.com/twin-lakes-dresser-mirror-chestnut/",
+    "library": null
+  },
+  "dresser-abbey": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6758/32859/520-br31_large__19879.1796490116.jpg?c=1",
+    "name": "Abbey Park 7 Drawer Dresser",
+    "brand": "Liberty Furniture",
+    "item": "520-BR31",
+    "store": "https://millyhomefurniture.com/abbey-park-7-drawer-dresser/",
+    "library": "/library/bedroom-storage/abbey-park-7-drawer-dresser"
+  },
+  "chest": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7438/36267/104-br41_large__03252.1796490295.jpg?c=1",
+    "name": "Twin Lakes 5 Drawer Chest",
+    "brand": "Liberty Furniture",
+    "item": "104-BR41",
+    "store": "https://millyhomefurniture.com/twin-lakes-5-drawer-chest-chestnut/",
+    "library": null
+  },
+  "chest-door": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7063/34306/520-br42_large__84410.1796490189.jpg?c=1",
+    "name": "Abbey Park Mirrored Door Chest",
+    "brand": "Liberty Furniture",
+    "item": "520-BR42",
+    "store": "https://millyhomefurniture.com/abbey-park-mirrored-door-chest/",
+    "library": "/library/bedroom-storage/abbey-park-mirrored-door-chest"
+  },
+  "chesser": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/6878/33238/417-br32_large__82426.1796490146.jpg?c=1",
+    "name": "Allyson Park 11 Drawer Chesser",
+    "brand": "Liberty Furniture",
+    "item": "417-BR32",
+    "store": "https://millyhomefurniture.com/allyson-park-11-drawer-chesser/",
+    "library": "/library/bedroom-storage/allyson-park-11-drawer-chesser"
+  },
+  "chest-lingerie": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7430/36203/607-br43_large__86512.1796490282.jpg?c=1",
+    "name": "Summer House Lingerie Chest",
+    "brand": "Liberty Furniture",
+    "item": "607-BR43",
+    "store": "https://millyhomefurniture.com/summer-house-lingerie-chest/",
+    "library": null
+  },
+  "armoire": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7147/34745/244-br-arm_large__89014.1796490206.jpg?c=1",
+    "name": "Magnolia Manor Armoire",
+    "brand": "Liberty Furniture",
+    "item": "244-BR-ARM",
+    "store": "https://millyhomefurniture.com/magnolia-manor-armoire/",
+    "library": "/library/bedroom-storage/magnolia-manor-armoire"
+  },
+  "wardrobe": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/5195/23655/950448LTE_03x900__25201.1794418401.jpg?c=1",
+    "name": "Cerda 3-Door Wardrobe Cabinet (Latte)",
+    "brand": null,
+    "item": "FS-950448LTE",
+    "store": "https://millyhomefurniture.com/cerda-3-door-wardrobe-cabinet-latte/",
+    "library": "/library/bedroom-storage/cerda-3-door-wardrobe"
+  },
+  "vanity": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7302/35631/244-br35_large__82995.1796490242.jpg?c=1",
+    "name": "Magnolia Manor Vanity Desk",
+    "brand": "Liberty Furniture",
+    "item": "244-BR35",
+    "store": "https://millyhomefurniture.com/magnolia-manor-vanity-desk/",
+    "library": null
+  },
+  "mirror-vanity": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/7345/35818/244-br55_large__43358.1796490251.jpg?c=1",
+    "name": "Magnolia Manor Vanity Mirror",
+    "brand": "Liberty Furniture",
+    "item": "244-BR55",
+    "store": "https://millyhomefurniture.com/magnolia-manor-vanity-mirror/",
+    "library": null
+  },
+  "bench": {
+    "src": "https://cdn11.bigcommerce.com/s-9q5n7wn3rf/images/stencil/1280x1280/products/8258/40440/607-c9001b_large__20447.1796490959.jpg?c=1",
+    "name": "Summer House Bench",
+    "brand": "Liberty Furniture",
+    "item": "607-C9001B",
+    "store": "https://millyhomefurniture.com/summer-house-bench-ready-to-assemble/",
+    "library": null
+  }
+}

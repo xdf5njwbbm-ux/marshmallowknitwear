@@ -1,9 +1,14 @@
 import { Lightbulb } from "lucide-react";
 import type { ReactNode } from "react";
+import { Figures, type FigureItem } from "../visuals/Visuals";
 
 // A small, safe renderer for lesson text. It builds React elements directly (no HTML strings), so lesson
 // content can never inject markup. Supports: ## and ### headings, paragraphs, "- " and "1. " lists,
-// "| a | b |" tables, "> " tip callouts, and **bold** / *italic* inline.
+// "| a | b |" tables, "> " tip callouts, **bold** / *italic* inline, and training pictures:
+// "![Label | caption](photo:key)" or "![Label](diagram:name)" on their own lines (lines next to each other
+// are shown together, two side by side for comparing).
+
+const FIGURE = /^!\[([^\]]+)\]\(((?:photo|diagram):[a-z0-9-]+)\)$/;
 
 function inline(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/g).filter(Boolean);
@@ -34,6 +39,17 @@ export function Markdown({ source }: { source: string }) {
 
     if (!trimmed) {
       i += 1;
+      continue;
+    }
+    if (FIGURE.test(trimmed)) {
+      const items: FigureItem[] = [];
+      while (i < lines.length && FIGURE.test(lines[i].trim())) {
+        const [, text, ref] = FIGURE.exec(lines[i].trim()) ?? [];
+        const [label, ...caption] = text.split("|");
+        items.push({ ref, label: label.trim(), caption: caption.join("|").trim() || undefined });
+        i += 1;
+      }
+      blocks.push(<Figures key={key} items={items} />);
       continue;
     }
     if (trimmed.startsWith("### ")) {
@@ -129,7 +145,7 @@ export function Markdown({ source }: { source: string }) {
       continue;
     }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^(##|>|\||- |\d+\. )/.test(lines[i].trim())) {
+    while (i < lines.length && lines[i].trim() && !/^(##|>|\||- |\d+\. |!\[)/.test(lines[i].trim())) {
       para.push(lines[i].trim());
       i += 1;
     }

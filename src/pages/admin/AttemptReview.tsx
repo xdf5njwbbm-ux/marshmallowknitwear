@@ -4,6 +4,7 @@ import { Alert, Badge, Card, Spinner, cx } from "../../components/ui";
 import { fetchAdminAttempt, KIND_LABEL } from "../../lib/certs";
 import { formatDateTime } from "../../lib/format";
 import { useLoad } from "../../lib/useLoad";
+import { QuestionPrompt } from "../../visuals/Visuals";
 
 export default function AttemptReview() {
   const { id = "" } = useParams();
@@ -65,7 +66,7 @@ export default function AttemptReview() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-muted">Question {i + 1}</p>
-                  <p className="font-semibold text-char-900">{q.prompt}</p>
+                  <QuestionPrompt prompt={q.prompt} className="font-semibold text-char-900" />
                   <ul className="mt-3 space-y-1.5">
                     {q.options.map((o) => {
                       const correct = o.id === q.correct_option;

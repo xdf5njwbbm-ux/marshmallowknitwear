@@ -24,6 +24,8 @@ Customers describe beds in their own words: "the low modern one," "the curvy one
 - **Slats or deck**: the surface the mattress (or a foundation) rests on.
 - **Center support**: a center rail with legs down the middle. Queen and larger beds need one so the middle of the mattress doesn't sag.
 
+![The parts of a bed | Side view. The rails carry the slats, the slats carry the box spring or foundation, and the mattress sits on top.](diagram:bed-anatomy)
+
 ## Platform beds
 
 A platform bed has its own mattress support built in: closely spaced slats or a solid deck. That means it **doesn't need a box spring**. Platform beds usually sit lower, with clean, simple lines, and many have storage drawers built into the base.
@@ -34,6 +36,8 @@ A platform bed has its own mattress support built in: closely spaced slats or a 
 
 - **Slat spacing.** Many mattress warranties set a maximum gap between slats (often around 3 inches). A gap that's too wide can let the mattress sag and may void its warranty. Check the specific mattress's warranty.
 - **Height.** A very low bed can be hard to get in and out of for someone who has trouble standing up from low seating.
+
+![Platform bed | A low profile and built-in slat support, so it needs no box spring or foundation.](photo:bed-platform)
 
 ## A quick identification checklist
 
@@ -53,6 +57,29 @@ A platform bed has its own mattress support built in: closely spaced slats or a 
 | Bunk and loft beds | Beds stacked above each other, or one raised bed with space under it | Safety guidance says **children under 6 shouldn't sleep on the top bunk**. Use guardrails and the mattress thickness the maker specifies. |
 | Metal bed | A steel or iron frame, plain or scrolled | Light and easy to move. Many need a foundation or a slat kit. |
 
+## See each style
+
+Learn the shapes, then find each one on the showroom floor.
+
+![Platform bed | Low, with slats or a deck built in. No box spring.](photo:bed-platform)
+![Panel bed | Flat or framed panels in the headboard and footboard.](photo:bed-panel)
+![Sleigh bed | The headboard and footboard curve or roll outward, like a sleigh.](photo:bed-sleigh)
+![Upholstered storage bed | A fabric-covered, tufted headboard, with drawers built into the footboard.](photo:bed-storage)
+![Poster bed | A tall post at each corner. Measure the ceiling first.](photo:bed-poster)
+![Metal bed | A metal headboard, footboard and rails.](photo:bed-metal)
+
+## Standard bed frames
+
+A **standard bed frame** is a plain metal frame: two side rails, cross bars, usually a **center support leg** on larger sizes, and **glides or casters** on the feet. It holds a box spring or foundation and the mattress, and a headboard can bolt to its brackets. Customers call it "the metal frame" or "the frame that goes under the box spring."
+
+![Standard bed frame | Seen from above. It holds the box spring or foundation, and a headboard can bolt on.](diagram:standard-frame)
+
+## Adjustable bed frames
+
+An **adjustable base** is a motorized frame that raises the head and the feet. It can stand on its own legs or sit inside some bed frames. Check the bed's specifications before you pair them.
+
+![Adjustable base | Raises the head and feet, with presets such as Zero Gravity and TV on this model.](photo:base-adjustable)
+
 ## What goes under the mattress
 
 - **Box spring:** a wood frame with springs inside, covered in fabric. Traditional innerspring mattresses were designed to sit on one.
@@ -62,6 +89,8 @@ A platform bed has its own mattress support built in: closely spaced slats or a 
 - **Adjustable base:** raises the head and feet. Some bed frames are built so an adjustable base fits inside them, and some aren't. **Check before you pair them.**
 
 The mattress maker's support requirements are part of the mattress warranty, so check them whenever you pair a mattress with a bed.
+
+![Box spring, low-profile foundation or platform | The same 12-inch mattress at three heights. Typical sizes; check each product's tag.](diagram:under-mattress)
 
 ## How tall will the bed be?
 
@@ -232,6 +261,61 @@ Platform beds are designed to sit lower. If they'd like it higher, a different f
             ],
             why: "Safety guidance says children under 6 shouldn't sleep on the top bunk, and guardrails should be used.",
           },
+          {
+            q: "What style of bed is shown?",
+            img: ["photo:bed-platform"],
+            a: [
+              "A platform bed",
+              "A sleigh bed",
+              "A poster bed",
+              "A metal bed",
+            ],
+            why: "A low profile with built-in slat support, so no box spring: that's a platform bed. This one is the Knox upholstered platform bed.",
+          },
+          {
+            q: "What style of bed is shown?",
+            img: ["photo:bed-poster"],
+            a: [
+              "A poster bed",
+              "A platform bed",
+              "A sleigh bed",
+              "A daybed",
+            ],
+            why: "A tall post at each corner makes it a poster bed. This is the Magnolia Manor queen poster bed. Measure the ceiling before you show one.",
+          },
+          {
+            q: "What makes the bed in the photo a storage bed?",
+            img: ["photo:bed-storage"],
+            a: [
+              "Drawers built into the footboard",
+              "A tall post at each corner",
+              "A headboard that curves outward like a sleigh",
+              "A trundle that rolls out underneath",
+            ],
+            why: "The Altyra bed has two drawers in its footboard. Footboard drawers need room at the foot of the bed to open, not beside it.",
+          },
+          {
+            q: "What type of bed is shown?",
+            img: ["photo:bed-metal"],
+            a: [
+              "A metal bed",
+              "An upholstered bed",
+              "A sleigh bed",
+              "A storage bed",
+            ],
+            why: "The headboard, footboard and rails are metal. This is the Vintage Series queen metal bed.",
+          },
+          {
+            q: "A customer has a box spring, a mattress and no bed. What simple piece holds the box spring off the floor, and can take a headboard?",
+            img: ["diagram:standard-frame"],
+            a: [
+              "A standard metal bed frame",
+              "A bunkie board",
+              "A low-profile foundation",
+              "A footboard",
+            ],
+            why: "A standard bed frame (side rails, cross bars, center support and glides) holds the box spring and mattress, and a headboard can bolt to its brackets.",
+          },
         ],
       },
     },
@@ -251,6 +335,9 @@ A panel bed has a headboard (and usually a footboard) built from **flat or raise
 
 **Who it suits:** customers who want a classic, "goes with anything" look, and customers building a full bedroom set, since most collections include a panel bed.
 
+![Panel bed | Flat panels framed in the headboard and footboard, with rounded posts.](photo:bed-panel)
+![Panel bed in a set | The same idea in a traditional finish, shown with the matching dresser and mirror.](photo:bed-panel-set)
+
 ## Sleigh beds
 
 A sleigh bed has a **curved headboard and footboard that scroll outward**, like an old-fashioned sleigh. It's a statement piece, usually traditional or transitional.
@@ -260,12 +347,17 @@ A sleigh bed has a **curved headboard and footboard that scroll outward**, like 
 - **Length.** The curved footboard adds to the bed's overall length. In a small room, or where a door or dresser sits near the foot of the bed, measure the walkway first.
 - **Footboard height.** Some customers love the look but don't want a tall footboard (tall sleepers, people who watch TV from bed). Many collections offer a low-footboard or headboard-only version.
 
+![Sleigh bed | The headboard and footboard roll outward. This one has button-tufted linen panels framed with nailheads.](photo:bed-sleigh)
+
 ## Telling them apart
 
 | Style | Headboard | Footboard |
 |---|---|---|
 | Panel | Flat or raised panels in a frame | Usually low and paneled |
 | Sleigh | Curves and scrolls outward | Curves outward, often tall |
+
+![Panel | Straight, flat panels.](photo:bed-panel)
+![Sleigh | Curved, rolled ends.](photo:bed-sleigh)
 
 ## Inside the panel bed family
 
@@ -454,6 +546,39 @@ Many collections sell the headboard alone. Check for this collection, and make s
             ],
             why: "Flat panels are clean and compact. Sleigh beds are longer and more traditional.",
           },
+          {
+            q: "What bed style is shown?",
+            img: ["photo:bed-sleigh"],
+            a: [
+              "A sleigh bed",
+              "A panel bed",
+              "A platform bed",
+              "A poster bed",
+            ],
+            why: "The headboard and footboard roll outward, the sign of a sleigh bed. This is the Americana Farmhouse queen sleigh bed.",
+          },
+          {
+            q: "What bed style is shown?",
+            img: ["photo:bed-panel"],
+            a: [
+              "A panel bed",
+              "A sleigh bed",
+              "A canopy bed",
+              "A daybed",
+            ],
+            why: "Flat panels framed in the headboard and footboard make it a panel bed. This is the Wesley Hall queen panel bed.",
+          },
+          {
+            q: "What's the main difference between these two beds?",
+            img: ["photo:bed-panel", "photo:bed-sleigh"],
+            a: [
+              "Photo B's headboard and footboard curve outward like a sleigh; Photo A's are flat framed panels",
+              "Photo A has storage drawers built into the rails",
+              "Photo B is a bunk bed",
+              "Photo A needs no mattress",
+            ],
+            why: "Photo A is a panel bed (flat panels). Photo B is a sleigh bed (rolled, curved ends). The curve also makes a sleigh bed longer overall.",
+          },
         ],
       },
     },
@@ -476,6 +601,9 @@ Common details:
 - **Nailhead trim:** decorative metal studs along the edges.
 - **Wingback:** the headboard wraps forward at the sides.
 
+![Upholstered platform bed | A tall padded headboard in fabric, on a low platform with slats.](photo:bed-platform)
+![Upholstered storage bed | A button-tufted headboard, plus drawers in the footboard.](photo:bed-storage)
+
 ## Fabric care and cleaning codes
 
 Most upholstery has a cleaning code on its tag or spec sheet. Know them:
@@ -495,6 +623,8 @@ For homes with **pets or kids**, show performance fabrics that resist stains and
 - **Footboard:** gives a finished look but adds length, and a tall one can block the view of a TV.
 - **Tall headboards:** check for windows, outlets and light switches on the wall behind the bed.
 - **Height adjustment:** many headboards have several sets of bolt holes or adjustable legs, so the height can be set to suit the mattress. Some headboards mount on the wall instead of the frame.
+
+![Where each part goes | The headboard stands against the wall; the footboard closes the foot of the bed.](diagram:bed-anatomy)
 
 ## Fabrics you'll see
 
@@ -686,6 +816,28 @@ No. It's polyurethane or vinyl made to look like leather. It wipes clean and cos
             ],
             why: "Dust settles in the folds of tufting and channels, and a soft brush attachment lifts it out without damage.",
           },
+          {
+            q: "What kind of headboard does this bed have?",
+            img: ["photo:bed-storage"],
+            a: [
+              "A button-tufted upholstered headboard",
+              "A metal spindle headboard",
+              "A plain wood panel headboard",
+              "No headboard at all",
+            ],
+            why: "The Altyra bed's headboard is covered in fabric and button-tufted. Point out the fabric's cleaning code before the customer buys.",
+          },
+          {
+            q: "Which of these beds is upholstered?",
+            img: ["photo:bed-platform", "photo:bed-panel", "photo:bed-metal"],
+            a: [
+              "Photo A",
+              "Photo B",
+              "Photo C",
+              "None of them have fabric",
+            ],
+            why: "Photo A (the Knox bed) has a fabric-covered headboard. Photo B is wood panels and Photo C is metal.",
+          },
         ],
       },
     },
@@ -709,6 +861,8 @@ Every bed frame, mattress and set of sheets is built for one size. Getting the s
 | Queen | 60" × 80" |
 | King | 76" × 80" |
 | California king | 72" × 84" |
+
+![Every standard size, side by side | Drawn to scale, width × length in inches. Notice the California king is narrower but longer than the king.](diagram:bed-sizes)
 
 ## What to remember
 
@@ -892,6 +1046,39 @@ A king foundation usually comes in two pieces. Measure the stairway and turns fo
             a: ["King", "Full", "Twin XL", "Twin"],
             why: "A king gives the most width, 76 inches, which matters when extra sleepers join.",
           },
+          {
+            q: "These mattress outlines are drawn to scale. Which outline is the California king?",
+            img: ["diagram:bed-sizes-quiz"],
+            a: [
+              "Outline B",
+              "Outline D",
+              "Outline A",
+              "Outline F",
+            ],
+            why: "The California king (72\" × 84\") is the longest outline. Outline D is the king: 4 inches wider and 4 inches shorter.",
+          },
+          {
+            q: "These mattress outlines are drawn to scale. Which outline is the king?",
+            img: ["diagram:bed-sizes-quiz"],
+            a: [
+              "Outline D",
+              "Outline B",
+              "Outline E",
+              "Outline A",
+            ],
+            why: "The king (76\" × 80\") is the widest outline. Outline B is the California king, narrower and longer.",
+          },
+          {
+            q: "These mattress outlines are drawn to scale. Which outline is the twin XL?",
+            img: ["diagram:bed-sizes-quiz"],
+            a: [
+              "Outline F",
+              "Outline C",
+              "Outline E",
+              "Outline A",
+            ],
+            why: "The twin XL is the same width as the twin (Outline C) but 5 inches longer: 38\" × 80\".",
+          },
         ],
       },
     },
@@ -936,6 +1123,9 @@ Most bedrooms use **two matching nightstands**, one on each side, to keep the ro
 | Bachelor's chest | A wider, low chest (often three or four drawers) used as an extra-large nightstand |
 | Wall-mounted (floating) | Very tight spaces and a modern look. Leaves the floor clear |
 | Mirrored or glam | A dressy, reflective look |
+
+![Nightstand with charging | Two drawers, with two USB ports and two outlets in the back.](photo:nightstand-charging)
+![Two-drawer nightstand | A simple, casual nightstand.](photo:nightstand-two-drawer)
 
 ## Getting the measurements right
 
@@ -1112,6 +1302,17 @@ Show the differences: drawer construction, glides, materials, finish and feature
             ],
             why: "Adjustable bases can sit taller and move, so height and a little clearance both matter.",
           },
+          {
+            q: "What piece of bedroom furniture is shown?",
+            img: ["photo:nightstand-two-drawer"],
+            a: [
+              "A nightstand",
+              "A lingerie chest",
+              "A dresser",
+              "An armoire",
+            ],
+            why: "A small table with drawers that sits beside the bed: a nightstand. This one is the Abbywood two-drawer nightstand.",
+          },
         ],
       },
     },
@@ -1127,6 +1328,8 @@ Show the differences: drawer construction, glides, materials, finish and feature
 
 A dresser is **wide and low** (about waist height), with drawers side by side, usually 6 to 9 of them. Its top doubles as a display surface, and it's usually paired with a **mirror** mounted to the back.
 
+![Dresser | Wide and low: 66" W × 38" H with six drawers side by side.](photo:dresser)
+
 ## Chests
 
 A chest (or "chest of drawers") is **tall and narrow**, with drawers **stacked vertically**, often 5. It gives lots of storage on a small footprint because it uses **vertical space**. Variations include:
@@ -1136,10 +1339,21 @@ A chest (or "chest of drawers") is **tall and narrow**, with drawers **stacked v
 
 A customer with a small room who still needs storage is often better served by a chest than a dresser.
 
+![Chest of drawers | Tall and narrow: 40" W × 56" H with five stacked drawers.](photo:chest)
+
+## Dresser or chest?
+
+They come from the same Twin Lakes collection, so the only real difference is shape. Same finish, same drawers, different job.
+
+![Dresser | Wide and low. Folded clothes and a display top.](photo:dresser)
+![Chest | Tall and narrow. More drawers on less floor space.](photo:chest)
+
 ## Mirrors
 
 - A **dresser mirror** attaches to the back of the dresser with **brackets** (mirror supports). Mirrors are designed for their collection's dresser, so sell the mirror from the same collection to make sure the brackets fit and the finish matches.
 - Other options: **floor (cheval) mirrors** and **wall mirrors**.
+
+![Dresser and mirror | A landscape mirror (wider than tall) bolted to the back of the matching dresser.](photo:dresser-mirror)
 
 ## Drawer quality: what to show customers
 
@@ -1168,6 +1382,25 @@ Since 2023, US federal safety rules require dressers, chests and other clothing 
 | Media chest | A chest with open space for a TV or devices |
 
 Many bedrooms use **both**: a dresser for folded clothes and a display top, and a chest for extra storage. When a couple says they're out of drawer space, a chest is often the answer.
+
+## See the other chests
+
+![Lingerie chest | Very tall and narrow: 31" W × 55" H, with felt-lined top drawers.](photo:chest-lingerie)
+![Door chest | Drawers plus a compartment behind mirrored doors.](photo:chest-door)
+![Chesser | Between a chest and a dresser: 54" W × 52" H with 11 drawers.](photo:chesser)
+
+## Vanities
+
+A **vanity** (vanity desk) is a dressing table: a knee-hole desk with drawers, paired with a **vanity mirror** and a stool, for doing makeup or hair. The Magnolia Manor vanity desk is 54" W × 18" D × 30" H with five full-extension drawers and a knee space 24 inches wide and high. Its collection also has a matching vanity mirror and vanity stool.
+
+![Vanity desk | A dressing table with drawers and knee space.](photo:vanity)
+![Vanity mirror | A three-panel mirror made for the vanity desk.](photo:mirror-vanity)
+
+## Bedroom benches
+
+A **bench** at the foot of the bed is a place to sit and put on shoes, or to lay out clothes. Measure the bed's width: the bench should be narrower than the bed. The Summer House bench is 50" W × 16" D × 19" H, with linen upholstery, and matches the Summer House lingerie chest.
+
+![Bench | Upholstered seat on turned legs, 50" wide.](photo:bench)
 
 ## Drawer construction in more depth
 
@@ -1331,6 +1564,61 @@ Yes, it's strongly recommended. Even pieces that meet the stability standard sho
             ],
             why: "A chest adds a lot of drawer space on a small footprint, and it can come from the same collection.",
           },
+          {
+            q: "Which statement about these two pieces is correct?",
+            img: ["photo:dresser", "photo:chest"],
+            a: [
+              "Photo A is the dresser and Photo B is the chest",
+              "Photo A is the chest and Photo B is the dresser",
+              "Both are dressers",
+              "Both are armoires",
+            ],
+            why: "A dresser is wide and low with drawers side by side (Photo A, 66\" wide). A chest is tall and narrow with stacked drawers (Photo B, 56\" high).",
+          },
+          {
+            q: "What is this tall, narrow piece called?",
+            img: ["photo:chest-lingerie"],
+            a: [
+              "A lingerie chest",
+              "A nightstand",
+              "A dresser",
+              "A vanity",
+            ],
+            why: "Very tall and narrow, with small drawers: a lingerie chest. This is the Summer House lingerie chest, 31\" wide and 55\" high.",
+          },
+          {
+            q: "What is this piece of furniture?",
+            img: ["photo:vanity"],
+            a: [
+              "A vanity desk",
+              "A dresser",
+              "A nightstand",
+              "An armoire",
+            ],
+            why: "A dressing table with drawers and knee space for a stool: a vanity desk. It pairs with a vanity mirror.",
+          },
+          {
+            q: "Where does this piece usually go in a bedroom?",
+            img: ["photo:bench"],
+            a: [
+              "At the foot of the bed",
+              "On top of the dresser",
+              "Inside the closet",
+              "Beside the bed in place of a nightstand",
+            ],
+            why: "A bench at the foot of the bed gives a place to sit and to lay out clothes. Make sure it's narrower than the bed.",
+          },
+          {
+            q: "What two pieces are shown together?",
+            img: ["photo:dresser-mirror"],
+            a: [
+              "A dresser and a mirror",
+              "A chest and a mirror",
+              "A vanity and a stool",
+              "A nightstand and a mirror",
+            ],
+            why: "A dresser mirror bolts to the back of the matching dresser. Sell the mirror from the same collection so the brackets fit and the finish matches.",
+          },
         ],
       },
     },
@@ -1350,6 +1638,8 @@ An armoire is a **tall, freestanding cabinet with doors**, originally a wardrobe
 - **Guest rooms** that need hanging space
 - Couples who've **outgrown a shared closet**
 - Customers who want hidden storage: everything behind closed doors
+
+![Armoire | Tall doors over removable shelves and a clothing rail: 48" W × 82" H.](photo:armoire)
 
 ## Armoire vs. chest
 
@@ -1395,6 +1685,9 @@ An adult clothes hanger is roughly **17 to 18 inches wide**. If the inside of an
 ## Armoire or wardrobe?
 
 Customers use both words. A wardrobe is a cabinet for hanging clothes, and an armoire is the same idea, often more decorative. Ask what they'll store instead of worrying about the name.
+
+![Armoire | Decorative, traditional, wood doors. This one can also hold a TV.](photo:armoire)
+![Wardrobe | A simpler, modern cabinet with hanging space and shelves.](photo:wardrobe)
 
 ## Delivery and setup
 
@@ -1572,6 +1865,28 @@ Yes. Armoires work as coat storage by an entryway, linen storage in a hallway, o
             ],
             why: "The interior is what the customer is buying, so let them see and use it.",
           },
+          {
+            q: "A customer has almost no closet space and wants hanging storage. Which piece is shown, and why does it fit?",
+            img: ["photo:armoire"],
+            a: [
+              "An armoire: a tall cabinet with doors, a clothing rail and shelves inside",
+              "A lingerie chest: small drawers for folded clothes",
+              "A dresser: wide drawers with a display top",
+              "A nightstand: storage beside the bed",
+            ],
+            why: "The Magnolia Manor armoire hides removable shelves and a clothing rail behind its doors.",
+          },
+          {
+            q: "Which statement best describes these two pieces?",
+            img: ["photo:armoire", "photo:wardrobe"],
+            a: [
+              "Both are tall cabinets for clothes; Photo A is a decorative armoire and Photo B is a simpler wardrobe",
+              "Photo A is a chest of drawers and Photo B is a dresser",
+              "Both are media chests made only for TVs",
+              "Photo B is an armoire and Photo A is a nightstand",
+            ],
+            why: "Customers use both words. An armoire is usually more decorative; a wardrobe is often simpler. Ask what they'll store.",
+          },
         ],
       },
     },
@@ -1592,6 +1907,9 @@ A **collection** is a group of pieces designed together: the same finish, hardwa
 A **set** is a bundle of pieces from a collection sold together, often at a package price. The tricky part is **what counts as a "piece."** Some retailers count the bed as one piece. Others count the headboard, footboard and rails separately. So a "5-piece set" isn't the same everywhere.
 
 **Always confirm exactly which pieces are included** before quoting a set, and say it plainly to the customer: "This set includes the queen bed, dresser, mirror and one nightstand."
+
+![5-piece set | Bed, dresser, mirror, chest and nightstand in one traditional collection.](photo:set-stanley)
+![5-piece set | The same five pieces in a clean-lined gray collection.](photo:set-akerson)
 
 ## Building the room
 
@@ -3154,6 +3472,50 @@ A trial close, a summary close, a direct ask, a choice close for delivery, then 
           q: "A mattress measures 54\" × 75\". What size is it?",
           a: ["Full", "Twin XL", "Queen", "Twin"],
           why: "54\" × 75\" is a full, sometimes called a double.",
+        },
+        {
+          q: "Identify the bed style in the photo.",
+          img: ["photo:bed-sleigh"],
+          a: [
+            "A sleigh bed",
+            "A panel bed",
+            "A poster bed",
+            "A platform bed",
+          ],
+          why: "Rolled, curved ends on the headboard and footboard mark a sleigh bed.",
+        },
+        {
+          q: "Identify this piece.",
+          img: ["photo:chest"],
+          a: [
+            "A chest of drawers",
+            "A dresser",
+            "A nightstand",
+            "A wardrobe",
+          ],
+          why: "Tall and narrow with five stacked drawers: a chest. A dresser is wide and low.",
+        },
+        {
+          q: "Which photo shows a lingerie chest?",
+          img: ["photo:dresser", "photo:chest-lingerie", "photo:nightstand-charging"],
+          a: [
+            "Photo B",
+            "Photo A",
+            "Photo C",
+            "None of the photos",
+          ],
+          why: "Photo B (31\" wide, 55\" high) is the lingerie chest. Photo A is a dresser and Photo C is a nightstand.",
+        },
+        {
+          q: "Identify the bed style in the photo.",
+          img: ["photo:bed-platform"],
+          a: [
+            "A platform bed",
+            "A sleigh bed",
+            "A poster bed",
+            "A bunk bed",
+          ],
+          why: "Low, with built-in slat support and no box spring: a platform bed.",
         },
       ],
     },

@@ -17,6 +17,7 @@ import {
 } from "../../lib/certs";
 import { friendly } from "../../lib/supabase";
 import { useLoad } from "../../lib/useLoad";
+import { QuestionPrompt } from "../../visuals/Visuals";
 
 function Review({ attemptId, categoryId }: { attemptId: string; categoryId: string }) {
   const { data, error, loading } = useLoad(() => reviewAttempt(attemptId), attemptId);
@@ -61,7 +62,7 @@ function MissedList({ missed }: { missed: ReviewResult["missed"] }) {
         {missed.map((m, i) => (
           <li key={m.question_id} className="space-y-2 px-5 py-4">
             <p className="text-xs font-semibold tracking-wider text-muted uppercase">Missed question {i + 1}</p>
-            <p className="font-semibold text-char-900">{m.prompt}</p>
+            <QuestionPrompt prompt={m.prompt} className="font-semibold text-char-900" />
             <p className="flex items-start gap-1.5 text-sm text-red-700">
               <CircleX className="mt-0.5 size-4 shrink-0" aria-hidden /> Your answer: {m.your_answer ?? "—"}
             </p>
@@ -181,7 +182,7 @@ function Quiz({ attempt, onSubmitted }: { attempt: AttemptPayload; onSubmitted: 
       </div>
 
       <Card className="p-5 sm:p-7">
-        <h2 className="text-lg leading-snug font-semibold text-char-900 sm:text-xl">{q.prompt}</h2>
+        <QuestionPrompt as="h2" prompt={q.prompt} className="text-lg leading-snug font-semibold text-char-900 sm:text-xl" />
         <fieldset className="mt-5 space-y-2.5" aria-label="Answers">
           {q.options.map((o) => {
             const selected = answers[q.id] === o.id;

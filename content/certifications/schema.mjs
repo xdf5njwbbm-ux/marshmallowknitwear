@@ -10,11 +10,29 @@
 //     assessments: [{ key, kind, title, description?, pass, count, drawsFromCategory?,
 //                     questions?: [...], awaiting?: "..." }],
 //   }
-// A question is { q: "prompt", a: ["correct answer", "wrong", "wrong", ...], why: "explanation" }.
-// The first answer is the correct one; options are shuffled for every attempt.
+// A question is { q: "prompt", a: ["correct answer", "wrong", "wrong", ...], why: "explanation", img?: [...] }.
+// The first answer is the correct one; options are shuffled for every attempt. `img` adds pictures to the question
+// ("photo:key" from content/visuals/photos.json or "diagram:name" from content/visuals/diagrams.json); they're shown
+// as Photo A, B, C so the label never gives the answer away. Lesson bodies use "![Label](photo:key)" lines.
 //
 // Keys are permanent: questions are keyed by position (lesson key + .q1, .q2 ...), so add new
 // questions at the end of a list and never reorder. Removing an item retires it; history is kept.
+
+import { readFileSync } from "node:fs";
+
+const visuals = (file) => JSON.parse(readFileSync(new URL(`../visuals/${file}`, import.meta.url), "utf8"));
+export const PHOTOS = visuals("photos.json");
+export const DIAGRAMS = visuals("diagrams.json");
+const REF = /^(photo|diagram):([a-z0-9-]+)$/;
+
+/** Problems with a picture reference ("photo:key" or "diagram:name"), or null if it's fine. */
+export function refProblem(ref) {
+  const m = REF.exec(ref ?? "");
+  if (!m) return `"${ref}" isn't a picture reference (use photo:key or diagram:name)`;
+  if (m[1] === "photo" && !PHOTOS[m[2]]) return `unknown photo "${m[2]}"`;
+  if (m[1] === "diagram" && !DIAGRAMS[m[2]]) return `unknown diagram "${m[2]}"`;
+  return null;
+}
 
 export const KINDS = ["identification", "configuration", "materials", "brand", "scenario", "protection_plan", "final"];
 export const LESSON_CHECK_DEFAULTS = { pass: 80, count: 10 };
@@ -52,10 +70,18 @@ export function normalize(content) {
         fail(`${at}: answers are shuffled, so "all/none of the above" style options don't work`);
       }
       if (typeof item.why !== "string" || item.why.trim().length < 10) fail(`${at}: explanation is missing`);
+      const pictures = item.img ?? [];
+      if (!Array.isArray(pictures) || pictures.length > 4) fail(`${at}: img must be a list of up to 4 pictures`);
+      for (const ref of pictures) {
+        const problem = refProblem(ref);
+        if (problem) fail(`${at}: ${problem}`);
+      }
+      const prompt = [item.q.trim(), ...pictures.map((ref) => `[[${ref}]]`)].join(" ");
+      if (prompt.length > 1000) fail(`${at}: prompt is too long`);
       questions.push({
         key,
         assessment_key: assessmentKey,
-        prompt: item.q.trim(),
+        prompt,
         options: (item.a ?? []).map((text, j) => ({ id: String.fromCharCode(97 + j), text: String(text).trim() })),
         correct_option: "a",
         explanation: (item.why ?? "").trim(),
@@ -69,6 +95,10 @@ export function normalize(content) {
     const awaiting = typeof lesson.awaiting === "string";
     if (!lesson.title) fail(`${where}: missing title`);
     if (!awaiting && (lesson.body ?? "").trim().length < 200) fail(`${where}: body is too short`);
+    for (const m of (lesson.body ?? "").matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)) {
+      const problem = refProblem(m[1]);
+      if (problem) fail(`${where}: ${problem}`);
+    }
     if (!awaiting && !lesson.check) fail(`${where}: every published lesson needs a knowledge check`);
     if (awaiting && lesson.check) fail(`${where}: a lesson waiting on content can't have a check yet`);
     lessons.push({
