@@ -79,7 +79,7 @@ export default function LibraryHome() {
             <li key={c.id}>
               <Link
                 to={`/library/${c.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[3px] border border-line bg-white transition-colors hover:border-teal-700"
+                className="group flex h-full flex-col overflow-hidden rounded-none border-2 border-teal-700 bg-white transition-colors hover:border-teal-900"
               >
                 <LibraryImage
                   src={c.cover.images[0]}
